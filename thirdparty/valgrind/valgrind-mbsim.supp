@@ -812,3 +812,10 @@
    fun:_ZN11SoChildList8traverseEP8SoActionii
    fun:_ZN8SoSwitch8doActionEP8SoAction
 }
+{
+   Qt
+   Memcheck:Leak
+   match-leak-kinds: definite
+   fun:_Znwm
+   fun:_ZN9QScroller11grabGestureEP7QObjectNS_19ScrollerGestureTypeE
+}
