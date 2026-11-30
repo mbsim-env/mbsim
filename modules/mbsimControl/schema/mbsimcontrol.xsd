@@ -1053,15 +1053,12 @@
               <xs:attribute name="ref" type="SignalReferenceType" use="required"/>
             </xs:complexType>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="mbsim:OpenMBVArrowParameters">
             <xs:annotation>
               <xs:documentation xml:lang="en" xmlns="">
                 Enable the visualization of a 3-vector signal as a Arrow.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="mbsim:OpenMBVArrowParameters"/>
-            </xs:complexType>
           </xs:element>
           <xs:element name="openMBVIvScreenAnnotation" minOccurs="0">
             <xs:annotation>
@@ -1170,11 +1167,7 @@
               </xs:complexType>
             </xs:element>
           </xs:choice>
-          <xs:element name="enableOpenMBV" minOccurs="0">
-            <xs:complexType>
-              <xs:group ref="mbsim:OpenMBVFrameParameters"/>
-            </xs:complexType>
-          </xs:element>
+          <xs:element name="enableOpenMBV" minOccurs="0" type="mbsim:OpenMBVFrameParameters"/>
           <xs:element name="openMBVRigidBody" minOccurs="0">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">

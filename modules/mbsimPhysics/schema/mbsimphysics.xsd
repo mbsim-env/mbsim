@@ -47,13 +47,10 @@
               </xs:documentation>
             </xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">  
+          <xs:element name="enableOpenMBV" minOccurs="0" type="mbsim:OpenMBVInteractionArrowParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
               Wenn angegeben, wird die Gravitationskraft durch einen Pfeil in OpenMBV visualisiert.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="mbsim:OpenMBVInteractionArrowParameters"/>
-            </xs:complexType> 
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -93,13 +90,10 @@
               </xs:choice>
             </xs:complexType> 
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">  
+          <xs:element name="enableOpenMBV" minOccurs="0" type="mbsim:OpenMBVInteractionArrowParameters">  
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
               Wenn angegeben, wird die Gewichtskraft durch einen Pfeil in OpenMBV visualisiert.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="mbsim:OpenMBVInteractionArrowParameters"/>
-            </xs:complexType> 
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -150,13 +144,10 @@
               </xs:choice>
             </xs:complexType> 
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">  
+          <xs:element name="enableOpenMBV" minOccurs="0" type="mbsim:OpenMBVInteractionArrowParameters">  
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
               Wenn angegeben, wird die Auftriebskraft durch einen Pfeil in OpenMBV visualisiert.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="mbsim:OpenMBVInteractionArrowParameters"/>
-            </xs:complexType> 
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -187,13 +178,10 @@
               </xs:choice>
             </xs:complexType> 
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">  
+          <xs:element name="enableOpenMBV" minOccurs="0" type="mbsim:OpenMBVInteractionArrowParameters">  
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
               Wenn angegeben, wird die Reibungskraft durch einen Pfeil in OpenMBV visualisiert.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="mbsim:OpenMBVInteractionArrowParameters"/>
-            </xs:complexType> 
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -256,13 +244,10 @@
               </xs:documentation>
             </xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">  
+          <xs:element name="enableOpenMBV" minOccurs="0" type="mbsim:OpenMBVInteractionArrowParameters">  
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
               Wenn angegeben, wird die aeordynamische Kraft durch einen Pfeil in OpenMBV visualisiert.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="mbsim:OpenMBVInteractionArrowParameters"/>
-            </xs:complexType> 
           </xs:element>
         </xs:sequence>
       </xs:extension>
