@@ -6955,12 +6955,12 @@
                 Bei offenem Kontakt liegen die Kontaktpunkte auf den Konturen und haben minimalen Abstand.
             </xs:documentation></xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBVNormalForce" minOccurs="0" type="OpenMBVFrameParameters">
+          <xs:element name="enableOpenMBVNormalForce" minOccurs="0" type="OpenMBVArrowParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
                 Wenn angegeben, wird die Kontaktkraft in Normalenrichtung durch einen OpenMBV Pfeil mit Wirkung auf die Kontur des zweiten Körpers in OpenMBV visualisiert.
             </xs:documentation></xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBVTangentialForce" minOccurs="0" type="OpenMBVFrameParameters">
+          <xs:element name="enableOpenMBVTangentialForce" minOccurs="0" type="OpenMBVArrowParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
                 Wenn angegeben, wird die Reibkraft durch einen OpenMBV Pfeil mit Wirkung auf die Kontur des zweiten Körpers in OpenMBV visualisiert.
             </xs:documentation></xs:annotation>
