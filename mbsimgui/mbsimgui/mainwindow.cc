@@ -209,15 +209,19 @@ namespace MBSimGUI {
     action->setShortcut(QKeySequence::Open);
     action->setStatusTip("Open project");
     actionSave = fileMenu->addAction(QIcon::fromTheme("document-save"), "Save", this, [=](){ saveProject(); });
+    actionSave->setEnabled(false);
     actionSave->setShortcut(QKeySequence::Save);
     actionSave->setStatusTip("Save project and all references");
     actionSaveProject = fileMenu->addAction(QIcon::fromTheme("document-save"), "Save project only", this, [=](){ this->saveProject("",true,false); });
+    actionSaveProject->setEnabled(false);
     actionSaveProject->setStatusTip("Save project (but not the references)");
-    action = fileMenu->addAction(QIcon::fromTheme("document-save-as"), "Save project as...", this, &MainWindow::saveProjectAs);
-    action->setShortcut(QKeySequence::SaveAs);
-    action->setStatusTip("Save project as new file");
-    action = fileMenu->addAction(QIcon::fromTheme("document-send"), "Save project as template...", this, &MainWindow::saveProjectAsTemplate);
-    action->setStatusTip("Save project as new template");
+    actionSaveProjectAs = fileMenu->addAction(QIcon::fromTheme("document-save-as"), "Save project as...", this, &MainWindow::saveProjectAs);
+    actionSaveProjectAs->setEnabled(false);
+    actionSaveProjectAs->setShortcut(QKeySequence::SaveAs);
+    actionSaveProjectAs->setStatusTip("Save project as new file");
+    actionSaveTemplate = fileMenu->addAction(QIcon::fromTheme("document-send"), "Save project as template...", this, &MainWindow::saveProjectAsTemplate);
+    actionSaveTemplate->setEnabled(false);
+    actionSaveTemplate->setStatusTip("Save project as new template");
 
     fileMenu->addSeparator();
 
@@ -416,7 +420,7 @@ namespace MBSimGUI {
     actionLinearSystemAnalysis = runBar->addAction(Utils::QIconCached(QString::fromStdString((iconPath/"eigenanalysis.svg").string())),"Linear system analysis");
     runMenu->addAction(actionLinearSystemAnalysis);
     connect(actionLinearSystemAnalysis,&QAction::triggered,this,&MainWindow::linearSystemAnalysis);
-    auto *actionStateTable = runBar->addAction(Utils::QIconCached(QString::fromStdString((iconPath/"state_table.svg").string())),"Show state table");
+    actionStateTable = runBar->addAction(Utils::QIconCached(QString::fromStdString((iconPath/"state_table.svg").string())),"Show state table");
     runMenu->addAction(actionStateTable);
     connect(actionStateTable,&QAction::triggered,this,&MainWindow::showStateTable);
 
@@ -607,6 +611,10 @@ namespace MBSimGUI {
       loadProject(QDir::current().absoluteFilePath(projectFile));
     else if(settings.value("mainwindow/options/createnewprojectonstartup", true).toBool())
       newProject();
+    else {
+      setProcessActionsEnabled(false);
+      setSimulateActionsEnabled(false);
+    }
 
     setAcceptDrops(true);
 
@@ -1112,11 +1120,12 @@ namespace MBSimGUI {
       elementBuffer.first = nullptr;
       parameterBuffer.first = nullptr;
       QMainWindow::setWindowModified(false);
-      actionOpenMBV->setDisabled(true);
-      actionH5plotserie->setDisabled(true);
+      setProcessActionsEnabled(true);
       setSimulateActionsEnabled(false);
       actionSave->setDisabled(true);
       actionSaveProject->setDisabled(true);
+      actionSaveProjectAs->setEnabled(true);
+      actionSaveTemplate->setEnabled(true);
       projectFile=(NO_FILENANE_PATH+NO_FILENAME).c_str();
       setWindowTitle((NO_FILENAME+"[*]").c_str());
 
@@ -1167,9 +1176,9 @@ namespace MBSimGUI {
       if(file.startsWith("//"))
         file.replace('/','\\'); // xerces-c is not able to parse files from network shares that begin with "//"
       loadProject(file,false);
+      projectFile=(NO_FILENANE_PATH+NO_FILENAME).c_str();
+      E(doc->getDocumentElement())->setOriginalFilename(NO_FILENANE_PATH+NO_FILENAME);
     }
-    projectFile=(NO_FILENANE_PATH+NO_FILENAME).c_str();
-    E(doc->getDocumentElement())->setOriginalFilename(NO_FILENANE_PATH+NO_FILENAME);
   }
 
   void MainWindow::loadProject(const QString &fileName, bool updateRecent) {
@@ -1181,11 +1190,12 @@ namespace MBSimGUI {
       elementBuffer.first = nullptr;
       parameterBuffer.first = nullptr;
       QMainWindow::setWindowModified(false);
-      actionOpenMBV->setDisabled(true);
-      actionH5plotserie->setDisabled(true);
+      setProcessActionsEnabled(true);
       setSimulateActionsEnabled(false);
       actionSave->setDisabled(false);
       actionSaveProject->setDisabled(false);
+      actionSaveProjectAs->setEnabled(true);
+      actionSaveTemplate->setEnabled(true);
       if(updateRecent) {
 	projectFile = QDir::current().relativeFilePath(fileName);
 	setWindowTitle(projectFile+"[*]");
@@ -2001,8 +2011,6 @@ DEF mbsimgui_outdated_switch Switch {
     project->processIDAndHref(newDocElement);
 
     setSimulateActionsEnabled(true);
-    actionOpenMBV->setDisabled(false);
-    actionH5plotserie->setDisabled(false);
 
     clearEchoView("Running 'mbsimxml' to simulate the model:\n\n");
 
@@ -3724,9 +3732,12 @@ DEF mbsimgui_outdated_switch Switch {
   void MainWindow::setProcessActionsEnabled(bool enabled) {
     actionSimulate->setEnabled(enabled);
     actionCreateFMU->setEnabled(enabled);
+    actionStateTable->setEnabled(enabled);
   }
 
   void MainWindow::setSimulateActionsEnabled(bool enabled) {
+    actionOpenMBV->setEnabled(enabled);
+    actionH5plotserie->setEnabled(enabled);
     actionSaveDataAs->setEnabled(enabled);
     actionSaveMBSimH5DataAs->setEnabled(enabled);
     actionSaveOpenMBVDataAs->setEnabled(enabled);
