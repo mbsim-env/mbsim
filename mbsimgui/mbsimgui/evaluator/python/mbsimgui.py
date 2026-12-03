@@ -74,6 +74,7 @@ class _Parameter(object):
 
 def setParameterUsingFileOrDirDialog(parOrEle, caption, filter, fileOrDir="", relativeTo=os.path.dirname(mbxmlutils.getOriginalFilename()), skipRefresh=False):
   """Set the parameter defined by parOrEle to the file/dir selected by the user using a file/dir dialog box.
+  On Windows and Linux the forward slash '/' is used as seperator to ensure that the returned filename work on both OS.
 
   'parOrEle' is the parameter which should be set, either of
   - None: skip setting a parameter, just return the filename
@@ -94,6 +95,8 @@ def setParameterUsingFileOrDirDialog(parOrEle, caption, filter, fileOrDir="", re
     fn = PySide2.QtWidgets.QFileDialog.getOpenFileName(None, caption, fileOrDir, filter)[0]
   if len(fn)==0:
     return None
+  if not sys.platform.startswith('linux'):
+    fn = fn.replace('\\', '/')
   if relativeTo is not None:
     fn = os.path.relpath(fn, relativeTo)
   if parOrEle is not None:

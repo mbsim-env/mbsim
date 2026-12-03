@@ -36,52 +36,72 @@
 
   <xs:import namespace="http://www.mbsim-env.de/OpenMBV"/>
 
-  <xs:group name="OpenMBVColoredBodyParameters">
-    <xs:sequence>
-      <xs:element name="diffuseColor" type="pv:nounitVector" minOccurs="0"/>
-      <xs:element name="transparency" type="pv:nounitScalar" minOccurs="0"/>
-      <xs:element name="pointSize" type="pv:lengthScalar" minOccurs="0"/>
-      <xs:element name="lineWidth" type="pv:lengthScalar" minOccurs="0"/>
-    </xs:sequence>
-  </xs:group>
+  <xs:complexType name="OpenMBVBodyParameters">
+    <xs:attribute name="skipInViewAll" type="pv:booleanFullEval"/>
+  </xs:complexType>
 
-  <xs:group name="OpenMBVRigidBodyParameters">
-    <xs:sequence>
-      <xs:group ref="OpenMBVColoredBodyParameters"/>
-      <xs:element name="path" type="pv:booleanFullEval" minOccurs="0"/>
-    </xs:sequence>
-  </xs:group>
+  <xs:complexType name="OpenMBVColoredBodyParameters">
+    <xs:complexContent>
+      <xs:extension base="OpenMBVBodyParameters">
+        <xs:sequence>
+          <xs:element name="diffuseColor" type="pv:nounitVector" minOccurs="0"/>
+          <xs:element name="transparency" type="pv:nounitScalar" minOccurs="0"/>
+          <xs:element name="pointSize" type="pv:lengthScalar" minOccurs="0"/><!-- DEPRECATED: use pointSize attribute -->
+          <xs:element name="lineWidth" type="pv:lengthScalar" minOccurs="0"/><!-- DEPRECATED: use lineWidth attribute -->
+        </xs:sequence>
+        <xs:attribute name="pointSize" type="pv:floatFullEval"/>
+        <xs:attribute name="lineWidth" type="pv:floatFullEval"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
 
-  <xs:group name="OpenMBVDynamicColoredBodyParameters">
-    <xs:sequence>
-      <xs:group ref="OpenMBVColoredBodyParameters"/>
-      <xs:element name="colorRepresentation" type="pv:stringFullEval" minOccurs="0"/>
-      <xs:element name="minimalColorValue" type="pv:nounitScalar" minOccurs="0"/>
-      <xs:element name="maximalColorValue" type="pv:nounitScalar" minOccurs="0"/>
-    </xs:sequence>
-  </xs:group>
+  <xs:complexType name="OpenMBVRigidBodyParameters">
+    <xs:complexContent>
+      <xs:extension base="OpenMBVColoredBodyParameters">
+        <xs:sequence>
+          <xs:element name="path" type="pv:booleanFullEval" minOccurs="0"/><!-- DEPRECATED: use path attribute -->
+        </xs:sequence>
+        <xs:attribute name="path" type="pv:booleanFullEval"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
 
-  <xs:group name="OpenMBVFrameParameters">
-    <xs:sequence>
-      <xs:group ref="OpenMBVRigidBodyParameters"/>
-      <xs:element name="size" type="pv:lengthScalar" minOccurs="0">
-        <xs:annotation>
-          <xs:documentation xml:lang="de" xmlns="">
-            Länge der Achsen des KOS.
-          </xs:documentation>
-        </xs:annotation>
-      </xs:element>
-      <xs:element name="offset" type="pv:nounitScalar" minOccurs="0">
-        <xs:annotation>
-          <xs:documentation xml:lang="de" xmlns="">
-            Relative Verschiebung der Achsen (0=Achsenkreuz, 1=Rechtssystem).
-          </xs:documentation>
-        </xs:annotation>
-      </xs:element>
-    </xs:sequence>
-  </xs:group>
+  <xs:complexType name="OpenMBVDynamicColoredBodyParameters">
+    <xs:complexContent>
+      <xs:extension base="OpenMBVColoredBodyParameters">
+        <xs:sequence>
+          <xs:element name="colorRepresentation" type="pv:stringFullEval" minOccurs="0"/>
+          <xs:element name="minimalColorValue" type="pv:nounitScalar" minOccurs="0"/>
+          <xs:element name="maximalColorValue" type="pv:nounitScalar" minOccurs="0"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
 
-  <xs:group name="OpenMBVArrowParameters">
+  <xs:complexType name="OpenMBVFrameParameters">
+    <xs:complexContent>
+      <xs:extension base="OpenMBVRigidBodyParameters">
+        <xs:sequence>
+          <xs:element name="size" type="pv:lengthScalar" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation xml:lang="de" xmlns="">
+                Länge der Achsen des KOS.
+              </xs:documentation>
+            </xs:annotation>
+          </xs:element>
+          <xs:element name="offset" type="pv:nounitScalar" minOccurs="0">
+            <xs:annotation>
+              <xs:documentation xml:lang="de" xmlns="">
+                Relative Verschiebung der Achsen (0=Achsenkreuz, 1=Rechtssystem).
+              </xs:documentation>
+            </xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="OpenMBVArrowParameters">
     <xs:annotation><xs:documentation xml:lang="de" xmlns="">
       Darstellung eines Vektorpfeils.
       Auswahl der Farbdarstellung:
@@ -90,53 +110,65 @@
         <li>absoluteValue: Absolutwert des Vektors</li>
       </ul>
     </xs:documentation></xs:annotation>
-    <xs:sequence>
-      <xs:group ref="OpenMBVDynamicColoredBodyParameters"/>
-      <xs:element name="scaleLength" type="pv:nounitScalar" minOccurs="0"/>
-      <xs:element name="scaleSize" type="pv:nounitScalar" minOccurs="0"/>
-      <xs:element name="type" type="pv:stringFullEval" minOccurs="0"/>
-      <xs:element name="components" type="pv:stringFullEval" minOccurs="0"/>
-      <xs:element name="referencePoint" type="pv:stringFullEval" minOccurs="0"/>
-    </xs:sequence>
-  </xs:group>
+    <xs:complexContent>
+      <xs:extension base="OpenMBVDynamicColoredBodyParameters">
+        <xs:sequence>
+          <xs:element name="scaleLength" type="pv:nounitScalar" minOccurs="0"/>
+          <xs:element name="scaleSize" type="pv:nounitScalar" minOccurs="0"/>
+          <xs:element name="type" type="pv:stringFullEval" minOccurs="0"/>
+          <xs:element name="components" type="pv:stringFullEval" minOccurs="0"/>
+          <xs:element name="referencePoint" type="pv:stringFullEval" minOccurs="0"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
 
-  <xs:group name="OpenMBVInteractionArrowParameters">
-    <xs:sequence>
-      <xs:group ref="OpenMBVArrowParameters"/>
-      <xs:element name="sideOfInteraction" type="pv:stringFullEval" minOccurs="0">
-        <xs:annotation><xs:documentation xml:lang="de" xmlns="">
-          Auswahl des Schnittufers, an dem die Schnittreaktionen angezeigt werden sollen.
-          <ul>
-            <li>action: actio Schnittufer</li>
-            <li>reaction: reactio Schnittufer</li>
-            <li>both: beide Schnittufer</li>
-          </ul>
-        </xs:documentation></xs:annotation>
-      </xs:element>
-    </xs:sequence>
-  </xs:group>
+  <xs:complexType name="OpenMBVInteractionArrowParameters">
+    <xs:complexContent>
+      <xs:extension base="OpenMBVArrowParameters">
+        <xs:sequence>
+          <xs:element name="sideOfInteraction" type="pv:stringFullEval" minOccurs="0">
+            <xs:annotation><xs:documentation xml:lang="de" xmlns="">
+              Auswahl des Schnittufers, an dem die Schnittreaktionen angezeigt werden sollen.
+              <ul>
+                <li>action: actio Schnittufer</li>
+                <li>reaction: reactio Schnittufer</li>
+                <li>both: beide Schnittufer</li>
+              </ul>
+            </xs:documentation></xs:annotation>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
 
-  <xs:group name="OpenMBVLineParameters">
+  <xs:complexType name="OpenMBVLineParameters">
     <xs:annotation><xs:documentation xml:lang="de" xmlns="">
       Darstellung einer Linie.
     </xs:documentation></xs:annotation>
-    <xs:sequence>
-      <xs:group ref="OpenMBVColoredBodyParameters"/>
-      <xs:element name="length" type="pv:lengthScalar" minOccurs="0"/>
-    </xs:sequence>
-  </xs:group>
+    <xs:complexContent>
+      <xs:extension base="OpenMBVColoredBodyParameters">
+        <xs:sequence>
+          <xs:element name="length" type="pv:lengthScalar" minOccurs="0"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
 
-  <xs:group name="OpenMBVPlaneParameters">
+  <xs:complexType name="OpenMBVPlaneParameters">
     <xs:annotation><xs:documentation xml:lang="de" xmlns="">
       Darstellung einer Ebene.
     </xs:documentation></xs:annotation>
-    <xs:sequence>
-      <xs:group ref="OpenMBVColoredBodyParameters"/>
-      <xs:element name="length" type="pv:lengthVector" minOccurs="0"/>
-    </xs:sequence>
-  </xs:group>
+    <xs:complexContent>
+      <xs:extension base="OpenMBVColoredBodyParameters">
+        <xs:sequence>
+          <xs:element name="length" type="pv:lengthVector" minOccurs="0"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
 
-  <xs:group name="OpenMBVCoilSpringParameters">
+  <xs:complexType name="OpenMBVCoilSpringParameters">
     <xs:annotation><xs:documentation xml:lang="de" xmlns="">
       Darstellung einer Spiralfeder.
       Auswahl der Farbdarstellung:
@@ -148,37 +180,46 @@
         <li>absoluteForce: Absolute Kraft</li>
       </ul>
     </xs:documentation></xs:annotation>
-    <xs:sequence>
-      <xs:group ref="OpenMBVDynamicColoredBodyParameters"/>
-      <xs:element name="numberOfCoils" type="pv:nounitScalar" minOccurs="0"/>
-      <xs:element name="springRadius" type="pv:lengthScalar" minOccurs="0"/>
-      <xs:element name="crossSectionRadius" type="pv:lengthScalar" minOccurs="0"/>
-      <xs:element name="nominalLength" type="pv:lengthScalar" minOccurs="0"/>
-      <xs:element name="type" type="pv:stringFullEval" minOccurs="0"/>
-    </xs:sequence>
-  </xs:group>
+    <xs:complexContent>
+      <xs:extension base="OpenMBVDynamicColoredBodyParameters">
+        <xs:sequence>
+          <xs:element name="numberOfCoils" type="pv:nounitScalar" minOccurs="0"/>
+          <xs:element name="springRadius" type="pv:lengthScalar" minOccurs="0"/>
+          <xs:element name="crossSectionRadius" type="pv:lengthScalar" minOccurs="0"/>
+          <xs:element name="nominalLength" type="pv:lengthScalar" minOccurs="0"/>
+          <xs:element name="type" type="pv:stringFullEval" minOccurs="0"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
 
-  <xs:group name="OpenMBVPlanarContourParameters">
+  <xs:complexType name="OpenMBVPlanarContourParameters">
     <xs:annotation><xs:documentation xml:lang="de" xmlns="">
       Darstellung einer ebenen Kontur.
     </xs:documentation></xs:annotation>
-    <xs:sequence>
-      <xs:group ref="OpenMBVColoredBodyParameters"/>
-      <xs:element name="nodes" type="pv:nounitVector" minOccurs="0"/>
-      <xs:element name="filled" type="pv:booleanFullEval" minOccurs="0"/>
-    </xs:sequence>
-  </xs:group>
+    <xs:complexContent>
+      <xs:extension base="OpenMBVColoredBodyParameters">
+        <xs:sequence>
+          <xs:element name="nodes" type="pv:nounitVector" minOccurs="0"/>
+          <xs:element name="filled" type="pv:booleanFullEval" minOccurs="0"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
 
-  <xs:group name="OpenMBVSpatialContourParameters">
+  <xs:complexType name="OpenMBVSpatialContourParameters">
     <xs:annotation><xs:documentation xml:lang="de" xmlns="">
       Darstellung einer räumlichen Kontur.
     </xs:documentation></xs:annotation>
-    <xs:sequence>
-      <xs:group ref="OpenMBVColoredBodyParameters"/>
-      <xs:element name="etaNodes" type="pv:nounitVector" minOccurs="0"/>
-      <xs:element name="xiNodes" type="pv:nounitVector" minOccurs="0"/>
-    </xs:sequence>
-  </xs:group>
+    <xs:complexContent>
+      <xs:extension base="OpenMBVColoredBodyParameters">
+        <xs:sequence>
+          <xs:element name="etaNodes" type="pv:nounitVector" minOccurs="0"/>
+          <xs:element name="xiNodes" type="pv:nounitVector" minOccurs="0"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
 
   <!-- A reference to a Frame at the same hierarchy -->
   <xs:simpleType name="CurrentFrameReferenceType">
@@ -659,15 +700,12 @@
               </xs:choice>
             </xs:complexType>
           </xs:element>
-          <xs:element name="enableOpenMBVFrameI" minOccurs="0">
+          <xs:element name="enableOpenMBVFrameI" minOccurs="0" type="OpenMBVFrameParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung des Koordinatensystems "I" dieser Gruppe in OpenMBV.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVFrameParameters"/>
-            </xs:complexType> 
           </xs:element>
           <xs:element name="openMBVRigidBodyFrameI" minOccurs="0">
             <xs:annotation>
@@ -1247,15 +1285,12 @@
               </xs:complexType>
             </xs:element>
           </xs:sequence>
-          <xs:element name="enableOpenMBVFrameC" minOccurs="0">
+          <xs:element name="enableOpenMBVFrameC" minOccurs="0" type="OpenMBVFrameParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung des Schwerpunktskoordinatensystems "C" dieses Körpers in OpenMBV.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVFrameParameters"/>
-            </xs:complexType> 
           </xs:element>
           <xs:element name="openMBVRigidBodyFrameC" minOccurs="0">
             <xs:annotation>
@@ -1921,13 +1956,10 @@
               </xs:complexType>
             </xs:element>
           </xs:sequence>
-          <xs:element name="enableOpenMBV" minOccurs="0">  
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVInteractionArrowParameters">  
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
               Wenn angegeben, wird die kinetische Anregung durch einen Pfeil in OpenMBV visualisiert.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVInteractionArrowParameters"/>
-            </xs:complexType> 
           </xs:element>
         </xs:sequence> 
       </xs:extension>
@@ -1969,15 +2001,10 @@
               </xs:documentation>
             </xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVCoilSpringParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
               Wenn angegeben, wird das Feder-Dämpfer Element durch eine OpenMBV Feder in OpenMBV visualisiert.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:sequence>
-                <xs:group ref="OpenMBVCoilSpringParameters"/>
-              </xs:sequence>
-            </xs:complexType> 
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -2027,15 +2054,10 @@
               </xs:documentation>
             </xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVCoilSpringParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
               Wenn angegeben, wird das Feder-Dämpfer Element durch eine OpenMBV Feder in OpenMBV visualisiert.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:sequence>
-                <xs:group ref="OpenMBVCoilSpringParameters"/>
-              </xs:sequence>
-            </xs:complexType> 
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -2950,11 +2972,7 @@
     <xs:complexContent>
       <xs:extension base="ElementType">
         <xs:sequence>
-          <xs:element name="enableOpenMBV" minOccurs="0">  
-            <xs:complexType>
-              <xs:group ref="OpenMBVFrameParameters"/>
-            </xs:complexType> 
-          </xs:element>
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVFrameParameters"/>  
           <xs:element name="openMBVRigidBody" minOccurs="0">  
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
@@ -3088,15 +3106,12 @@
               </xs:documentation>
             </xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVColoredBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -3136,15 +3151,12 @@
               </xs:documentation>
             </xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVColoredBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -3201,15 +3213,12 @@
               </xs:annotation>
             </xs:element>
           </xs:choice>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVColoredBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -3229,15 +3238,12 @@
     <xs:complexContent>
       <xs:extension base="RigidContourType">
         <xs:sequence>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVLineParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVLineParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -3258,11 +3264,7 @@
         <xs:sequence>
           <xs:element name="length" type="pv:lengthScalar">
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
-            <xs:complexType>
-              <xs:group ref="OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
-          </xs:element>
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVColoredBodyParameters"/>
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>
@@ -3293,11 +3295,7 @@
       <xs:extension base="CompoundContourType">
         <xs:sequence>
           <xs:element name="length" type="pv:lengthVector"/>
-          <xs:element name="enableOpenMBV" minOccurs="0">
-            <xs:complexType>
-              <xs:group ref="OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
-          </xs:element>
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVColoredBodyParameters"/>
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>
@@ -3316,15 +3314,12 @@
     <xs:complexContent>
       <xs:extension base="RigidContourType">
         <xs:sequence>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVPlaneParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVPlaneParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -3395,15 +3390,12 @@
     <xs:complexContent>
       <xs:extension base="RigidContourType">
         <xs:sequence>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVColoredBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -3430,15 +3422,12 @@
               </xs:documentation>
             </xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVColoredBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -3550,15 +3539,12 @@
                 Definiert, ob die Kontur offen ist.
             </xs:documentation></xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVPlanarContourParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVPlanarContourParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -3617,15 +3603,12 @@
                 Definiert, ob die Kontur offen ist.
             </xs:documentation></xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVColoredBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -3688,15 +3671,12 @@
                 Definiert, ob die Kontur in xi-Richtung offen ist.
             </xs:documentation></xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVSpatialContourParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVSpatialContourParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -3779,15 +3759,12 @@
                 Definiert, ob die Kontur in xi-Richtung offen ist.
             </xs:documentation></xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVColoredBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -3826,15 +3803,12 @@
               </xs:documentation>
             </xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVColoredBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -3908,15 +3882,12 @@
               </xs:documentation>
             </xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVColoredBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -3983,15 +3954,12 @@
               </xs:documentation>
             </xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVColoredBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -4058,15 +4026,12 @@
               </xs:documentation>
             </xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVColoredBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -4133,15 +4098,12 @@
               </xs:documentation>
             </xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVColoredBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -4192,15 +4154,12 @@
               </xs:documentation>
             </xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVColoredBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -4262,15 +4221,12 @@
                 Definiert, ob die Kontur in xi-Richtung offen ist.
             </xs:documentation></xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVSpatialContourParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVSpatialContourParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -4351,15 +4307,12 @@
                 Definiert, ob die Kontur in xi-Richtung offen ist.
             </xs:documentation></xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVSpatialContourParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVSpatialContourParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -6904,16 +6857,8 @@
               <xs:attribute name="ref" type="FrameReferenceType" use="required"/>
             </xs:complexType>
           </xs:element>
-          <xs:element name="enableOpenMBVForce" minOccurs="0">  
-            <xs:complexType>
-              <xs:group ref="OpenMBVInteractionArrowParameters"/>
-            </xs:complexType> 
-          </xs:element>
-          <xs:element name="enableOpenMBVMoment" minOccurs="0">  
-            <xs:complexType>
-              <xs:group ref="OpenMBVInteractionArrowParameters"/>
-            </xs:complexType> 
-          </xs:element>
+          <xs:element name="enableOpenMBVForce" minOccurs="0" type="OpenMBVInteractionArrowParameters"/>
+          <xs:element name="enableOpenMBVMoment" minOccurs="0" type="OpenMBVInteractionArrowParameters"/>
         </xs:sequence> 
       </xs:extension>
     </xs:complexContent>
@@ -6948,41 +6893,24 @@
               <xs:attribute name="ref" type="FrameReferenceType" use="required"/>
             </xs:complexType>
           </xs:element>
-          <xs:element name="enableOpenMBVForce" minOccurs="0">
-            <xs:complexType>
-              <xs:group ref="OpenMBVInteractionArrowParameters"/>
-            </xs:complexType>
-          </xs:element>
-          <xs:element name="enableOpenMBVMoment" minOccurs="0">
-            <xs:complexType>
-              <xs:group ref="OpenMBVInteractionArrowParameters"/>
-            </xs:complexType>
-          </xs:element>
-          <xs:element name="enableOpenMBVContactPoints" minOccurs="0">
+          <xs:element name="enableOpenMBVForce" minOccurs="0" type="OpenMBVInteractionArrowParameters"/>
+          <xs:element name="enableOpenMBVMoment" minOccurs="0" type="OpenMBVInteractionArrowParameters"/>
+          <xs:element name="enableOpenMBVContactPoints" minOccurs="0" type="OpenMBVFrameParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung von zwei OpenMBV Koordinatensystemen in den jeweiligen Kontaktpunkten zur Repräsentation der begleitenden Dreibeine <object class="inlineeqn">\left(\boldsymbol{n},\boldsymbol{t}_1,\boldsymbol{t}_2\right)</object> bestehend aus Normale und den beiden Tangenten.<br/>
                 Bei geschlossenem Kontakt fallen die Kontaktpunkte zusammen.<br/>
                 Bei offenem Kontakt liegen die Kontaktpunkte auf den Konturen und haben minimalen Abstand.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVFrameParameters"/>
-            </xs:complexType> 
           </xs:element>
-          <xs:element name="enableOpenMBVNormalForce" minOccurs="0">
+          <xs:element name="enableOpenMBVNormalForce" minOccurs="0" type="OpenMBVInteractionArrowParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
                 Wenn angegeben, wird die Kontaktkraft in Normalenrichtung durch einen OpenMBV Pfeil mit Wirkung auf die Kontur des zweiten Körpers in OpenMBV visualisiert.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVInteractionArrowParameters"/>
-            </xs:complexType> 
           </xs:element>
-          <xs:element name="enableOpenMBVTangentialForce" minOccurs="0">
+          <xs:element name="enableOpenMBVTangentialForce" minOccurs="0" type="OpenMBVInteractionArrowParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
                 Wenn angegeben, wird die Reibkraft durch einen OpenMBV Pfeil mit Wirkung auf die Kontur des zweiten Körpers in OpenMBV visualisiert.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVInteractionArrowParameters"/>
-            </xs:complexType> 
           </xs:element>
         </xs:sequence> 
       </xs:extension>
@@ -7018,41 +6946,24 @@
               <xs:attribute name="ref" type="FrameReferenceType" use="required"/>
             </xs:complexType>
           </xs:element>
-          <xs:element name="enableOpenMBVForce" minOccurs="0">
-            <xs:complexType>
-              <xs:group ref="OpenMBVArrowParameters"/>
-            </xs:complexType>
-          </xs:element>
-          <xs:element name="enableOpenMBVMoment" minOccurs="0">
-            <xs:complexType>
-              <xs:group ref="OpenMBVArrowParameters"/>
-            </xs:complexType>
-          </xs:element>
-          <xs:element name="enableOpenMBVContactPoints" minOccurs="0">
+          <xs:element name="enableOpenMBVForce" minOccurs="0" type="OpenMBVArrowParameters"/>
+          <xs:element name="enableOpenMBVMoment" minOccurs="0" type="OpenMBVArrowParameters"/>
+          <xs:element name="enableOpenMBVContactPoints" minOccurs="0" type="OpenMBVFrameParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung von zwei OpenMBV Koordinatensystemen in den jeweiligen Kontaktpunkten zur Repräsentation der begleitenden Dreibeine <object class="inlineeqn">\left(\boldsymbol{n},\boldsymbol{t}_1,\boldsymbol{t}_2\right)</object> bestehend aus Normale und den beiden Tangenten.<br/>
                 Bei geschlossenem Kontakt fallen die Kontaktpunkte zusammen.<br/>
                 Bei offenem Kontakt liegen die Kontaktpunkte auf den Konturen und haben minimalen Abstand.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVFrameParameters"/>
-            </xs:complexType>
           </xs:element>
-          <xs:element name="enableOpenMBVNormalForce" minOccurs="0">
+          <xs:element name="enableOpenMBVNormalForce" minOccurs="0" type="OpenMBVArrowParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
                 Wenn angegeben, wird die Kontaktkraft in Normalenrichtung durch einen OpenMBV Pfeil mit Wirkung auf die Kontur des zweiten Körpers in OpenMBV visualisiert.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVArrowParameters"/>
-            </xs:complexType>
           </xs:element>
-          <xs:element name="enableOpenMBVTangentialForce" minOccurs="0">
+          <xs:element name="enableOpenMBVTangentialForce" minOccurs="0" type="OpenMBVArrowParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
                 Wenn angegeben, wird die Reibkraft durch einen OpenMBV Pfeil mit Wirkung auf die Kontur des zweiten Körpers in OpenMBV visualisiert.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVArrowParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -7088,16 +6999,8 @@
               <xs:attribute name="ref" type="FrameReferenceType" use="required"/>
             </xs:complexType>
           </xs:element>
-          <xs:element name="enableOpenMBVForce" minOccurs="0">  
-            <xs:complexType>
-              <xs:group ref="OpenMBVInteractionArrowParameters"/>
-            </xs:complexType> 
-          </xs:element>
-          <xs:element name="enableOpenMBVMoment" minOccurs="0">  
-            <xs:complexType>
-              <xs:group ref="OpenMBVInteractionArrowParameters"/>
-            </xs:complexType> 
-          </xs:element>
+          <xs:element name="enableOpenMBVForce" minOccurs="0" type="OpenMBVInteractionArrowParameters"/>
+          <xs:element name="enableOpenMBVMoment" minOccurs="0" type="OpenMBVInteractionArrowParameters"/>
         </xs:sequence> 
       </xs:extension>
     </xs:complexContent>
@@ -7142,61 +7045,34 @@
               <xs:attribute name="ref" type="FrameReferenceType" use="required"/>
             </xs:complexType>
           </xs:element>
-          <xs:element name="enableOpenMBVWeight" minOccurs="0">
+          <xs:element name="enableOpenMBVWeight" minOccurs="0" type="OpenMBVArrowParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
               Wenn angegeben, wird die Gewichtskraft durch einen OpenMBV Pfeil in OpenMBV visualisiert.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVArrowParameters"/>
-            </xs:complexType> 
           </xs:element>
-          <xs:element name="enableOpenMBVJointForce" minOccurs="0">
+          <xs:element name="enableOpenMBVJointForce" minOccurs="0" type="OpenMBVInteractionArrowParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
               Wenn angegeben, wird die Gelenkkraft durch einen OpenMBV Pfeil in OpenMBV visualisiert.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVInteractionArrowParameters"/>
-            </xs:complexType> 
           </xs:element>
-          <xs:element name="enableOpenMBVJointMoment" minOccurs="0">
+          <xs:element name="enableOpenMBVJointMoment" minOccurs="0" type="OpenMBVInteractionArrowParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
               Wenn angegeben, wird das Gelenkmoment durch einen OpenMBV Pfeil in OpenMBV visualisiert.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVInteractionArrowParameters"/>
-            </xs:complexType> 
           </xs:element>
-          <xs:element name="enableOpenMBVAxisOfRotation" minOccurs="0">
-            <xs:complexType>
-              <xs:group ref="OpenMBVArrowParameters"/>
-            </xs:complexType>
-          </xs:element>
-          <xs:element name="enableOpenMBVMomentum" minOccurs="0">
+          <xs:element name="enableOpenMBVAxisOfRotation" minOccurs="0" type="OpenMBVArrowParameters"/>
+          <xs:element name="enableOpenMBVMomentum" minOccurs="0" type="OpenMBVArrowParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
               Wenn angegeben, wird der Impuls durch einen OpenMBV Pfeil in OpenMBV visualisiert.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVArrowParameters"/>
-            </xs:complexType>
           </xs:element>
-          <xs:element name="enableOpenMBVAngularMomentum" minOccurs="0">
+          <xs:element name="enableOpenMBVAngularMomentum" minOccurs="0" type="OpenMBVArrowParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
               Wenn angegeben, wird der Drehimpuls durch einen OpenMBV Pfeil in OpenMBV visualisiert.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVArrowParameters"/>
-            </xs:complexType>
           </xs:element>
-          <xs:element name="enableOpenMBVDerivativeOfMomentum" minOccurs="0">
-            <xs:complexType>
-              <xs:group ref="OpenMBVArrowParameters"/>
-            </xs:complexType>
-          </xs:element>
-          <xs:element name="enableOpenMBVDerivativeOfAngularMomentum" minOccurs="0">
-            <xs:complexType>
-              <xs:group ref="OpenMBVArrowParameters"/>
-            </xs:complexType>
-          </xs:element>
+          <xs:element name="enableOpenMBVDerivativeOfMomentum" minOccurs="0" type="OpenMBVArrowParameters"/>
+          <xs:element name="enableOpenMBVDerivativeOfAngularMomentum" minOccurs="0" type="OpenMBVArrowParameters"/>
         </xs:sequence> 
       </xs:extension>
     </xs:complexContent>
@@ -7231,31 +7107,11 @@
               <xs:attribute name="ref" type="FrameReferenceType" use="required"/>
             </xs:complexType>
           </xs:element>
-          <xs:element name="enableOpenMBVPosition" minOccurs="0">
-            <xs:complexType>
-              <xs:group ref="OpenMBVArrowParameters"/>
-            </xs:complexType>
-          </xs:element>
-          <xs:element name="enableOpenMBVVelocity" minOccurs="0">
-            <xs:complexType>
-              <xs:group ref="OpenMBVArrowParameters"/>
-            </xs:complexType>
-          </xs:element>
-          <xs:element name="enableOpenMBVAngularVelocity" minOccurs="0">
-            <xs:complexType>
-              <xs:group ref="OpenMBVArrowParameters"/>
-            </xs:complexType>
-          </xs:element>
-          <xs:element name="enableOpenMBVAcceleration" minOccurs="0">
-            <xs:complexType>
-              <xs:group ref="OpenMBVArrowParameters"/>
-            </xs:complexType>
-          </xs:element>
-          <xs:element name="enableOpenMBVAngularAcceleration" minOccurs="0">
-            <xs:complexType>
-              <xs:group ref="OpenMBVArrowParameters"/>
-            </xs:complexType>
-          </xs:element>
+          <xs:element name="enableOpenMBVPosition" minOccurs="0" type="OpenMBVArrowParameters"/>
+          <xs:element name="enableOpenMBVVelocity" minOccurs="0" type="OpenMBVArrowParameters"/>
+          <xs:element name="enableOpenMBVAngularVelocity" minOccurs="0" type="OpenMBVArrowParameters"/>
+          <xs:element name="enableOpenMBVAcceleration" minOccurs="0" type="OpenMBVArrowParameters"/>
+          <xs:element name="enableOpenMBVAngularAcceleration" minOccurs="0" type="OpenMBVArrowParameters"/>
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>
@@ -7290,11 +7146,7 @@
               <xs:attribute name="ref" type="FrameReferenceType" use="required"/>
             </xs:complexType>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
-            <xs:complexType>
-              <xs:group ref="OpenMBVArrowParameters"/>
-            </xs:complexType>
-          </xs:element>
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVArrowParameters"/>
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>
@@ -7309,63 +7161,42 @@
     <xs:complexContent>
       <xs:extension base="MechanicalLinkObserverType">
         <xs:sequence>
-          <xs:element name="enableOpenMBVContactPoints" minOccurs="0">
+          <xs:element name="enableOpenMBVContactPoints" minOccurs="0" type="OpenMBVFrameParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung von zwei OpenMBV Koordinatensystemen in den jeweiligen Kontaktpunkten zur Repräsentation der begleitenden Dreibeine <object class="inlineeqn">\left(\boldsymbol{n},\boldsymbol{t}_1,\boldsymbol{t}_2\right)</object> bestehend aus Normale und den beiden Tangenten.<br/>
                 Bei geschlossenem Kontakt fallen die Kontaktpunkte zusammen.<br/>
                 Bei offenem Kontakt liegen die Kontaktpunkte auf den Konturen und haben minimalen Abstand.
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVFrameParameters"/>
-            </xs:complexType>
           </xs:element>
-          <xs:element name="enableOpenMBVNormalForce" minOccurs="0">
+          <xs:element name="enableOpenMBVNormalForce" minOccurs="0" type="OpenMBVInteractionArrowParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
                 tbd
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVInteractionArrowParameters"/>
-            </xs:complexType>
           </xs:element>
-          <xs:element name="enableOpenMBVLongitudinalForce" minOccurs="0">
+          <xs:element name="enableOpenMBVLongitudinalForce" minOccurs="0" type="OpenMBVInteractionArrowParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
                 tbd
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVInteractionArrowParameters"/>
-            </xs:complexType>
           </xs:element>
-          <xs:element name="enableOpenMBVLateralForce" minOccurs="0">
+          <xs:element name="enableOpenMBVLateralForce" minOccurs="0" type="OpenMBVInteractionArrowParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
                 tbd
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVInteractionArrowParameters"/>
-            </xs:complexType>
           </xs:element>
-          <xs:element name="enableOpenMBVOverturningMoment" minOccurs="0">
+          <xs:element name="enableOpenMBVOverturningMoment" minOccurs="0" type="OpenMBVInteractionArrowParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
                 tbd
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVInteractionArrowParameters"/>
-            </xs:complexType>
           </xs:element>
-          <xs:element name="enableOpenMBVRollingResistanceMoment" minOccurs="0">
+          <xs:element name="enableOpenMBVRollingResistanceMoment" minOccurs="0" type="OpenMBVInteractionArrowParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
                 tbd
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVInteractionArrowParameters"/>
-            </xs:complexType>
           </xs:element>
-          <xs:element name="enableOpenMBVAligningMoment" minOccurs="0">
+          <xs:element name="enableOpenMBVAligningMoment" minOccurs="0" type="OpenMBVInteractionArrowParameters">
             <xs:annotation><xs:documentation xml:lang="de" xmlns="">
                 tbd
             </xs:documentation></xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVInteractionArrowParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>

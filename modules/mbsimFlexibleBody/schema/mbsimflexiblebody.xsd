@@ -24,7 +24,7 @@
     </xs:documentation>
   </xs:annotation>
 
-  <xs:group name="OpenMBVFlexibleBodyParameters">
+  <xs:complexType name="OpenMBVFlexibleBodyParameters">
     <xs:annotation><xs:documentation xml:lang="de" xmlns="">
       Darstellung eines flexiblen Körpers.
       Auswahl der Farbdarstellung:
@@ -43,11 +43,14 @@
         <li>equivalentStress: Vergleichsspannung</li>
       </ul>
     </xs:documentation></xs:annotation>
-    <xs:sequence>
-      <xs:group ref="mbsim:OpenMBVDynamicColoredBodyParameters"/>
-      <xs:element name="visualization" type="pv:stringFullEval" minOccurs="0"/>
-    </xs:sequence>
-  </xs:group>
+    <xs:complexContent>
+      <xs:extension base="mbsim:OpenMBVDynamicColoredBodyParameters">
+        <xs:sequence>
+          <xs:element name="visualization" type="pv:stringFullEval" minOccurs="0"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
 
   <xs:group name="CommonFlexibleFfrBody">
     <xs:sequence>
@@ -947,15 +950,12 @@
               </xs:documentation>
             </xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBVFrameK" minOccurs="0">
+          <xs:element name="enableOpenMBVFrameK" minOccurs="0" type="mbsim:OpenMBVFrameParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung des Referenzkoordinatensystems "K" dieses Körpers in OpenMBV.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="mbsim:OpenMBVFrameParameters"/>
-            </xs:complexType>
           </xs:element>
           <xs:element name="plotFeatureFrameK" minOccurs="0" maxOccurs="unbounded">
             <xs:annotation>
@@ -995,15 +995,12 @@
             </xs:annotation>
           </xs:element>
           <xs:group ref="CommonFlexibleFfrBody"/>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="OpenMBVFlexibleBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="OpenMBVFlexibleBodyParameters"/>
-            </xs:complexType>
           </xs:element>
           <xs:element name="openMBVNodeNumbers" type="pv:nounitVector" minOccurs="0">
              <xs:annotation>
@@ -1019,15 +1016,12 @@
               </xs:documentation>
             </xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBVFrameK" minOccurs="0">
+          <xs:element name="enableOpenMBVFrameK" minOccurs="0" type="mbsim:OpenMBVFrameParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung des Referenzkoordinatensystems "K" dieses Körpers in OpenMBV.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="mbsim:OpenMBVFrameParameters"/>
-            </xs:complexType>
           </xs:element>
           <xs:element name="plotFeatureFrameK" minOccurs="0" maxOccurs="unbounded">
             <xs:annotation>
@@ -1088,15 +1082,12 @@
                 Definiert, ob die Kontur offen ist.
             </xs:documentation></xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="mbsim:OpenMBVColoredBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="mbsim:OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -1143,15 +1134,12 @@
                 Definiert, ob die Kontur offen ist.
             </xs:documentation></xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="mbsim:OpenMBVColoredBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="mbsim:OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -1215,15 +1203,12 @@
                 Definiert, ob die Kontur in xi-Richtung offen ist.
             </xs:documentation></xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="mbsim:OpenMBVColoredBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="mbsim:OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -1287,15 +1272,12 @@
                 Definiert, ob die Kontur in xi-Richtung offen ist.
             </xs:documentation></xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="mbsim:OpenMBVColoredBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="mbsim:OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -1320,15 +1302,12 @@
               </xs:documentation>
             </xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="mbsim:OpenMBVColoredBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="mbsim:OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>

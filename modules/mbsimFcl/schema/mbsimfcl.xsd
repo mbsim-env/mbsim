@@ -49,11 +49,7 @@
       <xs:extension base="FclContourType">
         <xs:sequence>
           <xs:element name="length" type="pv:lengthVector"/>
-          <xs:element name="enableOpenMBV" minOccurs="0">
-            <xs:complexType>
-              <xs:group ref="mbsim:OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
-          </xs:element>
+          <xs:element name="enableOpenMBV" minOccurs="0" type="mbsim:OpenMBVColoredBodyParameters"/>
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>
@@ -77,15 +73,12 @@
               </xs:documentation>
             </xs:annotation>
           </xs:element>
-          <xs:element name="enableOpenMBV" minOccurs="0">
+          <xs:element name="enableOpenMBV" minOccurs="0" type="mbsim:OpenMBVColoredBodyParameters">
             <xs:annotation>
               <xs:documentation xml:lang="de" xmlns="">
                 Aktiviert die Visualisierung der Kontur.
               </xs:documentation>
             </xs:annotation>
-            <xs:complexType>
-              <xs:group ref="mbsim:OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
           </xs:element>
         </xs:sequence>
       </xs:extension>
@@ -105,11 +98,7 @@
         <xs:sequence>
           <xs:element name="normal" type="pv:nounitVector"/>
           <xs:element name="offset" type="pv:lengthScalar"/>
-          <xs:element name="enableOpenMBV" minOccurs="0">
-            <xs:complexType>
-              <xs:group ref="mbsim:OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
-          </xs:element>
+          <xs:element name="enableOpenMBV" minOccurs="0" type="mbsim:OpenMBVColoredBodyParameters"/>
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>
@@ -129,11 +118,7 @@
           <xs:element name="vertices" type="pv:lengthMatrix"/>
           <xs:element name="triangles" type="pv:indexMatrix"/>
           <xs:element name="collisionStructure" type="pv:stringFullEval" minOccurs="0"/>
-          <xs:element name="enableOpenMBV" minOccurs="0">
-            <xs:complexType>
-              <xs:group ref="mbsim:OpenMBVColoredBodyParameters"/>
-            </xs:complexType>
-          </xs:element>
+          <xs:element name="enableOpenMBV" minOccurs="0" type="mbsim:OpenMBVColoredBodyParameters"/>
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>

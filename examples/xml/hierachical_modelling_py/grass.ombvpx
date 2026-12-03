@@ -4,7 +4,7 @@
     "grass"
   </stringParameter>
   <vectorParameter name="size"><!-- the size of the grass in the local xy-plane. [xFrom, xTo, yFrom, yTo] -->
-    [-6, 8, -5, 5]
+    [-60, 80, -50, 50]
   </vectorParameter>
   <vectorParameter name="gridSize"><!-- the size of the grid in the local xy-plane.
          If negative no grid is used in this direction. -->

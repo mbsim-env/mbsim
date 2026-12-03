@@ -30,6 +30,7 @@
 #include <openmbvcppinterface/indexedlineset.h>
 #include <openmbvcppinterface/indexedfaceset.h>
 #include <xercesc/dom/DOMProcessingInstruction.hpp>
+#include <mbxmlutilshelper/utils.h>
 
 using namespace std;
 using namespace MBXMLUtils;
@@ -43,17 +44,26 @@ namespace MBSim {
     DOMProcessingInstruction *ID = E(e)->getFirstProcessingInstructionChildNamed("OPENMBV_ID");
     if(ID)
       id = X()%ID->getData();
+
+    if(E(e)->hasAttribute("skipInViewAll") && (E(e)->getAttribute("skipInViewAll")=="1" || E(e)->getAttribute("skipInViewAll")=="true"))
+      sva = true;
   }
 
   void OpenMBVBody::initializeObject(const shared_ptr<OpenMBV::Body> &object) {
     object->setID(id);
+    object->setSkipInViewAll(sva);
   }
 
   void OpenMBVRigidBody::initializeUsingXML(DOMElement *e) {
     OpenMBVColoredBody::initializeUsingXML(e);
     DOMElement *ee;
     ee=E(e)->getFirstElementChildNamed(MBSIM%"path");
-    if(ee) path = E(ee)->getText<bool>();
+    if(ee) {
+      MBXMLUtils::Deprecated::message(nullptr, "The <path> element is deprecated use a corresponding path attribute.", e);
+      path = E(ee)->getText<bool>();
+    }
+    if(E(e)->hasAttribute("path") && (E(e)->getAttribute("path")=="1" || E(e)->getAttribute("path")=="true"))
+      path = true;
   }
 
   void OpenMBVRigidBody::initializeObject(const shared_ptr<OpenMBV::RigidBody> &object) {
@@ -69,9 +79,19 @@ namespace MBSim {
     ee=E(e)->getFirstElementChildNamed(MBSIM%"transparency");
     if(ee) tp = E(ee)->getText<double>();
     ee=E(e)->getFirstElementChildNamed(MBSIM%"pointSize");
-    if(ee) ps = E(ee)->getText<double>();
+    if(ee) {
+      MBXMLUtils::Deprecated::message(nullptr, "The <pointSize> element is deprecated use a corresponding pointSize attribute.", e);
+      ps = E(ee)->getText<double>();
+    }
+    if(E(e)->hasAttribute("pointSize"))
+      ps = stod(E(e)->getAttribute("pointSize"));
     ee=E(e)->getFirstElementChildNamed(MBSIM%"lineWidth");
-    if(ee) lw = E(ee)->getText<double>();
+    if(ee) {
+      MBXMLUtils::Deprecated::message(nullptr, "The <lineWidth> element is deprecated use a corresponding lineWidth attribute.", e);
+      lw = E(ee)->getText<double>();
+    }
+    if(E(e)->hasAttribute("lineWidth"))
+      lw = stod(E(e)->getAttribute("lineWidth"));
   }
 
   void OpenMBVColoredBody::initializeObject(const shared_ptr<OpenMBV::DynamicColoredBody> &object) {
@@ -107,7 +127,7 @@ namespace MBSim {
     object->setMaximalColorValue(maxCol);
   }
 
-  OpenMBVArrow::OpenMBVArrow(double sL_, double sS_, const OpenMBVArrow::Type &type_, const OpenMBVArrow::ReferencePoint &refPoint_, unsigned int cR, double minCol, double maxCol, const fmatvec::Vec3 &dc, double tp, double ps, double lw, const OpenMBVArrow::Components &components_, bool createLocalFrame_) : OpenMBVDynamicColoredBody(cR,minCol,maxCol,dc,tp,ps,lw), sL(sL_), sS(sS_), type(type_), components(components_), refPoint(refPoint_), createLocalFrame(components==componentsInLocal?true:createLocalFrame_) {
+  OpenMBVArrow::OpenMBVArrow(double sL_, double sS_, const OpenMBVArrow::Type &type_, const OpenMBVArrow::ReferencePoint &refPoint_, unsigned int cR, double minCol, double maxCol, const fmatvec::Vec3 &dc, double tp, double ps, double lw, const OpenMBVArrow::Components &components_, bool createLocalFrame_, bool sva) : OpenMBVDynamicColoredBody(cR,minCol,maxCol,dc,tp,ps,lw,sva), sL(sL_), sS(sS_), type(type_), components(components_), refPoint(refPoint_), createLocalFrame(components==componentsInLocal?true:createLocalFrame_) {
     cRL.resize(2);
     cRL[0]="none";
     cRL[1]="absoluteValue";
@@ -164,7 +184,7 @@ namespace MBSim {
     object->setCreateLocalFrame(components==componentsInLocal?true:false);
   }
 
-  OpenMBVInteractionArrow::OpenMBVInteractionArrow(unsigned int sI_, double sL, double sS, const OpenMBVArrow::Type &type, const OpenMBVArrow::ReferencePoint &refPoint, unsigned int cR, double minCol, double maxCol, const fmatvec::Vec3 &dc, double tp, double ps, double lw, const OpenMBVArrow::Components &components, bool createLocalFrame) : OpenMBVArrow(sL,sS,type,refPoint,cR,minCol,maxCol,dc,tp,ps,lw,components, createLocalFrame), sI(sI_) {
+  OpenMBVInteractionArrow::OpenMBVInteractionArrow(unsigned int sI_, double sL, double sS, const OpenMBVArrow::Type &type, const OpenMBVArrow::ReferencePoint &refPoint, unsigned int cR, double minCol, double maxCol, const fmatvec::Vec3 &dc, double tp, double ps, double lw, const OpenMBVArrow::Components &components, bool createLocalFrame, bool sva) : OpenMBVArrow(sL,sS,type,refPoint,cR,minCol,maxCol,dc,tp,ps,lw,components, createLocalFrame, sva), sI(sI_) {
   }
 
   void OpenMBVInteractionArrow::initializeUsingXML(DOMElement *e) {
@@ -184,7 +204,7 @@ namespace MBSim {
     OpenMBVArrow::initializeObject(object);
   }
 
-  OpenMBVFrictionArrow::OpenMBVFrictionArrow(unsigned int sI, double sL, double sS, const OpenMBVArrow::Type &type, const OpenMBVArrow::ReferencePoint &refPoint, unsigned int cR, double minCol, double maxCol, const fmatvec::Vec3 &dc, double tp, double ps, double lw, const OpenMBVArrow::Components &components, bool createLocalFrame) : OpenMBVInteractionArrow(sI,sL,sS,type,refPoint,cR,minCol,maxCol,dc,tp,ps,lw,components, createLocalFrame) {
+  OpenMBVFrictionArrow::OpenMBVFrictionArrow(unsigned int sI, double sL, double sS, const OpenMBVArrow::Type &type, const OpenMBVArrow::ReferencePoint &refPoint, unsigned int cR, double minCol, double maxCol, const fmatvec::Vec3 &dc, double tp, double ps, double lw, const OpenMBVArrow::Components &components, bool createLocalFrame, bool sva) : OpenMBVInteractionArrow(sI,sL,sS,type,refPoint,cR,minCol,maxCol,dc,tp,ps,lw,components, createLocalFrame, sva) {
     cRL.resize(3);
     cRL[0]="none";
     cRL[1]="absoluteValue";
@@ -258,7 +278,7 @@ namespace MBSim {
     object->setLength(0,l(0),l(1));
   }
 
-  OpenMBVCoilSpring::OpenMBVCoilSpring(double r_, double cr_, double sf_, double n_, double l_, OpenMBVCoilSpring::Type type_, unsigned int cR, double minCol, double maxCol, const fmatvec::Vec3 &dc, double tp, double ps, double lw) : OpenMBVDynamicColoredBody(cR,minCol,maxCol,dc,tp,ps,lw), r(r_), cr(cr_), sf(sf_), n(n_), l(l_), type(type_) {
+  OpenMBVCoilSpring::OpenMBVCoilSpring(double r_, double cr_, double sf_, double n_, double l_, OpenMBVCoilSpring::Type type_, unsigned int cR, double minCol, double maxCol, const fmatvec::Vec3 &dc, double tp, double ps, double lw, bool sva) : OpenMBVDynamicColoredBody(cR,minCol,maxCol,dc,tp,ps,lw,sva), r(r_), cr(cr_), sf(sf_), n(n_), l(l_), type(type_) {
     cRL.resize(5);
     cRL[0]="none";
     cRL[1]="deflection";
