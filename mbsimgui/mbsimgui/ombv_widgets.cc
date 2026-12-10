@@ -161,9 +161,25 @@ namespace MBSimGUI {
   DOMElement* MBSOMBVColoreBodyWidget::initializeUsingXML(DOMElement *e) {
     diffuseColor->initializeUsingXML(e);
     transparency->initializeUsingXML(e);
-    pointSize->initializeUsingXML(e);
-    lineWidth->initializeUsingXML(e);
+    if(E(e)->hasAttribute("pointSize")) {
+      pointSize->setActive(true);
+      pointSize->getFirstWidget<VariableWidget>()->setValue(QString::fromStdString(E(e)->getAttribute("pointSize")));
+    }
+    if(E(e)->hasAttribute("lineWidth")) {
+      lineWidth->setActive(true);
+      lineWidth->getFirstWidget<VariableWidget>()->setValue(QString::fromStdString(E(e)->getAttribute("lineWidth")));
+    }
     return e;
+  }
+
+  DOMElement* MBSOMBVColoreBodyWidget::writeXMLFile(DOMNode *parent, xercesc::DOMNode *ref) {
+    diffuseColor->writeXMLFile(parent);
+    transparency->writeXMLFile(parent);
+    if(pointSize->isActive())
+      E(static_cast<DOMElement*>(parent))->setAttribute("pointSize", pointSize->getFirstWidget<VariableWidget>()->getValue().toStdString());
+    if(lineWidth->isActive())
+      E(static_cast<DOMElement*>(parent))->setAttribute("lineWidth", lineWidth->getFirstWidget<VariableWidget>()->getValue().toStdString());
+    return static_cast<DOMElement*>(parent);
   }
 
   MBSOMBVRigidBodyWidget::MBSOMBVRigidBodyWidget() : MBSOMBVColoreBodyWidget() {
@@ -173,22 +189,18 @@ namespace MBSimGUI {
 
   DOMElement* MBSOMBVRigidBodyWidget::initializeUsingXML(DOMElement *element) {
     DOMElement *e=MBSOMBVColoreBodyWidget::initializeUsingXML(element);
-    path->initializeUsingXML(e);
+    if(E(element)->hasAttribute("path")) {
+      path->setActive(true);
+      path->getFirstWidget<VariableWidget>()->setValue(QString::fromStdString(E(element)->getAttribute("path")));
+    }
     return e;
   }
 
   DOMElement* MBSOMBVRigidBodyWidget::writeXMLFile(DOMNode *parent, xercesc::DOMNode *ref) {
     DOMElement *e=MBSOMBVColoreBodyWidget::writeXMLFile(parent);
-    path->writeXMLFile(e);
+    if(path->isActive())
+      E(e)->setAttribute("path", path->getFirstWidget<VariableWidget>()->getValue().toStdString());
     return e;
-  }
-
-  DOMElement* MBSOMBVColoreBodyWidget::writeXMLFile(DOMNode *parent, xercesc::DOMNode *ref) {
-    diffuseColor->writeXMLFile(parent);
-    transparency->writeXMLFile(parent);
-    pointSize->writeXMLFile(parent);
-    lineWidth->writeXMLFile(parent);
-    return static_cast<DOMElement*>(parent);
   }
 
   MBSOMBVDynamicColoreBodyWidget::MBSOMBVDynamicColoreBodyWidget(const vector<QString> &c, const vector<QString> &cRL) : MBSOMBVColoreBodyWidget(c) {
