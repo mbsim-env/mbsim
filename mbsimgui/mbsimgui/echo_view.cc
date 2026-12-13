@@ -69,9 +69,7 @@ namespace MBSimGUI {
       protected:
         void contextMenuEvent(QContextMenuEvent *e) override {
           if(auto link = anchorAt(e->pos()); !link.isEmpty()) {
-            QUrl url(link);
-            url.setScheme("file");
-            echoView->linkRightClicked(url);
+            echoView->linkRightClicked(QUrl(link.startsWith("file:")?link:"file:"+link));
             return;
           }
           QTextBrowser::contextMenuEvent(e);
