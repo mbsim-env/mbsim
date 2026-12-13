@@ -36,8 +36,8 @@ mbsimxml.html: $(srcdir)/genContent.xsl combindedSchema.xsd
 	sed -re "s/ xmlns:[^ ]+ *= *\"[^\"]+\"//g" mbsimxml.html > mbsimxml.html_ || exit 1; \
 	mv -f mbsimxml.html_ mbsimxml.html || exit 1
 	RET=0; \
-	$(prefix)/share/fmatvec/checkHtml/checkHtml.sh mbsimxml.html || RET=1; \
-	$(prefix)/share/fmatvec/checkHtml/checkMathJax.sh mbsimxml.html || RET=1; \
+	cmake -P $(prefix)/share/fmatvec/checkHtml/checkHtml.cmake mbsimxml.html || RET=1; \
+	cmake -P $(prefix)/share/fmatvec/checkHtml/checkMathJax.cmake mbsimxml.html || RET=1; \
 	test $$RET -ne 0 && exit 1 || exit 0
 
 
