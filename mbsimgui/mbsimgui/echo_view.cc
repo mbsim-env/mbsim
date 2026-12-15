@@ -69,7 +69,7 @@ namespace MBSimGUI {
       protected:
         void contextMenuEvent(QContextMenuEvent *e) override {
           if(auto link = anchorAt(e->pos()); !link.isEmpty()) {
-            echoView->linkRightClicked(QUrl(link.startsWith("file:")?link:"file:"+link));
+            echoView->linkRightClicked(QUrl(link));
             return;
           }
           QTextBrowser::contextMenuEvent(e);
@@ -273,7 +273,10 @@ R"+(</pre>
     return size;
   }
 
-  void EchoView::linkClicked(const QUrl &link, OptionsDialog::ErrorLinkAction action) {
+  void EchoView::linkClicked(const QUrl &link_, OptionsDialog::ErrorLinkAction action) {
+    // add scheme to url if necessary
+    auto link = link_.toEncoded().startsWith("file:")?link_:QUrl("file:"+link_.toEncoded());
+
     // get the xpath
     auto xpath = QUrlQuery(link).queryItemValue("xpath").toStdString();
 
@@ -399,7 +402,9 @@ R"+(</pre>
       QDesktopServices::openUrl(link.path());
   }
 
-  void EchoView::linkRightClicked(const QUrl &link) {
+  void EchoView::linkRightClicked(const QUrl &link_) {
+    // add scheme to url if necessary
+    auto link = link_.toEncoded().startsWith("file:")?link_:QUrl("file:"+link_.toEncoded());
     QSettings settings;
     auto action = static_cast<OptionsDialog::ErrorLinkAction>(settings.value("mainwindow/options/errorLinkAction", true).toInt());
     QMenu menu;
