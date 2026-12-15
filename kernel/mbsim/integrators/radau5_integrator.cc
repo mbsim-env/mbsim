@@ -411,77 +411,104 @@ namespace MBSim {
     try { // catch exception -> C code must catch all exceptions
       double curTimeAndState = numeric_limits<double>::min(); // just a value which will never be reached
       double tRoot = *t;
+      double tLast = *told;
+
+      // plot all plot-steps from tOld up to the parameter tMax
+      auto plotting = [self, &curTimeAndState, cont, lrc, t, told](double tMax) {
+        while(tMax >= self->tPlot) {
+          if(curTimeAndState != self->tPlot) {
+            curTimeAndState = self->tPlot;
+            self->system->setTime(self->tPlot);
+            for(int i=1; i<=self->system->getzSize(); i++)
+              self->system->getState()(i-1) = CONTR5(&i,&self->tPlot,cont,lrc);
+          }
+          self->system->resetUpToDate();
+          if(self->formalism) {
+            for(int i=self->system->getzSize()+1; i<=self->system->getzSize()+self->system->getlaSize(); i++)
+              self->system->getla(false)(i-(self->system->getzSize()+1)) = CONTR5(&i,&self->tPlot,cont,lrc);
+            self->system->setUpdatela(false);
+          }
+          self->system->plot();
+          if(self->msgAct(Status))
+            self->msg(Status) << "   t = " <<  self->tPlot << ",\tdt = "<< *t-*told << flush;
+
+          self->system->updateInternalState();
+
+          self->tPlot += self->dtOut;
+        }
+      };
 
       // root-finding
       if(self->system->getsvSize()) {
-        self->system->setTime(*t);
-        curTimeAndState = *t;
-        self->system->setState(Vec(self->system->getzSize(),y));
-        self->system->resetUpToDate();
-        self->shift = self->signChangedWRTsvLast(self->system->evalsv());
-        // if a root exists in the current step ...
-        if(self->shift) {
-          // ... search the first root and set step.second to this time
-          double dt = *t-*told;
-          while(dt>self->dtRoot) {
-            dt/=2;
-            double tCheck = tRoot-dt;
-            self->system->setTime(tCheck);
-            curTimeAndState = tCheck;
-            for(int i=1; i<=self->system->getzSize(); i++)
-              self->system->getState()(i-1) = CONTR5(&i,&tCheck,cont,lrc);
-            self->system->resetUpToDate();
-            if(self->signChangedWRTsvLast(self->system->evalsv()))
-              tRoot = tCheck;
-          }
-          if(curTimeAndState != tRoot) {
-            curTimeAndState = tRoot;
-            self->system->setTime(tRoot);
-            for(int i=1; i<=self->system->getzSize(); i++)
-              self->system->getState()(i-1) = CONTR5(&i,&tRoot,cont,lrc);
-          }
+        bool searchNextRoot;
+        do {
+          tRoot = *t;
+          self->system->setTime(*t);
+          curTimeAndState = *t;
+          self->system->setState(Vec(self->system->getzSize(),y));
           self->system->resetUpToDate();
-          auto &sv = self->system->evalsv();
-          auto &jsv = self->system->getjsv();
-          for(int i=0; i<sv.size(); ++i)
-            jsv(i)=self->svLast(i)*sv(i)<0;
-        }
+          searchNextRoot = false;
+          self->shift = self->signChangedWRTsvLast(self->system->evalsv());
+          // if a root exists in the current step ...
+          if(self->shift) {
+            // ... search the first root and set step.second to this time
+            double dt = *t-tLast;
+            while(dt>self->dtRoot) {
+              dt/=2;
+              double tCheck = tRoot-dt;
+              self->system->setTime(tCheck);
+              curTimeAndState = tCheck;
+              for(int i=1; i<=self->system->getzSize(); i++)
+                self->system->getState()(i-1) = CONTR5(&i,&tCheck,cont,lrc);
+              self->system->resetUpToDate();
+              if(self->signChangedWRTsvLast(self->system->evalsv()))
+                tRoot = tCheck;
+            }
+            if(curTimeAndState != tRoot) {
+              curTimeAndState = tRoot;
+              self->system->setTime(tRoot);
+              for(int i=1; i<=self->system->getzSize(); i++)
+                self->system->getState()(i-1) = CONTR5(&i,&tRoot,cont,lrc);
+            }
+            self->system->resetUpToDate();
+            auto &sv = self->system->evalsv();
+            auto &jsv = self->system->getjsv();
+            for(int i=0; i<sv.size(); ++i)
+              jsv(i)=self->svLast(i)*sv(i)<0;
+
+            // before checkRoot is called we need to do all other system actions (like plotting) since checkRoot may adapt the system
+            plotting(tRoot);
+            // now update the system system to the state at the root
+            if(curTimeAndState != tRoot) {
+              self->system->setTime(tRoot);
+              for(int i=1; i<=self->system->getzSize(); i++)
+                self->system->getState()(i-1) = CONTR5(&i,&tRoot,cont,lrc);
+            }
+            // plot before root
+            if(self->plotOnRoot) {
+              self->system->resetUpToDate();
+              self->system->plot();
+            }
+            // make the root call in the system (this may adapt the system)
+            self->system->resetUpToDate();
+            self->system->checkRoot();
+            // if its a rootID -1 just search the next root (no system reset is needed)
+            if(self->system->getRootID()==-1) {
+              DynamicSystemSolver::throwIfExitRequested();
+              searchNextRoot = true;
+              self->system->resetUpToDate();
+              self->svLast = self->system->evalsv();
+              tLast = tRoot;
+              self->msg(Info) << "System shift skipped at t = " << tRoot << " (rootID=-1)." << endl;
+            }
+          }
+        } while(searchNextRoot);
       }
 
-      while(tRoot >= self->tPlot) {
-        if(curTimeAndState != self->tPlot) {
-          curTimeAndState = self->tPlot;
-          self->system->setTime(self->tPlot);
-          for(int i=1; i<=self->system->getzSize(); i++)
-            self->system->getState()(i-1) = CONTR5(&i,&self->tPlot,cont,lrc);
-        }
-        self->system->resetUpToDate();
-        if(self->formalism) {
-          for(int i=self->system->getzSize()+1; i<=self->system->getzSize()+self->system->getlaSize(); i++)
-            self->system->getla(false)(i-(self->system->getzSize()+1)) = CONTR5(&i,&self->tPlot,cont,lrc);
-          self->system->setUpdatela(false);
-        }
-        self->system->plot();
-        if(self->msgAct(Status))
-          self->msg(Status) << "   t = " <<  self->tPlot << ",\tdt = "<< *t-*told << flush;
-
-        self->system->updateInternalState();
-
-        self->tPlot += self->dtOut;
-      }
+      plotting(tRoot);
 
       if(self->shift) {
         // shift the system
-        if(curTimeAndState != tRoot) {
-          self->system->setTime(tRoot);
-          for(int i=1; i<=self->system->getzSize(); i++)
-            self->system->getState()(i-1) = CONTR5(&i,&tRoot,cont,lrc);
-        }
-        if(self->plotOnRoot) {
-          self->system->resetUpToDate();
-          self->system->plot();
-        }
-        self->system->resetUpToDate();
         bool velProjWasCalled;
         bool posProjWasCalled;
         self->system->shift(velProjWasCalled, posProjWasCalled);
@@ -501,6 +528,7 @@ namespace MBSim {
           self->system->projectGeneralizedVelocities(1);
           self->drift = true;
         }
+        // plot after root
         if(self->plotOnRoot) {
           self->system->resetUpToDate();
           self->system->plot();

@@ -500,6 +500,7 @@ namespace MBSimFMI {
     if(shiftRequired) {
       // shift MBSim system
       dss->resetUpToDate();
+      dss->checkRoot();
       dss->shift();
       // A MBSim shift always changes state values (at least by a minimal projection)
       // This must be reported to the environment (the integrator must be resetted in this case).

@@ -482,6 +482,7 @@ namespace MBSim {
           self->system->plot();
         }
         self->system->resetUpToDate();
+        self->system->checkRoot();
         self->system->shift();
         if(self->formalism>1) { // DAE2, DAE3 or GGL
           self->system->calcgdSize(3); // IH

@@ -212,18 +212,17 @@ namespace MBSim {
     if (jsv(0)) {
       if (iSync) {
 	if ((*g)(getTime()) == 0)
-	  rootID = 1; // Kein Stoß, wenn neue Übersetzung Null ist
+	  ds->updateRootID(rootID=1); // Kein Stoß, wenn neue Übersetzung Null ist
 	else
-	  rootID = 3;
+	  ds->updateRootID(rootID=3);
       }
       else {
 	if (active or (i0 == 0))
-	  rootID = 1; // Synchronisation wenn sich Übersetzung ändert oder Null war
+	  ds->updateRootID(rootID=1); // Synchronisation wenn sich Übersetzung ändert oder Null war
 	else
-	  rootID = 2;
+	  ds->updateRootID(rootID=2);
       }
     }
-    ds->updateRootID(rootID);
   }
 
   void GeneralizedTransmission::updaterFactors() {

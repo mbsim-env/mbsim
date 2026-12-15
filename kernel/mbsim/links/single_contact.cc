@@ -1121,17 +1121,16 @@ namespace MBSim {
     rootID = 0;
     if (fcl->isSetValued() and jsv(0)) {
       if (gActive)
-        rootID = 1; // contact was closed -> opening
+        ds->updateRootID(rootID=1); // contact was closed -> opening
       else
-        rootID = 3; // contact was open -> impact
+        ds->updateRootID(rootID=3); // contact was open -> impact
     }
     if (fdf and fdf->isSetValued() and jsv(fcl->isSetValued())) {
       if (gdActive[tangential])
-        rootID = 1; // contact was sticking -> sliding
+        ds->updateRootID(rootID=1); // contact was sticking -> sliding
       else
-        rootID = 2; // contact was sliding -> sticking
+        ds->updateRootID(rootID=2); // contact was sliding -> sticking
     }
-    ds->updateRootID(rootID);
   }
 
   bool SingleContact::isNormalForceLawSetValued() const {

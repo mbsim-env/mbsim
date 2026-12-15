@@ -312,14 +312,13 @@ namespace MBSim {
   void GeneralizedClutch::checkRoot() {
     rootID = 0;
     if(e and jsv(0))
-      rootID = 1; // clutch was closed -> opening
+      ds->updateRootID(rootID=1); // clutch was closed -> opening
     if(jsv(e?1:0)) {
       if(gdActive)
-        rootID = 1; // contact was sticking -> sliding
+        ds->updateRootID(rootID=1); // contact was sticking -> sliding
       else
-        rootID = 2; // contact was sliding -> sticking
+        ds->updateRootID(rootID=2); // contact was sliding -> sticking
     }
-    ds->updateRootID(rootID);
   }
 
   void GeneralizedClutch::updaterFactors() {

@@ -338,6 +338,7 @@ namespace MBSim {
           self->system->plot();
         }
         self->system->resetUpToDate();
+        self->system->checkRoot();
         self->system->shift();
         if(self->plotOnRoot) {
           self->system->resetUpToDate();
