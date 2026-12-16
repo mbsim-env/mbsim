@@ -151,10 +151,10 @@ namespace MBSimGUI {
     transparency = new ExtWidget("Transparency",new ChoiceWidget(new ScalarWidgetFactory("0.3",vector<QStringList>(2,noUnitUnits()),vector<int>(2,1)),QBoxLayout::RightToLeft,5),true,false,MBSIM%"transparency");
     layout->addWidget(transparency);
 
-    pointSize = new ExtWidget("Point size",new ChoiceWidget(new ScalarWidgetFactory("0",vector<QStringList>(2,QStringList()),vector<int>(2,1)),QBoxLayout::RightToLeft,5),true,false,MBSIM%"pointSize");
+    pointSize = new ExtWidget("Point size",new ChoiceWidget(new ScalarWidgetFactory("0",vector<QStringList>(2,QStringList()),vector<int>(2,1)),QBoxLayout::RightToLeft,5),true,false,MBSIM%"pointSize"); // the xmlName is needed for legacy handling
     layout->addWidget(pointSize);
 
-    lineWidth = new ExtWidget("Line width",new ChoiceWidget(new ScalarWidgetFactory("0",vector<QStringList>(2,QStringList()),vector<int>(2,1)),QBoxLayout::RightToLeft,5),true,false,MBSIM%"lineWidth");
+    lineWidth = new ExtWidget("Line width",new ChoiceWidget(new ScalarWidgetFactory("0",vector<QStringList>(2,QStringList()),vector<int>(2,1)),QBoxLayout::RightToLeft,5),true,false,MBSIM%"lineWidth"); // the xmlName is needed for legacy handling
     layout->addWidget(lineWidth);
 
     skipInViewAll = new ExtWidget("Skip in view-all",new ChoiceWidget(new BoolWidgetFactory("0"),QBoxLayout::RightToLeft,5),true,false,MBSIM%"skipInViewAll");
@@ -164,6 +164,11 @@ namespace MBSimGUI {
   DOMElement* MBSOMBVColoreBodyWidget::initializeUsingXML(DOMElement *e) {
     diffuseColor->initializeUsingXML(e);
     transparency->initializeUsingXML(e);
+
+    // DEPRECATED: legacy handling: pointSize and lineWidth was a element and is not a attribute (handle here the legacy element, if it does not exist nothing happens)
+    pointSize->initializeUsingXML(e);
+    lineWidth->initializeUsingXML(e);
+
     if(E(e)->hasAttribute("pointSize")) {
       pointSize->setActive(true);
       pointSize->getFirstWidget<VariableWidget>()->setValue(QString::fromStdString(E(e)->getAttribute("pointSize")));
@@ -192,12 +197,16 @@ namespace MBSimGUI {
   }
 
   MBSOMBVRigidBodyWidget::MBSOMBVRigidBodyWidget() : MBSOMBVColoreBodyWidget() {
-    path = new ExtWidget("Draw path",new ChoiceWidget(new BoolWidgetFactory("0"),QBoxLayout::RightToLeft,5),true,false,MBSIM%"path");
+    path = new ExtWidget("Draw path",new ChoiceWidget(new BoolWidgetFactory("0"),QBoxLayout::RightToLeft,5),true,false,MBSIM%"path"); // the xmlName is needed for legacy handling
     layout()->addWidget(path);
   }
 
   DOMElement* MBSOMBVRigidBodyWidget::initializeUsingXML(DOMElement *element) {
     DOMElement *e=MBSOMBVColoreBodyWidget::initializeUsingXML(element);
+
+    // DEPRECATED: legacy handling: path was a element and is not a attribute (handle here the legacy element, if it does not exist nothing happens)
+    path->initializeUsingXML(e);
+
     if(E(element)->hasAttribute("path")) {
       path->setActive(true);
       path->getFirstWidget<VariableWidget>()->setValue(QString::fromStdString(E(element)->getAttribute("path")));
@@ -562,10 +571,10 @@ namespace MBSimGUI {
     layout->setMargin(0);
     setLayout(layout);
 
-    pointSize = new ExtWidget("Point size",new ChoiceWidget(new ScalarWidgetFactory("0",vector<QStringList>(2,QStringList()),vector<int>(2,1)),QBoxLayout::RightToLeft,5),true,false,OPENMBV%"pointSize");
+    pointSize = new ExtWidget("Point size",new ChoiceWidget(new ScalarWidgetFactory("0",vector<QStringList>(2,QStringList()),vector<int>(2,1)),QBoxLayout::RightToLeft,5),true,false,OPENMBV%"pointSize"); // the xmlName is needed for legacy handling
     layout->addWidget(pointSize);
 
-    lineWidth = new ExtWidget("Line width",new ChoiceWidget(new ScalarWidgetFactory("0",vector<QStringList>(2,QStringList()),vector<int>(2,1)),QBoxLayout::RightToLeft,5),true,false,OPENMBV%"lineWidth");
+    lineWidth = new ExtWidget("Line width",new ChoiceWidget(new ScalarWidgetFactory("0",vector<QStringList>(2,QStringList()),vector<int>(2,1)),QBoxLayout::RightToLeft,5),true,false,OPENMBV%"lineWidth"); // the xmlName is needed for legacy handling
     layout->addWidget(lineWidth);
 
     skipInViewAll = new ExtWidget("Skip in view-all",new ChoiceWidget(new BoolWidgetFactory("0"),QBoxLayout::RightToLeft,5),true,false,MBSIM%"skipInViewAll");
@@ -574,6 +583,11 @@ namespace MBSimGUI {
 
   DOMElement* OMBVBodyWidget::initializeUsingXML(DOMElement *element) {
     OMBVObjectWidget::initializeUsingXML(element);
+
+    // DEPRECATED: legacy handling: pointSize and lineWidth was a element and is not a attribute (handle here the legacy element, if it does not exist nothing happens)
+    pointSize->initializeUsingXML(element);
+    lineWidth->initializeUsingXML(element);
+
     if(E(element)->hasAttribute("pointSize")) {
       pointSize->setActive(true);
       pointSize->getFirstWidget<VariableWidget>()->setValue(QString::fromStdString(E(element)->getAttribute("pointSize")));
