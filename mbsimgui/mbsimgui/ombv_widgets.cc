@@ -156,6 +156,9 @@ namespace MBSimGUI {
 
     lineWidth = new ExtWidget("Line width",new ChoiceWidget(new ScalarWidgetFactory("0",vector<QStringList>(2,QStringList()),vector<int>(2,1)),QBoxLayout::RightToLeft,5),true,false,MBSIM%"lineWidth");
     layout->addWidget(lineWidth);
+
+    skipInViewAll = new ExtWidget("Skip in view-all",new ChoiceWidget(new BoolWidgetFactory("0"),QBoxLayout::RightToLeft,5),true,false,MBSIM%"skipInViewAll");
+    layout->addWidget(skipInViewAll);
   }
 
   DOMElement* MBSOMBVColoreBodyWidget::initializeUsingXML(DOMElement *e) {
@@ -169,6 +172,10 @@ namespace MBSimGUI {
       lineWidth->setActive(true);
       lineWidth->getFirstWidget<VariableWidget>()->setValue(QString::fromStdString(E(e)->getAttribute("lineWidth")));
     }
+    if(E(e)->hasAttribute("skipInViewAll")) {
+      skipInViewAll->setActive(true);
+      skipInViewAll->getFirstWidget<VariableWidget>()->setValue(QString::fromStdString(E(e)->getAttribute("skipInViewAll")));
+    }
     return e;
   }
 
@@ -179,6 +186,8 @@ namespace MBSimGUI {
       E(static_cast<DOMElement*>(parent))->setAttribute("pointSize", pointSize->getFirstWidget<VariableWidget>()->getValue().toStdString());
     if(lineWidth->isActive())
       E(static_cast<DOMElement*>(parent))->setAttribute("lineWidth", lineWidth->getFirstWidget<VariableWidget>()->getValue().toStdString());
+    if(skipInViewAll->isActive())
+      E(static_cast<DOMElement*>(parent))->setAttribute("skipInViewAll", skipInViewAll->getFirstWidget<VariableWidget>()->getValue().toStdString());
     return static_cast<DOMElement*>(parent);
   }
 
@@ -327,6 +336,13 @@ namespace MBSimGUI {
     layout()->addWidget(type);
 
     list.clear();
+    list.emplace_back("\"vectorForm\"");
+    list.emplace_back("\"componentsInWorld\"");
+    list.emplace_back("\"componentsInLocal\"");
+    components = new ExtWidget("Visualize as",new TextChoiceWidget(list,0,true),true,false,MBSIM%"components");
+    layout()->addWidget(components);
+
+    list.clear();
     list.emplace_back("\"toPoint\"");
     list.emplace_back("\"fromPoint\"");
     list.emplace_back("\"midPoint\"");
@@ -346,6 +362,7 @@ namespace MBSimGUI {
     scaleLength->initializeUsingXML(e);
     scaleSize->initializeUsingXML(e);
     type->initializeUsingXML(e);
+    components->initializeUsingXML(e);
     referencePoint->initializeUsingXML(e);
     return element;
   }
@@ -355,6 +372,7 @@ namespace MBSimGUI {
     scaleLength->writeXMLFile(e);
     scaleSize->writeXMLFile(e);
     type->writeXMLFile(e);
+    components->writeXMLFile(e);
     referencePoint->writeXMLFile(e);
     return e;
   }
@@ -549,6 +567,9 @@ namespace MBSimGUI {
 
     lineWidth = new ExtWidget("Line width",new ChoiceWidget(new ScalarWidgetFactory("0",vector<QStringList>(2,QStringList()),vector<int>(2,1)),QBoxLayout::RightToLeft,5),true,false,OPENMBV%"lineWidth");
     layout->addWidget(lineWidth);
+
+    skipInViewAll = new ExtWidget("Skip in view-all",new ChoiceWidget(new BoolWidgetFactory("0"),QBoxLayout::RightToLeft,5),true,false,MBSIM%"skipInViewAll");
+    layout->addWidget(skipInViewAll);
   }
 
   DOMElement* OMBVBodyWidget::initializeUsingXML(DOMElement *element) {
@@ -561,6 +582,10 @@ namespace MBSimGUI {
       lineWidth->setActive(true);
       lineWidth->getFirstWidget<VariableWidget>()->setValue(QString::fromStdString(E(element)->getAttribute("lineWidth")));
     }
+    if(E(element)->hasAttribute("skipInViewAll")) {
+      skipInViewAll->setActive(true);
+      skipInViewAll->getFirstWidget<VariableWidget>()->setValue(QString::fromStdString(E(element)->getAttribute("skipInViewAll")));
+    }
     return element;
   }
 
@@ -570,6 +595,8 @@ namespace MBSimGUI {
       E(e)->setAttribute("pointSize", pointSize->getFirstWidget<VariableWidget>()->getValue().toStdString());
     if(lineWidth->isActive())
       E(e)->setAttribute("lineWidth", lineWidth->getFirstWidget<VariableWidget>()->getValue().toStdString());
+    if(skipInViewAll->isActive())
+      E(e)->setAttribute("skipInViewAll", skipInViewAll->getFirstWidget<VariableWidget>()->getValue().toStdString());
     return e;
   }
 

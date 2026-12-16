@@ -106,7 +106,7 @@ namespace MBSimGUI {
       xercesc::DOMElement* initializeUsingXML(xercesc::DOMElement *element) override;
       xercesc::DOMElement* writeXMLFile(xercesc::DOMNode *parent, xercesc::DOMNode *ref=nullptr) override;
     protected:
-      ExtWidget *diffuseColor, *transparency, *pointSize, *lineWidth;
+      ExtWidget *diffuseColor, *transparency, *pointSize, *lineWidth, *skipInViewAll;
   };
 
   class MBSOMBVRigidBodyWidget : public MBSOMBVColoreBodyWidget {
@@ -177,7 +177,7 @@ namespace MBSimGUI {
       xercesc::DOMElement* initializeUsingXML(xercesc::DOMElement *element) override;
       xercesc::DOMElement* writeXMLFile(xercesc::DOMNode *parent, xercesc::DOMNode *ref=nullptr) override;
     protected:
-      ExtWidget *scaleLength, *scaleSize, *type, *referencePoint;
+      ExtWidget *scaleLength, *scaleSize, *type, *components, *referencePoint;
   };
 
   class InteractionArrowMBSOMBVWidget : public ArrowMBSOMBVWidget {
@@ -265,7 +265,7 @@ namespace MBSimGUI {
       xercesc::DOMElement* writeXMLFile(xercesc::DOMNode *parent, xercesc::DOMNode *ref=nullptr) override;
     protected:
       QVBoxLayout *layout;
-      ExtWidget *pointSize, *lineWidth;
+      ExtWidget *pointSize, *lineWidth, *skipInViewAll;
   };
 
   class OMBVDynamicColoredObjectWidget : public OMBVBodyWidget {
