@@ -68,6 +68,11 @@ namespace MBSimControl {
     }
   }
 
+  void StateMachine::checkRoot() {
+    if(std::any_of(jsv.begin(), jsv.end(), [](int x){ return x!=0; })>0)
+      ds->updateRootID(0);
+  }
+
   void StateMachine::initializeUsingXML(DOMElement *element) {
     Signal::initializeUsingXML(element);
     DOMElement *e=E(element)->getFirstElementChildNamed(MBSIMCONTROL%"state");

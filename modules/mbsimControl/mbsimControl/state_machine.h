@@ -62,6 +62,7 @@ namespace MBSimControl {
       int getSignalSize() const override { return 1; }
       void calcisSize() override { isSize = 1; }
       void calcsvSize() override;
+      void checkRoot() override;
       void updateStopVector() override;
       void checkActive(int j) override;
       void aboutToUpdateInternalState() override;

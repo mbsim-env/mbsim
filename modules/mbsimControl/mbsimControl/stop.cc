@@ -20,6 +20,7 @@
 
 #include <config.h>
 #include "mbsimControl/stop.h"
+#include "mbsim/dynamic_system_solver.h"
 
 using namespace std;
 using namespace fmatvec;
@@ -71,6 +72,11 @@ namespace MBSimControl {
           throwError("(Stop::checkActive): stop!");;
       }
     }
+  }
+
+  void Stop::checkRoot() {
+    if(std::any_of(jsv.begin(), jsv.end(), [](int x){ return x!=0; })>0)
+      ds->updateRootID(0);
   }
 
 }
