@@ -89,7 +89,7 @@ namespace MBSimControl {
   }
 
   void Switch::checkRoot() {
-    if(std::any_of(jsv.begin(), jsv.end(), [](int x){ return x!=0; })>0)
+    if(std::any_of(jsv.begin(), jsv.end(), [](int x){ return x!=0; }))
       ds->updateRootID(0);
   }
 
