@@ -477,7 +477,8 @@ namespace MBSim {
               jsv(i)=self->svLast(i)*sv(i)<0;
 
             // before checkRoot is called we need to do all other system actions (like plotting) since checkRoot may adapt the system
-            plotting(tRoot);
+            if(self->dtPlot > 0) // plot at equidistant time steps only when dtPlot > 0
+              plotting(tRoot);
             // now update the system system to the state at the root
             if(curTimeAndState != tRoot) {
               self->system->setTime(tRoot);
@@ -500,12 +501,16 @@ namespace MBSim {
               self->svLast = self->system->evalsv();
               tLast = tRoot;
               self->msg(Info) << "System shift skipped at t = " << tRoot << " (rootID=-1)." << endl;
+              // plot after rootID -1
+              if(self->plotOnRoot)
+                self->system->plot();
             }
           }
         } while(searchNextRoot);
       }
 
-      plotting(tRoot);
+      if(self->dtPlot > 0) // plot at equidistant time steps only when dtPlot > 0
+        plotting(tRoot);
 
       if(self->shift) {
         // shift the system
@@ -528,7 +533,7 @@ namespace MBSim {
           self->system->projectGeneralizedVelocities(1);
           self->drift = true;
         }
-        // plot after root
+        // plot after rootID >= 0
         if(self->plotOnRoot) {
           self->system->resetUpToDate();
           self->system->plot();
@@ -536,6 +541,14 @@ namespace MBSim {
         *irtrn = -1;
       }
       else {
+        if(self->dtPlot < 0) { // if dtPlot < 0 do not plot at equidistant time steps but plot every successful integrator step
+          self->system->setTime(*t);
+          self->system->setState(Vec(self->system->getzSize(),y));
+          self->system->resetUpToDate();
+          self->system->plot();
+          if(self->msgAct(Status))
+            self->msg(Status) << "   t = " <<  *t << ",\tdt = "<< *t-*told << flush;
+        }
         // check drift
         bool projVel = true;
         if(self->getToleranceForPositionConstraints()>=0) {
@@ -648,8 +661,10 @@ namespace MBSim {
 
     double dt = dt0;
 
-    tPlot = t + dtPlot;
-    dtOut = dtPlot;
+    if(dtPlot > 0) {
+      tPlot = t + dtPlot;
+      dtOut = dtPlot;
+    }
 
     system->setTime(t);
     system->setState(z);
