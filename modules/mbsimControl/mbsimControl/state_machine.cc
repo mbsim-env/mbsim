@@ -69,8 +69,16 @@ namespace MBSimControl {
   }
 
   void StateMachine::checkRoot() {
-    if(std::any_of(jsv.begin(), jsv.end(), [](int x){ return x!=0; }))
-      ds->updateRootID(0);
+    for(int i=0; i<jsv.size(); i++)
+      if(jsv(i)) {
+        int dir = getActiveState().trans[i].dir;
+        double val = getActiveState().trans[i].sig->evalSignal()(0);
+        double s0 = getActiveState().trans[i].s0;
+        if(dir==0 or (dir==1 and val>s0) or (dir==-1 and val<s0)) {
+          ds->updateRootID(0);
+          break; // we can stop the loop if the first jsv was found which requires rootID 0 (all others have a <= 0 rootID)
+        }
+      }
   }
 
   void StateMachine::initializeUsingXML(DOMElement *element) {

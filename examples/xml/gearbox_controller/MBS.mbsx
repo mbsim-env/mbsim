@@ -915,6 +915,22 @@
                   </inputMatrix>
                 </LinearTransferSystem>
               </Embed>
+              <FunctionSensor xmlns="http://www.mbsim-env.de/MBSimControl" name="SinusTestSignal">
+                <function>
+                  <SinusoidalFunction xmlns="http://www.mbsim-env.de/MBSim">
+                    <amplitude>1</amplitude>
+                    <frequency>0.5</frequency>
+                    <phase>-pi/2</phase>
+                    <offset>0</offset>
+                  </SinusoidalFunction>
+                </function>
+              </FunctionSensor>
+              <StateMachine xmlns="http://www.mbsim-env.de/MBSimControl" name="TestStateMachineWithDirection">
+                <state name="'Zustand 0'" value="0"/>
+                <state name="'Zustand 1'" value="1"/>
+                <transition destination="'Zustand 1'" direction="-1" signal="../Link[SinusTestSignal]" source="'Zustand 0'" threshold="0.0"/>
+                <rootFinding>true</rootFinding>
+              </StateMachine>
             </links>
             <constraints/>
             <observers/>
@@ -944,9 +960,9 @@
       <generalizedImpulseTolerance>1e-12</generalizedImpulseTolerance>
     </DynamicSystemSolver>
   </Embed>
-  <DOPRI5Integrator xmlns="http://www.mbsim-env.de/MBSim">
+  <RADAU5Integrator xmlns="http://www.mbsim-env.de/MBSim">
     <startTime unit="s">0</startTime>
     <endTime unit="s">50</endTime>
     <plotStepSize unit="s">0.1</plotStepSize>
-  </DOPRI5Integrator>
+  </RADAU5Integrator>
 </MBSimProject>
