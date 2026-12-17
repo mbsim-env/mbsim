@@ -409,25 +409,29 @@ namespace MBSim {
       return;
     }
     try { // catch exception -> C code must catch all exceptions
-      double curTimeAndState = numeric_limits<double>::min(); // just a value which will never be reached
       double tRoot = *t;
       double tLast = *told;
 
+      double curTimeAndState = numeric_limits<double>::min(); // just a initial value which will never be reached
+      auto updateTimeAndState = [&self, &curTimeAndState, cont, lrc](double t, double *y = nullptr) { // if y==nullptr use state interpolation CONTR5
+        if(curTimeAndState == t)
+          return;
+        curTimeAndState = t;
+        self->system->setTime(t);
+        for(int i=1; i<=self->system->getzSize(); i++)
+          self->system->getState()(i-1) = y ? y[i-1] : CONTR5(&i,&t,cont,lrc);
+        self->system->resetUpToDate();
+        if(self->formalism) {
+          for(int i=self->system->getzSize()+1; i<=self->system->getzSize()+self->system->getlaSize(); i++)
+            self->system->getla(false)(i-(self->system->getzSize())-1) = y ? y[i-1] : CONTR5(&i,&t,cont,lrc);
+          self->system->setUpdatela(false);
+        }
+      };
+
       // plot all plot-steps from tOld up to the parameter tMax
-      auto plotting = [self, &curTimeAndState, cont, lrc, t, told](double tMax) {
+      auto plotting = [self, &updateTimeAndState, t, told](double tMax) {
         while(tMax >= self->tPlot) {
-          if(curTimeAndState != self->tPlot) {
-            curTimeAndState = self->tPlot;
-            self->system->setTime(self->tPlot);
-            for(int i=1; i<=self->system->getzSize(); i++)
-              self->system->getState()(i-1) = CONTR5(&i,&self->tPlot,cont,lrc);
-          }
-          self->system->resetUpToDate();
-          if(self->formalism) {
-            for(int i=self->system->getzSize()+1; i<=self->system->getzSize()+self->system->getlaSize(); i++)
-              self->system->getla(false)(i-(self->system->getzSize()+1)) = CONTR5(&i,&self->tPlot,cont,lrc);
-            self->system->setUpdatela(false);
-          }
+          updateTimeAndState(self->tPlot);
           self->system->plot();
           if(self->msgAct(Status))
             self->msg(Status) << "   t = " <<  self->tPlot << ",\tdt = "<< *t-*told << flush;
@@ -443,10 +447,7 @@ namespace MBSim {
         bool searchNextRoot;
         do {
           tRoot = *t;
-          self->system->setTime(*t);
-          curTimeAndState = *t;
-          self->system->setState(Vec(self->system->getzSize(),y));
-          self->system->resetUpToDate();
+          updateTimeAndState(*t, y);
           searchNextRoot = false;
           self->shift = self->signChangedWRTsvLast(self->system->evalsv());
           // if a root exists in the current step ...
@@ -456,21 +457,11 @@ namespace MBSim {
             while(dt>self->dtRoot) {
               dt/=2;
               double tCheck = tRoot-dt;
-              self->system->setTime(tCheck);
-              curTimeAndState = tCheck;
-              for(int i=1; i<=self->system->getzSize(); i++)
-                self->system->getState()(i-1) = CONTR5(&i,&tCheck,cont,lrc);
-              self->system->resetUpToDate();
+              updateTimeAndState(tCheck);
               if(self->signChangedWRTsvLast(self->system->evalsv()))
                 tRoot = tCheck;
             }
-            if(curTimeAndState != tRoot) {
-              curTimeAndState = tRoot;
-              self->system->setTime(tRoot);
-              for(int i=1; i<=self->system->getzSize(); i++)
-                self->system->getState()(i-1) = CONTR5(&i,&tRoot,cont,lrc);
-            }
-            self->system->resetUpToDate();
+            updateTimeAndState(tRoot);
             auto &sv = self->system->evalsv();
             auto &jsv = self->system->getjsv();
             for(int i=0; i<sv.size(); ++i)
@@ -480,16 +471,10 @@ namespace MBSim {
             if(self->dtPlot > 0) // plot at equidistant time steps only when dtPlot > 0
               plotting(tRoot);
             // now update the system system to the state at the root
-            if(curTimeAndState != tRoot) {
-              self->system->setTime(tRoot);
-              for(int i=1; i<=self->system->getzSize(); i++)
-                self->system->getState()(i-1) = CONTR5(&i,&tRoot,cont,lrc);
-            }
+            updateTimeAndState(tRoot);
             // plot before root
-            if(self->plotOnRoot) {
-              self->system->resetUpToDate();
+            if(self->plotOnRoot)
               self->system->plot();
-            }
             // make the root call in the system (this may adapt the system)
             self->system->resetUpToDate();
             self->system->checkRoot();
@@ -534,17 +519,13 @@ namespace MBSim {
           self->drift = true;
         }
         // plot after rootID >= 0
-        if(self->plotOnRoot) {
-          self->system->resetUpToDate();
+        if(self->plotOnRoot)
           self->system->plot();
-        }
         *irtrn = -1;
       }
       else {
         if(self->dtPlot < 0) { // if dtPlot < 0 do not plot at equidistant time steps but plot every successful integrator step
-          self->system->setTime(*t);
-          self->system->setState(Vec(self->system->getzSize(),y));
-          self->system->resetUpToDate();
+          updateTimeAndState(*t, y);
           self->system->plot();
           if(self->msgAct(Status))
             self->msg(Status) << "   t = " <<  *t << ",\tdt = "<< *t-*told << flush;
@@ -552,9 +533,7 @@ namespace MBSim {
         // check drift
         bool projVel = true;
         if(self->getToleranceForPositionConstraints()>=0) {
-          self->system->setTime(*t);
-          self->system->setState(Vec(self->system->getzSize(),y));
-          self->system->resetUpToDate();
+          updateTimeAndState(*t, y);
           if(self->system->positionDriftCompensationNeeded(self->getToleranceForPositionConstraints())) { // project both, first positions and then velocities
             self->system->projectGeneralizedPositions(3);
             self->system->projectGeneralizedVelocities(3);
@@ -564,9 +543,7 @@ namespace MBSim {
           }
         }
         if(self->getToleranceForVelocityConstraints()>=0 and projVel) {
-          self->system->setTime(*t);
-          self->system->setState(Vec(self->system->getzSize(),y));
-          self->system->resetUpToDate();
+          updateTimeAndState(*t, y);
           if(self->system->velocityDriftCompensationNeeded(self->getToleranceForVelocityConstraints())) { // project velicities
             self->system->projectGeneralizedVelocities(3);
             self->drift = true;
