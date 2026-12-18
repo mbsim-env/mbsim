@@ -33,7 +33,7 @@ namespace MBSimGUI {
   class ElementPropertyDialog : public EmbedItemPropertyDialog {
 
     public:
-      ElementPropertyDialog(Element *element);
+      ElementPropertyDialog(Element *element, bool showAllTabs=true);
       xercesc::DOMElement* initializeUsingXML(xercesc::DOMElement *parent) override;
       xercesc::DOMElement* writeXMLFile(xercesc::DOMNode *element, xercesc::DOMNode *ref=nullptr) override;
       Element* getElement() const;

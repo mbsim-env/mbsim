@@ -28,7 +28,7 @@ using namespace xercesc;
 
 namespace MBSimGUI {
 
-  ElementPropertyDialog::ElementPropertyDialog(Element *element) : EmbedItemPropertyDialog("Model-Element Properties", element) {
+  ElementPropertyDialog::ElementPropertyDialog(Element *element, bool showAllTabs) : EmbedItemPropertyDialog("Model-Element Properties", element) {
     addTab("General");
     name = new ExtWidget("Name",new TextWidget(item->getXMLElement()?QString::fromStdString(MBXMLUtils::E(item->getXMLElement())->getAttribute("name")):item->getName()));
     addToTab("General", name);
@@ -36,12 +36,14 @@ namespace MBSimGUI {
     plotFeature = new ExtWidget("Plot features",new PlotFeatureWidget(getElement()->getPlotFeatureType()));
     addToTab("Plot", plotFeature);
     plotAttribute = make_unique<PlotAttributeStore>();
-    addTab("Comment");
-    comment = new CommentWidget;
-    addToTab("Comment", comment);
-    addTab("Misc");
-    mbsimguiContextAction = new MBSimGUIContextAction;
-    addToTab("Misc", mbsimguiContextAction);
+    if(showAllTabs) {
+      addTab("Comment");
+      comment = new CommentWidget;
+      addToTab("Comment", comment);
+      addTab("Misc");
+      mbsimguiContextAction = new MBSimGUIContextAction;
+      addToTab("Misc", mbsimguiContextAction);
+    }
   }
 
   DOMElement* ElementPropertyDialog::initializeUsingXML(DOMElement *parent) {
