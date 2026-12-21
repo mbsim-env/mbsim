@@ -412,16 +412,26 @@ namespace MBSim {
       double tRoot = *t;
       double tLast = *told;
 
-      double curTimeAndState = numeric_limits<double>::min(); // just a initial value which will never be reached
-      auto updateTimeAndState = [&self, &curTimeAndState, cont, lrc](double t, double *y = nullptr) { // if y==nullptr use state interpolation CONTR5
-        if(curTimeAndState == t)
+      std::pair<double, bool> curTimeAndState { numeric_limits<double>::min(), false }; // just a initial value which will never be reached
+      // update time and state of system and reset the upToDate flag
+      // - set system time to t
+      // - set system q, u, x state to y, if given, or to the interpolation CONTR5 at t=t
+      // - if useLaFromY is true, also use for la the data in y, if given, or the interpolation CONTR5 at t=0
+      // - if useLaFromY is false, recalculate la by the system (using a index-1 (acceleration level) formulation)
+      //   useLaFromY=true is used for plotting in RADAU5Integrator, since interpolation of la using CONTR5 (which is always of 5th order) will show high overshooting at force jumps.
+      //   Such overshooting at force jumps will also be seen in the interpolation of u/q but 1/2 orders less (slightly in u and nearly invisible in q).
+      //   Index-1 calculating la, instead of using CONTR5, will lead to nearly no overshoot in la, or at most to an overshoot in la of the same magnitude as u (when dampers are part of the model).
+      //   This ensures that neither la, nor force/moments/accelerations show overshoots at force jumps in plotting
+      auto updateTimeAndState = [&self, &curTimeAndState, cont, lrc](double t, double *y = nullptr, bool useLaFromY=true) {
+        if(curTimeAndState.first == t && curTimeAndState.second == (self->formalism && useLaFromY))
           return;
-        curTimeAndState = t;
+        curTimeAndState.first = t;
+        curTimeAndState.second = self->formalism && useLaFromY;
         self->system->setTime(t);
         for(int i=1; i<=self->system->getzSize(); i++)
           self->system->getState()(i-1) = y ? y[i-1] : CONTR5(&i,&t,cont,lrc);
         self->system->resetUpToDate();
-        if(self->formalism) {
+        if(self->formalism && useLaFromY) {
           for(int i=self->system->getzSize()+1; i<=self->system->getzSize()+self->system->getlaSize(); i++)
             self->system->getla(false)(i-(self->system->getzSize())-1) = y ? y[i-1] : CONTR5(&i,&t,cont,lrc);
           self->system->setUpdatela(false);
@@ -431,7 +441,7 @@ namespace MBSim {
       // plot all plot-steps from tOld up to the parameter tMax
       auto plotting = [self, &updateTimeAndState, t, told](double tMax) {
         while(tMax >= self->tPlot) {
-          updateTimeAndState(self->tPlot);
+          updateTimeAndState(self->tPlot, nullptr, false);
           self->system->plot();
           if(self->msgAct(Status))
             self->msg(Status) << "   t = " <<  self->tPlot << ",\tdt = "<< *t-*told << flush;
@@ -470,13 +480,13 @@ namespace MBSim {
             // before checkRoot is called we need to do all other system actions (like plotting) since checkRoot may adapt the system
             if(self->dtPlot > 0) // plot at equidistant time steps only when dtPlot > 0
               plotting(tRoot);
-            // now update the system system to the state at the root
-            updateTimeAndState(tRoot);
             // plot before root
-            if(self->plotOnRoot)
+            if(self->plotOnRoot) {
+              updateTimeAndState(tRoot, nullptr, false);
               self->system->plot();
-            // make the root call in the system (this may adapt the system)
-            self->system->resetUpToDate();
+            }
+            // now update the system system to the state at the root
+            updateTimeAndState(tRoot); // make the root call in the system (this may adapt the system) self->system->checkRoot(); if its a rootID -1 just search the next root (no system reset is needed) if(self->system->getRootID()==-1) { DynamicSystemSolver::throwIfExitRequested();
             self->system->checkRoot();
             // if its a rootID -1 just search the next root (no system reset is needed)
             if(self->system->getRootID()==-1) {
@@ -487,8 +497,10 @@ namespace MBSim {
               tLast = tRoot;
               self->msg(Info) << "System shift skipped at t = " << tRoot << " (rootID=-1)." << endl;
               // plot after rootID -1
-              if(self->plotOnRoot)
+              if(self->plotOnRoot) {
+                updateTimeAndState(tRoot, nullptr, false);
                 self->system->plot();
+              }
             }
           }
         } while(searchNextRoot);
@@ -519,21 +531,23 @@ namespace MBSim {
           self->drift = true;
         }
         // plot after rootID >= 0
-        if(self->plotOnRoot)
+        if(self->plotOnRoot) {
+          updateTimeAndState(tRoot, nullptr, false);
           self->system->plot();
+        }
         *irtrn = -1;
       }
       else {
         if(self->dtPlot < 0) { // if dtPlot < 0 do not plot at equidistant time steps but plot every successful integrator step
-          updateTimeAndState(*t, y);
+          updateTimeAndState(*t, y, false);
           self->system->plot();
           if(self->msgAct(Status))
             self->msg(Status) << "   t = " <<  *t << ",\tdt = "<< *t-*told << flush;
         }
+        updateTimeAndState(*t, y);
         // check drift
         bool projVel = true;
         if(self->getToleranceForPositionConstraints()>=0) {
-          updateTimeAndState(*t, y);
           if(self->system->positionDriftCompensationNeeded(self->getToleranceForPositionConstraints())) { // project both, first positions and then velocities
             self->system->projectGeneralizedPositions(3);
             self->system->projectGeneralizedVelocities(3);
@@ -543,7 +557,6 @@ namespace MBSim {
           }
         }
         if(self->getToleranceForVelocityConstraints()>=0 and projVel) {
-          updateTimeAndState(*t, y);
           if(self->system->velocityDriftCompensationNeeded(self->getToleranceForVelocityConstraints())) { // project velicities
             self->system->projectGeneralizedVelocities(3);
             self->drift = true;

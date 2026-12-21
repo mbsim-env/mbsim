@@ -456,11 +456,11 @@ namespace MBSim {
             self->system->getState()(i-1) = CONTRA(&i,&self->tPlot,cont,lrc);
         }
         self->system->resetUpToDate();
-        if(self->formalism) {
-          for(int i=self->system->getzSize()+1; i<=self->system->getzSize()+self->system->getlaSize(); i++)
-            self->system->getla(false)(i-(self->system->getzSize()+1)) = CONTRA(&i,&self->tPlot,cont,lrc);
-          self->system->setUpdatela(false);
-        }
+        //if(self->formalism) {
+        //  for(int i=self->system->getzSize()+1; i<=self->system->getzSize()+self->system->getlaSize(); i++)
+        //    self->system->getla(false)(i-(self->system->getzSize()+1)) = CONTRA(&i,&self->tPlot,cont,lrc);
+        //  self->system->setUpdatela(false);
+        //}
         self->system->plot();
         if(self->msgAct(Status))
           self->msg(Status) << "   t = " <<  self->tPlot << ",\tdt = "<< *t-*told << flush;

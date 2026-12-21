@@ -391,9 +391,9 @@ namespace MBSim {
             system->setTime(tPlot);
           }
           system->resetUpToDate();
-          system->setzd(yd(RangeV(0,system->getzSize()-1)));
-          system->setUpdatezd(false);
-          if(formalism) system->setUpdatela(false);
+//          system->setzd(yd(RangeV(0,system->getzSize()-1)));
+//          system->setUpdatezd(false);
+//          if(formalism) system->setUpdatela(false);
           system->plot();
           if(msgAct(Status))
             msg(Status) << "   t = " <<  tPlot << ",\tdt = "<< rWork(10) << flush;
