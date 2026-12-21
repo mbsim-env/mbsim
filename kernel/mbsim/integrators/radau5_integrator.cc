@@ -488,11 +488,11 @@ namespace MBSim {
             // now update the system system to the state at the root
             updateTimeAndState(tRoot); // make the root call in the system (this may adapt the system) self->system->checkRoot(); if its a rootID -1 just search the next root (no system reset is needed) if(self->system->getRootID()==-1) { DynamicSystemSolver::throwIfExitRequested();
             self->system->checkRoot();
+            self->system->resetUpToDate();
             // if its a rootID -1 just search the next root (no system reset is needed)
             if(self->system->getRootID()==-1) {
               DynamicSystemSolver::throwIfExitRequested();
               searchNextRoot = true;
-              self->system->resetUpToDate();
               self->svLast = self->system->evalsv();
               tLast = tRoot;
               self->msg(Info) << "System shift skipped at t = " << tRoot << " (rootID=-1)." << endl;
@@ -511,6 +511,7 @@ namespace MBSim {
 
       if(self->shift) {
         // shift the system
+        updateTimeAndState(tRoot);
         bool velProjWasCalled;
         bool posProjWasCalled;
         self->system->shift(velProjWasCalled, posProjWasCalled);
