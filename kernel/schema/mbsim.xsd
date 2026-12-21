@@ -7537,6 +7537,9 @@
     <xs:annotation><xs:documentation xml:lang="de" xmlns="">
         Implizites Runge-Kutta Verfahren der Ordnung 5 (Radau IIA) mit 'dense output'.<br/>
         Das Verfahren ist für steife Differentialgleichungen bestimmt und verwendet automatische Schrittweitenbestimmung.
+
+        Dieser Integrator unterstützt auch das plotten zu jedem gültigen Integrationsschritt (ohne interpolation des Integratorpolnoms).
+        Dazu wird 'plotStepSize' auf einen negativen Wert gesetzt.
     </xs:documentation></xs:annotation>
   </xs:element>
   <xs:complexType name="RADAU5IntegratorType">

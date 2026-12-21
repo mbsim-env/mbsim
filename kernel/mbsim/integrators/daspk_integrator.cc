@@ -494,6 +494,7 @@ namespace MBSim {
 //            system->plotAtSpecialEvent();
           }
           system->resetUpToDate();
+          system->checkRoot();
           system->shift();
           if(formalism>1) { // DAE2 or GGL
             system->calcgdSize(3); // IH

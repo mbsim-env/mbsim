@@ -20,6 +20,7 @@
 
 #include <config.h>
 #include "mbsimControl/switch.h"
+#include "mbsim/dynamic_system_solver.h"
 
 using namespace std;
 using namespace fmatvec;
@@ -85,6 +86,11 @@ namespace MBSimControl {
       if(jsv(0))
 	active = not active;
     }
+  }
+
+  void Switch::checkRoot() {
+    if(std::any_of(jsv.begin(), jsv.end(), [](int x){ return x!=0; }))
+      ds->updateRootID(0);
   }
 
 }

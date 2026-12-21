@@ -268,11 +268,10 @@ namespace MBSim {
     rootID = 0;
     if (jsv(0)) {
       if (gdActive)
-        rootID = 1; // contact was sticking -> sliding
+        ds->updateRootID(rootID=1); // contact was sticking -> sliding
       else
-        rootID = 2; // contact was sliding -> sticking
+        ds->updateRootID(rootID=2); // contact was sliding -> sticking
     }
-    ds->updateRootID(rootID);
   }
 
   void GeneralizedFriction::updaterFactors() {

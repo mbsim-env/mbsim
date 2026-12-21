@@ -371,6 +371,7 @@ namespace MBSim {
           }
           nrRoots++;
           system->resetUpToDate();
+          system->checkRoot();
           system->shift();
           if(plotOnRoot) {
             nrPlots++;

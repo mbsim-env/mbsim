@@ -237,6 +237,7 @@ namespace MBSim {
             self->system->plot();
           }
           self->system->resetUpToDate();
+          self->system->checkRoot();
           self->system->shift();
           self->system->calcgdSize(3); // IH
           self->system->updategdRef(self->system->getgdParent());

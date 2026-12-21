@@ -20,6 +20,7 @@
 
 #include <config.h>
 #include "mbsimControl/duration.h"
+#include "mbsim/dynamic_system_solver.h"
 
 using namespace std;
 using namespace fmatvec;
@@ -72,6 +73,11 @@ namespace MBSimControl {
 	active = not active;
       }
     }
+  }
+
+  void Duration::checkRoot() {
+    if(jsv(0)==0)
+      ds->updateRootID(0);
   }
 
 }

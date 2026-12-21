@@ -244,11 +244,11 @@ namespace MBSim {
             self->system->getState()(i-1) = CONTSX(&i,&self->tPlot,rc,lrc,ic,lic);
         }
         self->system->resetUpToDate();
-        if(self->formalism) {
-          for(int i=self->system->getzSize()+1; i<=self->system->getzSize()+self->system->getlaSize(); i++)
-            self->system->getla(false)(i-(self->system->getzSize()+1)) = CONTSX(&i,&self->tPlot,rc,lrc,ic,lic);
-          self->system->setUpdatela(false);
-        }
+        //if(self->formalism) {
+        //  for(int i=self->system->getzSize()+1; i<=self->system->getzSize()+self->system->getlaSize(); i++)
+        //    self->system->getla(false)(i-(self->system->getzSize()+1)) = CONTSX(&i,&self->tPlot,rc,lrc,ic,lic);
+        //  self->system->setUpdatela(false);
+        //}
         self->system->plot();
         if(self->msgAct(Status))
           self->msg(Status) << "   t = " <<  self->tPlot << ",\tdt = "<< *t-*told << flush;
@@ -270,6 +270,7 @@ namespace MBSim {
           self->system->plot();
         }
         self->system->resetUpToDate();
+        self->system->checkRoot();
         self->system->shift();
         if(self->formalism>1) { // DAE2, DAE3 or GGL
           self->system->calcgdSize(3); // IH

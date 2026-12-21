@@ -409,79 +409,108 @@ namespace MBSim {
       return;
     }
     try { // catch exception -> C code must catch all exceptions
-      double curTimeAndState = numeric_limits<double>::min(); // just a value which will never be reached
       double tRoot = *t;
+      double tLast = *told;
+
+      std::pair<double, bool> curTimeAndState { numeric_limits<double>::min(), false }; // just a initial value which will never be reached
+      // update time and state of system and reset the upToDate flag
+      // - set system time to t
+      // - set system q, u, x state to y, if given, or to the interpolation CONTR5 at t=t
+      // - if useLaFromY is true, also use for la the data in y, if given, or the interpolation CONTR5 at t=0
+      // - if useLaFromY is false, recalculate la by the system (using a index-1 (acceleration level) formulation)
+      //   useLaFromY=true is used for plotting in RADAU5Integrator, since interpolation of la using CONTR5 (which is always of 5th order) will show high overshooting at force jumps.
+      //   Such overshooting at force jumps will also be seen in the interpolation of u/q but 1/2 orders less (slightly in u and nearly invisible in q).
+      //   Index-1 calculating la, instead of using CONTR5, will lead to nearly no overshoot in la, or at most to an overshoot in la of the same magnitude as u (when dampers are part of the model).
+      //   This ensures that neither la, nor force/moments/accelerations show overshoots at force jumps in plotting
+      auto updateTimeAndState = [&self, &curTimeAndState, cont, lrc](double t, double *y = nullptr, bool useLaFromY=true) {
+        if(curTimeAndState.first == t && curTimeAndState.second == (self->formalism && useLaFromY))
+          return;
+        curTimeAndState.first = t;
+        curTimeAndState.second = self->formalism && useLaFromY;
+        self->system->setTime(t);
+        for(int i=1; i<=self->system->getzSize(); i++)
+          self->system->getState()(i-1) = y ? y[i-1] : CONTR5(&i,&t,cont,lrc);
+        self->system->resetUpToDate();
+        if(self->formalism && useLaFromY) {
+          for(int i=self->system->getzSize()+1; i<=self->system->getzSize()+self->system->getlaSize(); i++)
+            self->system->getla(false)(i-(self->system->getzSize())-1) = y ? y[i-1] : CONTR5(&i,&t,cont,lrc);
+          self->system->setUpdatela(false);
+        }
+      };
+
+      // plot all plot-steps from tOld up to the parameter tMax
+      auto plotting = [self, &updateTimeAndState, t, told](double tMax) {
+        while(tMax >= self->tPlot) {
+          updateTimeAndState(self->tPlot, nullptr, false);
+          self->system->plot();
+          if(self->msgAct(Status))
+            self->msg(Status) << "   t = " <<  self->tPlot << ",\tdt = "<< *t-*told << flush;
+
+          self->system->updateInternalState();
+
+          self->tPlot += self->dtOut;
+        }
+      };
 
       // root-finding
       if(self->system->getsvSize()) {
-        self->system->setTime(*t);
-        curTimeAndState = *t;
-        self->system->setState(Vec(self->system->getzSize(),y));
-        self->system->resetUpToDate();
-        self->shift = self->signChangedWRTsvLast(self->system->evalsv());
-        // if a root exists in the current step ...
-        if(self->shift) {
-          // ... search the first root and set step.second to this time
-          double dt = *t-*told;
-          while(dt>self->dtRoot) {
-            dt/=2;
-            double tCheck = tRoot-dt;
-            self->system->setTime(tCheck);
-            curTimeAndState = tCheck;
-            for(int i=1; i<=self->system->getzSize(); i++)
-              self->system->getState()(i-1) = CONTR5(&i,&tCheck,cont,lrc);
-            self->system->resetUpToDate();
-            if(self->signChangedWRTsvLast(self->system->evalsv()))
-              tRoot = tCheck;
+        bool searchNextRoot;
+        do {
+          tRoot = *t;
+          updateTimeAndState(*t, y);
+          searchNextRoot = false;
+          self->shift = self->signChangedWRTsvLast(self->system->evalsv());
+          // if a root exists in the current step ...
+          if(self->shift) {
+            // ... search the first root and set step.second to this time
+            double dt = *t-tLast;
+            while(dt>self->dtRoot) {
+              dt/=2;
+              double tCheck = tRoot-dt;
+              updateTimeAndState(tCheck);
+              if(self->signChangedWRTsvLast(self->system->evalsv()))
+                tRoot = tCheck;
+            }
+            updateTimeAndState(tRoot);
+            auto &sv = self->system->evalsv();
+            auto &jsv = self->system->getjsv();
+            for(int i=0; i<sv.size(); ++i)
+              jsv(i)=self->svLast(i)*sv(i)<0;
+
+            // before checkRoot is called we need to do all other system actions (like plotting) since checkRoot may adapt the system
+            if(self->dtPlot > 0) // plot at equidistant time steps only when dtPlot > 0
+              plotting(tRoot);
+            // plot before root
+            if(self->plotOnRoot) {
+              updateTimeAndState(tRoot, nullptr, false);
+              self->system->plot();
+            }
+            // now update the system system to the state at the root
+            updateTimeAndState(tRoot); // make the root call in the system (this may adapt the system) self->system->checkRoot(); if its a rootID -1 just search the next root (no system reset is needed) if(self->system->getRootID()==-1) { DynamicSystemSolver::throwIfExitRequested();
+            self->system->checkRoot();
+            // if its a rootID -1 just search the next root (no system reset is needed)
+            if(self->system->getRootID()==-1) {
+              DynamicSystemSolver::throwIfExitRequested();
+              searchNextRoot = true;
+              self->system->resetUpToDate();
+              self->svLast = self->system->evalsv();
+              tLast = tRoot;
+              self->msg(Info) << "System shift skipped at t = " << tRoot << " (rootID=-1)." << endl;
+              // plot after rootID -1
+              if(self->plotOnRoot) {
+                updateTimeAndState(tRoot, nullptr, false);
+                self->system->plot();
+              }
+            }
           }
-          if(curTimeAndState != tRoot) {
-            curTimeAndState = tRoot;
-            self->system->setTime(tRoot);
-            for(int i=1; i<=self->system->getzSize(); i++)
-              self->system->getState()(i-1) = CONTR5(&i,&tRoot,cont,lrc);
-          }
-          self->system->resetUpToDate();
-          auto &sv = self->system->evalsv();
-          auto &jsv = self->system->getjsv();
-          for(int i=0; i<sv.size(); ++i)
-            jsv(i)=self->svLast(i)*sv(i)<0;
-        }
+        } while(searchNextRoot);
       }
 
-      while(tRoot >= self->tPlot) {
-        if(curTimeAndState != self->tPlot) {
-          curTimeAndState = self->tPlot;
-          self->system->setTime(self->tPlot);
-          for(int i=1; i<=self->system->getzSize(); i++)
-            self->system->getState()(i-1) = CONTR5(&i,&self->tPlot,cont,lrc);
-        }
-        self->system->resetUpToDate();
-        if(self->formalism) {
-          for(int i=self->system->getzSize()+1; i<=self->system->getzSize()+self->system->getlaSize(); i++)
-            self->system->getla(false)(i-(self->system->getzSize()+1)) = CONTR5(&i,&self->tPlot,cont,lrc);
-          self->system->setUpdatela(false);
-        }
-        self->system->plot();
-        if(self->msgAct(Status))
-          self->msg(Status) << "   t = " <<  self->tPlot << ",\tdt = "<< *t-*told << flush;
-
-        self->system->updateInternalState();
-
-        self->tPlot += self->dtOut;
-      }
+      if(self->dtPlot > 0) // plot at equidistant time steps only when dtPlot > 0
+        plotting(tRoot);
 
       if(self->shift) {
         // shift the system
-        if(curTimeAndState != tRoot) {
-          self->system->setTime(tRoot);
-          for(int i=1; i<=self->system->getzSize(); i++)
-            self->system->getState()(i-1) = CONTR5(&i,&tRoot,cont,lrc);
-        }
-        if(self->plotOnRoot) {
-          self->system->resetUpToDate();
-          self->system->plot();
-        }
-        self->system->resetUpToDate();
         bool velProjWasCalled;
         bool posProjWasCalled;
         self->system->shift(velProjWasCalled, posProjWasCalled);
@@ -501,19 +530,24 @@ namespace MBSim {
           self->system->projectGeneralizedVelocities(1);
           self->drift = true;
         }
+        // plot after rootID >= 0
         if(self->plotOnRoot) {
-          self->system->resetUpToDate();
+          updateTimeAndState(tRoot, nullptr, false);
           self->system->plot();
         }
         *irtrn = -1;
       }
       else {
+        if(self->dtPlot < 0) { // if dtPlot < 0 do not plot at equidistant time steps but plot every successful integrator step
+          updateTimeAndState(*t, y, false);
+          self->system->plot();
+          if(self->msgAct(Status))
+            self->msg(Status) << "   t = " <<  *t << ",\tdt = "<< *t-*told << flush;
+        }
+        updateTimeAndState(*t, y);
         // check drift
         bool projVel = true;
         if(self->getToleranceForPositionConstraints()>=0) {
-          self->system->setTime(*t);
-          self->system->setState(Vec(self->system->getzSize(),y));
-          self->system->resetUpToDate();
           if(self->system->positionDriftCompensationNeeded(self->getToleranceForPositionConstraints())) { // project both, first positions and then velocities
             self->system->projectGeneralizedPositions(3);
             self->system->projectGeneralizedVelocities(3);
@@ -523,9 +557,6 @@ namespace MBSim {
           }
         }
         if(self->getToleranceForVelocityConstraints()>=0 and projVel) {
-          self->system->setTime(*t);
-          self->system->setState(Vec(self->system->getzSize(),y));
-          self->system->resetUpToDate();
           if(self->system->velocityDriftCompensationNeeded(self->getToleranceForVelocityConstraints())) { // project velicities
             self->system->projectGeneralizedVelocities(3);
             self->drift = true;
@@ -620,8 +651,10 @@ namespace MBSim {
 
     double dt = dt0;
 
-    tPlot = t + dtPlot;
-    dtOut = dtPlot;
+    if(dtPlot > 0) {
+      tPlot = t + dtPlot;
+      dtOut = dtPlot;
+    }
 
     system->setTime(t);
     system->setState(z);

@@ -397,6 +397,7 @@ namespace MBSimInterface {
       case _SI_shift_SI_:
         system->resetUpToDate();
         system->plot();
+        system->checkRoot();
         system->shift();
         break;
       case _SI_exitRequest_SI_:

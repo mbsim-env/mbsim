@@ -1682,13 +1682,12 @@ namespace MBSim {
 
   const Vec& DynamicSystemSolver::shift(std::optional<std::reference_wrapper<bool>> &&velProjWasCalled,
                                         std::optional<std::reference_wrapper<bool>> &&posProjWasCalled) {
-    msg(Info) << "System shift at t = " << t << "." << endl;
+    msg(Info) << "System shift at t = " << t << " (rootID=" << rootID << ")." << endl;
     if(posProjWasCalled) posProjWasCalled->get()=false;
     if(velProjWasCalled) velProjWasCalled->get()=false;
 
     useSmoothSolver = false;
 
-    checkRoot();
     if (rootID == 3) { // impact (velocity jump)
       bool saveUseOldLa = useOldla;
       useOldla = false;
@@ -1770,15 +1769,18 @@ namespace MBSim {
       projectGeneralizedVelocities(1);
       if(velProjWasCalled) velProjWasCalled->get()=true;
     }
-    checkActive(5); // final update von gActive, ...
-    calclaSize(3); // IH
-    calcrFactorSize(3); // IH
-    updateJrlaRef(JrlaParent[0]);
-    updateWRef(WParent[0]);
-    updateVRef(VParent[0]);
-    updatelaRef(laParent);
-    updatewbRef(wbParent);
-    updaterFactorRef(rFactorParent);
+
+    if(rootID >= 0) {
+      checkActive(5); // final update von gActive, ...
+      calclaSize(3); // IH
+      calcrFactorSize(3); // IH
+      updateJrlaRef(JrlaParent[0]);
+      updateWRef(WParent[0]);
+      updateVRef(VParent[0]);
+      updatelaRef(laParent);
+      updatewbRef(wbParent);
+      updaterFactorRef(rFactorParent);
+    }
 
     return zParent;
   }

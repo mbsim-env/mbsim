@@ -546,7 +546,7 @@ namespace MBSim {
       fmatvec::Mat dhdx();
       fmatvec::Vec dhdt();
 
-      void checkRoot() { rootID=0; Group::checkRoot(); }
+      void checkRoot() { rootID=-1; Group::checkRoot(); }
       int getRootID() { return rootID; }
       void updateRootID(int ID) { rootID = std::max(rootID, ID); }
 

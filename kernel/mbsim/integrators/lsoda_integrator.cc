@@ -240,6 +240,7 @@ namespace MBSim {
             system->plot();
           }
           system->resetUpToDate();
+          system->checkRoot();
           system->shift();
           if(plotOnRoot) {
             system->resetUpToDate();
