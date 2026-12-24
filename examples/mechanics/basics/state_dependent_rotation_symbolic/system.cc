@@ -10,6 +10,7 @@
 
 #include "openmbvcppinterface/arrow.h"
 #include "openmbvcppinterface/cuboid.h"
+using std::literals::operator""sv;
 
 using namespace MBSim;
 using namespace fmatvec;
@@ -58,7 +59,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   MBSim::SymbolicFunction<double(VecV)> *angle = new MBSim::SymbolicFunction<double(VecV)>();
   angle->setIndependentVariable(sq);
   angle->setDependentFunction(al);
-  body->setRotation(new CompositeFunction<RotMat3(double(VecV))>(new RotationAboutFixedAxis<double>("[0;0;1]"), angle));
+  body->setRotation(new CompositeFunction<RotMat3(double(VecV))>(new RotationAboutFixedAxis<double>("[0;0;1]"sv), angle));
   body->setTranslationDependentRotation(true);
   
   body->getFrame("C")->setPlotFeature(position, true);

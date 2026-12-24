@@ -19,6 +19,7 @@
 #include <openmbvcppinterface/arrow.h>
 
 #include <iostream>
+using std::literals::operator""sv;
 
 using namespace MBSimFlexibleBody;
 using namespace MBSim;
@@ -49,15 +50,15 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   const double F0 = 0.0;
 
 // disk globals
-  const Vec        massDisks = 1e-3*Vec("[1800]"); // masses of disks
-  const Vec       radiiDisks = 1e-3*Vec("[180]"); // radius of disks
+  const Vec        massDisks = 1e-3*Vec("[1800]"sv); // masses of disks
+  const Vec       radiiDisks = 1e-3*Vec("[180]"sv); // radius of disks
   const int           nDisks = massDisks.size();
         VecInt sideInOut(nDisks);
         //Vec    inertiasDisks = Vec(nDisks,INIT,0.0);      // radius of ball
         Mat    positionDisks = Mat(3,nDisks);    // radius of ball
   assert(nDisks == radiiDisks.size() && nDisks == massDisks.size());
 
-  positionDisks.set(0, Vec("[0.00;0.0;0.0]")); sideInOut(0) = -1; // 1: inside; -1:outside
+  positionDisks.set(0, Vec("[0.00;0.0;0.0]"sv)); sideInOut(0) = -1; // 1: inside; -1:outside
 //  positionDisks.col(1) = Vec("[0.50;0.0;0.0]"); sideInOut(1) = -1; // 1: inside; -1:outside
 //  positionDisks.col(2) = Vec("[0.25;0.3;0.0]"); sideInOut(2) = -1; // 1: inside; -1:outside
 
@@ -69,7 +70,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   double inc = 0.021;
   double off = -0.08;
   double lengthPath = 2*M_PI*radiiDisks(0)*(1.0+inc);
-  this->addFrame(new FixedRelativeFrame("off",radiiDisks(0)*0*inc*(1.0-off)*Vec("[-0.5;0;0]"),SqrMat(3,EYE),this->getFrame("I")));
+  this->addFrame(new FixedRelativeFrame("off",radiiDisks(0)*0*inc*(1.0-off)*Vec("[-0.5;0;0]"sv),SqrMat(3,EYE),this->getFrame("I")));
 
   double beltLength = lengthPath * (1.0 - F0/(E*A));
 // implementation
@@ -140,12 +141,12 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
 //    JacTrans(0,0) = 1.;
 //    JacTrans(1,1) = 1.;
 //    disk->setTranslation(new LinearTranslation(JacTrans));
-    disk->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1.0]")));
+    disk->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1.0]"sv)));
 
     Circle *cDisk = new Circle("cDisk");
     cDisk->setRadius(radiiDisks(i));
     disk->addContour(cDisk);
-    disk->setGeneralizedInitialVelocity(-Vec("[1.0]")*v0*double(sideInOut(i))/radiiDisks(i));
+    disk->setGeneralizedInitialVelocity(-Vec("[1.0]"sv)*v0*double(sideInOut(i))/radiiDisks(i));
     cDisk->enableOpenMBV();
     this->addObject(disk);
 

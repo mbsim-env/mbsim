@@ -15,6 +15,7 @@
 
 #include <openmbvcppinterface/ivbody.h>
 #include "openmbvcppinterface/cube.h"
+using std::literals::operator""sv;
 
 using namespace MBSim;
 using namespace fmatvec;
@@ -41,13 +42,13 @@ System::System(const string &projectName) :
   polyfrustum->setFrameOfReference(rotPoly);
 
   //Give degrees of freedom
-  polyfrustum->setGeneralizedInitialPosition(Vec("[0]"));  //set position of the frustum,1 degree of freedom
-  polyfrustum->setGeneralizedInitialVelocity(Vec("[0]"));  //change from(0,0,0,0,0,0), now we have rotating velocity,1 degree of freedom
+  polyfrustum->setGeneralizedInitialPosition(Vec("[0]"sv));  //set position of the frustum,1 degree of freedom
+  polyfrustum->setGeneralizedInitialVelocity(Vec("[0]"sv));  //change from(0,0,0,0,0,0), now we have rotating velocity,1 degree of freedom
 
   this->addObject(polyfrustum);
 
   //CONTOUR
-  Vec polynomialparameters("[1;-2;-1]");  //polynomial y=-x^2+2x+1
+  Vec polynomialparameters("[1;-2;-1]"sv);  //polynomial y=-x^2+2x+1
   PolynomialFrustum* polyfrustumcontour = new PolynomialFrustum("PolyFrustumContour" + name, polynomialparameters);
   polyfrustumcontour->setHeight(-1);
 
@@ -77,8 +78,8 @@ System::System(const string &projectName) :
     plateBody->setRotation(new RotationAboutAxesXYZ<VecV>);
     plateBody->setGeneralizedVelocityOfRotation(RigidBody::coordinatesOfAngularVelocityWrtFrameOfReference);
     //give degrees of freedom
-    plateBody->setGeneralizedInitialPosition(Vec("[-1.5;0.5;0;0;0;0]"));
-    plateBody->setGeneralizedInitialVelocity(Vec("[0;0;0;0;0;0]"));
+    plateBody->setGeneralizedInitialPosition(Vec("[-1.5;0.5;0;0;0;0]"sv));
+    plateBody->setGeneralizedInitialVelocity(Vec("[0;0;0;0;0;0]"sv));
 
     this->addObject(plateBody);
 
@@ -123,8 +124,8 @@ System::System(const string &projectName) :
     plateBody->setRotation(new RotationAboutAxesXYZ<VecV>);
     plateBody->setGeneralizedVelocityOfRotation(RigidBody::coordinatesOfAngularVelocityWrtFrameOfReference);
     //give degrees of freedom
-    plateBody->setGeneralizedInitialPosition(Vec("[1.5;0.8;0;0;0;0]"));
-    plateBody->setGeneralizedInitialVelocity(Vec("[0;0;0;0;0;0]"));
+    plateBody->setGeneralizedInitialPosition(Vec("[1.5;0.8;0;0;0;0]"sv));
+    plateBody->setGeneralizedInitialVelocity(Vec("[0;0;0;0;0;0]"sv));
 
     this->addObject(plateBody);
 
@@ -170,8 +171,8 @@ System::System(const string &projectName) :
     plateBody->setRotation(new RotationAboutAxesXYZ<VecV>);
     plateBody->setGeneralizedVelocityOfRotation(RigidBody::coordinatesOfAngularVelocityWrtFrameOfReference);
     //give degrees of freedom
-    plateBody->setGeneralizedInitialPosition(Vec("[0.;-0.3;1.5;0;0;0]"));
-    plateBody->setGeneralizedInitialVelocity(Vec("[0;0;0;0;0;0]"));
+    plateBody->setGeneralizedInitialPosition(Vec("[0.;-0.3;1.5;0;0;0]"sv));
+    plateBody->setGeneralizedInitialVelocity(Vec("[0;0;0;0;0;0]"sv));
 
     this->addObject(plateBody);
 

@@ -9,6 +9,7 @@
 #include "mbsim/environment.h"
 
 #include <openmbvcppinterface/frustum.h>
+using std::literals::operator""sv;
 
 using namespace MBSim;
 using namespace fmatvec;
@@ -86,18 +87,18 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   q0(2) = -phi2;
   box2->setGeneralizedInitialPosition(q0);
 
-  addFrame(new FixedRelativeFrame("Os","[0;0;0.04]",E));
+  addFrame(new FixedRelativeFrame("Os","[0;0;0.04]"sv,E));
   box2->setFrameOfReference(getFrame("Os"));
   box2->setFrameForKinematics(box2->getFrame("C"));
 
   Joint *joint1 = new Joint("Gelenk1");
   addLink(joint1);
-  joint1->setForceDirection(Mat("[1,0; 0,1; 0,0]"));
+  joint1->setForceDirection(Mat("[1,0; 0,1; 0,0]"sv));
   joint1->connect(getFrame("I"),box1->getFrame("PunktO"));
 
   Joint *joint2 = new Joint("Gelenk2");
   addLink(joint2);
-  joint2->setForceDirection(Mat("[1,0; 0,1; 0,0]"));
+  joint2->setForceDirection(Mat("[1,0; 0,1; 0,0]"sv));
   joint2->connect(box1->getFrame("PunktU"),box2->getFrame("Punkt"));
 
   if(rigidJoints) {
@@ -131,7 +132,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
 
   box2->getFrame("Punkt")->enableOpenMBV(_size=0.3);
 
-  obs->enableOpenMBVPosition(_diffuseColor="[0.6;0.3;0.6]");
+  obs->enableOpenMBVPosition(_diffuseColor="[0.6;0.3;0.6]"sv);
   obs->enableOpenMBVVelocity(_scaleSize=0.1,_scaleLength=0.1);
   obs->enableOpenMBVAngularVelocity(_scaleLength=0.1);
 

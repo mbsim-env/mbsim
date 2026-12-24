@@ -9,6 +9,7 @@
 #include "openmbvcppinterface/cube.h"
 #include <openmbvcppinterface/sphere.h>
 #include "mbsim/environment.h"
+using std::literals::operator""sv;
 
 
 using namespace fmatvec;
@@ -32,7 +33,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   body->setFrameOfReference(getFrame("I"));
   body->setFrameForKinematics(body->getFrame("C"));
 
-  Mat J("[1,0,0;0,1,0;0,0,1]");
+  Mat J("[1,0,0;0,1,0;0,0,1]"sv);
   body->setTranslation(new TranslationAlongAxesXYZ<VecV>);
   body->setRotation(new RotationAboutAxesXYZ<VecV>);
   body->setGeneralizedVelocityOfRotation(RigidBody::coordinatesOfAngularVelocityWrtFrameOfReference);
@@ -43,7 +44,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   h = 0.01;
   Vec q0(6);
   body->setGeneralizedInitialPosition(q0);
-  body->setGeneralizedInitialVelocity("[2;3;1;3;2;-1]");
+  body->setGeneralizedInitialVelocity("[2;3;1;3;2;-1]"sv);
   body->setMass(m);
   SymMat Theta(3);
   double A=m/12.*(b*b+h*h);

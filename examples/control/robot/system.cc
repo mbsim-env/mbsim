@@ -16,6 +16,7 @@
 #include "tools/file_to_fmatvecstring.h"
 
 #include "openmbvcppinterface/ivbody.h"
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace fmatvec;
@@ -102,7 +103,7 @@ Robot::Robot(const string &projectName) : DynamicSystemSolver(projectName) {
   addLink(basePosition);
   basePosition->setObject(basis);
 
-  Mat bPT(FileTofmatvecString("./Soll_Basis.tab").c_str());
+  Mat bPT(FileTofmatvecString("./Soll_Basis.tab"));
   TabularFunction<VecV(double)> *basePositionSollFunction = new TabularFunction<VecV(double)>(bPT.col(0), bPT.col(1));
   FunctionSensor *basePositionSoll = new FunctionSensor("BasePositionSoll");
   addLink(basePositionSoll);
@@ -147,7 +148,7 @@ Robot::Robot(const string &projectName) : DynamicSystemSolver(projectName) {
 
   KineticExcitation *motorBasis = new KineticExcitation("MotorBasis");
   addLink(motorBasis);
-  motorBasis->setMomentDirection("[0;1;0]");
+  motorBasis->setMomentDirection("[0;1;0]"sv);
   motorBasis->setMomentFunction(new SignalFunction<VecV(double)>(bDis));
   motorBasis->connect(getFrame("I"),basis->getFrame("R"));
 
@@ -155,7 +156,7 @@ Robot::Robot(const string &projectName) : DynamicSystemSolver(projectName) {
   addLink(armPosition);
   armPosition->setObject(arm);
 
-  Mat aPT(FileTofmatvecString("./Soll_Arm.tab").c_str());
+  Mat aPT(FileTofmatvecString("./Soll_Arm.tab"));
   TabularFunction<VecV(double)> *armPositionSollFunction = new TabularFunction<VecV(double)>(aPT.col(0), aPT.col(1));
   FunctionSensor *armPositionSoll = new FunctionSensor("ArmPositionSoll");
   addLink(armPositionSoll);
@@ -185,7 +186,7 @@ Robot::Robot(const string &projectName) : DynamicSystemSolver(projectName) {
 
   KineticExcitation *motorArm = new KineticExcitation("MotorArm");
   addLink(motorArm);
-  motorArm->setMomentDirection("[0;0;1]");
+  motorArm->setMomentDirection("[0;0;1]"sv);
   motorArm->setMomentFunction(new SignalFunction<VecV(double)>(aDis));
   motorArm->connect(basis->getFrame("P"),arm->getFrame("R"));
 
@@ -193,7 +194,7 @@ Robot::Robot(const string &projectName) : DynamicSystemSolver(projectName) {
   addLink(spitzePosition);
   spitzePosition->setObject(spitze);
 
-  Mat sPT(FileTofmatvecString("./Soll_Spitze.tab").c_str());
+  Mat sPT(FileTofmatvecString("./Soll_Spitze.tab"));
   TabularFunction<VecV(double)> *spitzePositionSollFunction = new TabularFunction<VecV(double)>(sPT.col(0), sPT.col(1));
   FunctionSensor *spitzePositionSoll = new FunctionSensor("SpitzePositionSoll");
   addLink(spitzePositionSoll);
@@ -223,7 +224,7 @@ Robot::Robot(const string &projectName) : DynamicSystemSolver(projectName) {
 
   KineticExcitation *motorSpitze = new KineticExcitation("MotorSpitze");
   addLink(motorSpitze);
-  motorSpitze->setForceDirection("[0;1;0]");
+  motorSpitze->setForceDirection("[0;1;0]"sv);
   motorSpitze->setForceFunction(new SignalFunction<VecV(double)>(sDis));
   motorSpitze->connect(arm->getFrame("Q"),spitze->getFrame("C"));
 

@@ -18,6 +18,7 @@
 #include <openmbvcppinterface/spineextrusion.h>
 #include <openmbvcppinterface/cuboid.h>
 #include <openmbvcppinterface/polygonpoint.h>
+using std::literals::operator""sv;
 
 using namespace MBSimFlexibleBody;
 using namespace MBSim;
@@ -120,12 +121,12 @@ System::System(const string &projectName) :
     balls[i]->addContour(pt);
 
     MBSim::Point *tP = new MBSim::Point("topPoint");
-    balls[i]->addFrame(new FixedRelativeFrame("T", d * Vec("[0.5;0;0]") + b * Vec("[0;0.5;0]"), SqrMat(3, EYE), balls[i]->getFrame("C")));
+    balls[i]->addFrame(new FixedRelativeFrame("T", d * Vec("[0.5;0;0]"sv) + b * Vec("[0;0.5;0]"sv), SqrMat(3, EYE), balls[i]->getFrame("C")));
     tP->setFrameOfReference(balls[i]->getFrame("T"));
     balls[i]->addContour(tP);
 
     MBSim::Point *bP = new MBSim::Point("bottomPoint");
-    balls[i]->addFrame(new FixedRelativeFrame("B", d * Vec("[0.5;0;0]") - b * Vec("[0;0.5;0]"), SqrMat(3, EYE), balls[i]->getFrame("C")));
+    balls[i]->addFrame(new FixedRelativeFrame("B", d * Vec("[0.5;0;0]"sv) - b * Vec("[0;0.5;0]"sv), SqrMat(3, EYE), balls[i]->getFrame("C")));
     bP->setFrameOfReference(balls[i]->getFrame("B"));
     balls[i]->addContour(bP);
 
@@ -134,7 +135,7 @@ System::System(const string &projectName) :
     trafoPlane(0, 0) = -1.;
     trafoPlane(1, 1) = 1.;
     trafoPlane(2, 2) = -1.;
-    balls[i]->addFrame(new FixedRelativeFrame("P", -d * Vec("[0.5;0;0]"), trafoPlane, balls[i]->getFrame("C")));
+    balls[i]->addFrame(new FixedRelativeFrame("P", -d * Vec("[0.5;0;0]"sv), trafoPlane, balls[i]->getFrame("C")));
     plane->setFrameOfReference(balls[i]->getFrame("P"));
     balls[i]->addContour(plane);
 
@@ -180,7 +181,7 @@ System::System(const string &projectName) :
   // inertial ball constraint
   this->addFrame(new FixedRelativeFrame("BearingFrame", r0, SqrMat(3, EYE), this->getFrame("I")));
   Joint *joint = new Joint("BearingJoint");
-  joint->setForceDirection(Mat("[1,0;0,1;0,0]"));
+  joint->setForceDirection(Mat("[1,0;0,1;0,0]"sv));
   joint->setForceLaw(new BilateralConstraint);
   joint->connect(this->getFrame("BearingFrame"), balls[0]->getFrame("C")); // topmost ball is suspended to hold rod
   this->addLink(joint);

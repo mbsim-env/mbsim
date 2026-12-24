@@ -19,6 +19,7 @@
 #include "openmbvcppinterface/compoundrigidbody.h"
 #include "openmbvcppinterface/extrusion.h"
 #include "openmbvcppinterface/coilspring.h"
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace fmatvec;
@@ -146,7 +147,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
     scheibe->setFrameForKinematics(scheibe->getFrame("C"));
     scheibe->setInertiaTensor(0.001*SymMat(3, EYE));
     if (i>0)
-      scheibe->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0; 0; 1]")));
+      scheibe->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0; 0; 1]"sv)));
     std::shared_ptr<OpenMBV::Extrusion> scheibeVisu = OpenMBV::ObjectFactory::create<OpenMBV::Extrusion>();
     scheibeVisu->setHeight(h);
     scheibeVisu->addContour(createPiece(dI/2., dA/2., 0, phiSolid));
@@ -182,7 +183,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
   zeta->setZeta(14);
   l04->setLinePressureLoss(zeta);
   l04->setFrameOfReference(getFrame("I"));
-  l04->setDirection("[0;0;0]");
+  l04->setDirection("[0;0;0]"sv);
   
   ConstrainedNode * n0 = new ConstrainedNode("n0");
   addLink(n0);
@@ -191,7 +192,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
 
   EnvironmentNodeMec * n1Inf = new EnvironmentNodeMec("n1Inf");
   addLink(n1Inf);
-  n1Inf->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(0)))->getFrame("R"), "[0;1;0]", area, traeger->getFrame("C"));
+  n1Inf->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(0)))->getFrame("R"), "[0;1;0]"sv, area, traeger->getFrame("C"));
   n1Inf->enableOpenMBVArrows(.01);
   
   ConstrainedNodeMec * n1 = new ConstrainedNodeMec("n_"+getBodyName(0)+"_"+getBodyName(1));
@@ -199,8 +200,8 @@ System::System(const string &name, bool unilateral) : Group(name) {
   n1->enableOpenMBVSphere(.005);
   n1->setInitialVolume(V0);
   n1->setpFunction(new ConstantFunction<double(double)>(pRB));
-  n1->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(1)))->getFrame("R"), "[0;1;0]", area, traeger->getFrame("C"));
-  n1->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(0)))->getFrame("L"), "[0;-1;0]", area, traeger->getFrame("C"));
+  n1->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(1)))->getFrame("R"), "[0;1;0]"sv, area, traeger->getFrame("C"));
+  n1->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(0)))->getFrame("L"), "[0;-1;0]"sv, area, traeger->getFrame("C"));
   n1->enableOpenMBVArrows(.01);
 
   ElasticNodeMec * n2 = new ElasticNodeMec("n_"+getBodyName(1)+"_"+getBodyName(2));
@@ -210,8 +211,8 @@ System::System(const string &name, bool unilateral) : Group(name) {
   n2->enableOpenMBVArrows(.01);
   n2->enableOpenMBVSphere(.005);
   n2->setInitialVolume(V0);
-  n2->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(2)))->getFrame("R"), Vec("[0;1;0]"), area, traeger->getFrame("C")); 
-  n2->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(1)))->getFrame("L"), Vec("[0;-1;0]"), area, traeger->getFrame("C"));
+  n2->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(2)))->getFrame("R"), Vec("[0;1;0]"sv), area, traeger->getFrame("C")); 
+  n2->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(1)))->getFrame("L"), Vec("[0;-1;0]"sv), area, traeger->getFrame("C"));
 
   ElasticNodeMec * n3 = new ElasticNodeMec("n_"+getBodyName(2)+"_"+getBodyName(3));
   n3->setFracAir(0.08);
@@ -220,21 +221,21 @@ System::System(const string &name, bool unilateral) : Group(name) {
   n3->enableOpenMBVArrows(.01);
   n3->enableOpenMBVSphere(.005);
   n3->setInitialVolume(V0);
-  n3->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(3)))->getFrame("R"), Vec("[0;1;0]"), area, traeger->getFrame("C"));
-  n3->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(2)))->getFrame("L"), Vec("[0;-1;0]"), area, traeger->getFrame("C"));
+  n3->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(3)))->getFrame("R"), Vec("[0;1;0]"sv), area, traeger->getFrame("C"));
+  n3->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(2)))->getFrame("L"), Vec("[0;-1;0]"sv), area, traeger->getFrame("C"));
 
   RigidNodeMec * n4 = new RigidNodeMec("n_"+getBodyName(3)+"_"+getBodyName(4));
   addLink(n4);
   n4->setInitialVolume(V0);
   n4->enableOpenMBVArrows(.01);
   n4->enableOpenMBVSphere(.005);
-  n4->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(4)))->getFrame("R"), Vec("[0;1;0]"), area, traeger->getFrame("C")); 
-  n4->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(3)))->getFrame("L"), Vec("[0;-1;0]"), area, traeger->getFrame("C"));
+  n4->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(4)))->getFrame("R"), Vec("[0;1;0]"sv), area, traeger->getFrame("C")); 
+  n4->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(3)))->getFrame("L"), Vec("[0;-1;0]"sv), area, traeger->getFrame("C"));
   n4->addInFlow(l04);
 
   EnvironmentNodeMec * n4Inf = new EnvironmentNodeMec("n4Inf");
   addLink(n4Inf);
-  n4Inf->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(4)))->getFrame("L"), Vec("[0;-1;0]"), area, traeger->getFrame("C"));
+  n4Inf->addRotMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(4)))->getFrame("L"), Vec("[0;-1;0]"sv), area, traeger->getFrame("C"));
   n4Inf->enableOpenMBVArrows(.01);
 
   setPlotFeatureRecursive(generalizedPosition, true);

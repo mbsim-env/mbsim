@@ -17,6 +17,7 @@
 #include "mbsim/observers/contact_observer.h"
 
 #include "openmbvcppinterface/frustum.h"
+using std::literals::operator""sv;
 
 using namespace MBSimFlexibleBody;
 using namespace MBSim;
@@ -204,14 +205,14 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   func->addLimitedFunction(LimitedFunction<VecV(double)>(new ConstantFunction<VecV(double)>(AntriebsmomentLagerB),0.05));
   func->addLimitedFunction(LimitedFunction<VecV(double)>(new ConstantFunction<VecV(double)>(0),10));
   bantrieb->setMomentFunction(func);
-  bantrieb->setMomentDirection("[1;0;0]");
+  bantrieb->setMomentDirection("[1;0;0]"sv);
   bantrieb->connect(welle->getFrame("Ende"));
   bantrieb->enableOpenMBV(_colorRepresentation=OpenMBVArrow::absoluteValue,_scaleLength=0.001);
   this->addLink(bantrieb);
 
   KineticExcitation *bSchlag = new KineticExcitation("Lager_B_Schlag");
   bSchlag->setMomentFunction(new ConstantFunction<VecV(double)>(SchlagLagerB));
-  bSchlag->setMomentDirection("[0;0;-1]");
+  bSchlag->setMomentDirection("[0;0;-1]"sv);
   bSchlag->connect(welle->getFrame("Ende"));
   bSchlag->enableOpenMBV(_colorRepresentation=OpenMBVArrow::absoluteValue,_scaleLength=0.001);
   this->addLink(bSchlag);

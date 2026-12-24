@@ -6,6 +6,7 @@
 #include "mbsim/frames/fixed_relative_frame.h"
 #include <openmbvcppinterface/cuboid.h>
 #include <openmbvcppinterface/coilspring.h>
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace fmatvec;
@@ -38,7 +39,7 @@ Group1::Group1(const string &name) : Group(name) {
 
   // Kinematik: Bewegung des Schwerpunktes (Center of Gravity C) 
   // entlang der y-Richtung ausgehend vom I-System (Ursprung O)
-  box1->setTranslation(new LinearTranslation<VecV>("[0; 1; 0]"));
+  box1->setTranslation(new LinearTranslation<VecV>("[0; 1; 0]"sv));
   box1->setFrameOfReference(getFrame("I"));
   box1->setFrameForKinematics(box1->getFrame("C"));
   box1->setFrameOfReference(getFrame("I"));
@@ -57,7 +58,7 @@ Group1::Group1(const string &name) : Group(name) {
 
   // Kinematik: Bewegung des Schwerpunktes (Center of Gravity C) 
   // entlang der y-Richtung ausgehend vom I-System (Ursprung O)
-  box2->setTranslation(new LinearTranslation<VecV>("[0; 1; 0]"));
+  box2->setTranslation(new LinearTranslation<VecV>("[0; 1; 0]"sv));
   box2->setFrameOfReference(getFrame("I"));
   box2->setFrameForKinematics(box2->getFrame("C"));
 

@@ -11,6 +11,7 @@
 #include "mbsim/utils/rotarymatrices.h"
 #include "mbsim/observers/contact_observer.h"
 #include "tools/rigid_contour_functions1s.h"
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace MBSim;
@@ -45,12 +46,12 @@ System::System(const string &name) : DynamicSystemSolver(name) {
   cam->setFrameForKinematics(cam->getFrame("C"));
   cam->setMass(m1);
   cam->setInertiaTensor(1000.*Theta);
-  cam->setRotation(new RotationAboutFixedAxis<VecV>("[0;0;1]"));
+  cam->setRotation(new RotationAboutFixedAxis<VecV>("[0;0;1]"sv));
   cam->setGeneralizedInitialVelocity(4.*M_PI);
   this->addObject(cam);
 
   //cam->addFrame(new FixedRelativeFrame("Contour", "[.003; .01; 0]", Cardan2AIK(-M_PI/2., 0, -M_PI/2. )));
-  cam->addFrame(new FixedRelativeFrame("P", "[.003; .01; 0]", SqrMat3(EYE)));
+  cam->addFrame(new FixedRelativeFrame("P", "[.003; .01; 0]"sv, SqrMat3(EYE)));
   PlanarContour * camContour = new PlanarContour("Contour");
   camContour->setContourFunction(funcCamContour);
   camContour->setFrameOfReference(cam->getFrame("P"));
@@ -59,7 +60,7 @@ System::System(const string &name) : DynamicSystemSolver(name) {
   cam->addContour(camContour);
   camContour->enableOpenMBV();
 
-  addFrame(new FixedRelativeFrame("I2", "[0.05; 0.09; 0.0]", SqrMat(3, EYE)));
+  addFrame(new FixedRelativeFrame("I2", "[0.05; 0.09; 0.0]"sv, SqrMat(3, EYE)));
 
   RigidBody * roll = new RigidBody("Roll");
   roll->setFrameOfReference(this->getFrame("I2"));
@@ -68,7 +69,7 @@ System::System(const string &name) : DynamicSystemSolver(name) {
   roll->setInertiaTensor(Theta);
   roll->setRotation(new RotationAboutZAxis<VecV>);
   roll->setTranslation(new TranslationAlongYAxis<VecV>);
-  roll->setGeneralizedInitialVelocity("[0;1.0]");
+  roll->setGeneralizedInitialVelocity("[0;1.0]"sv);
   this->addObject(roll);
 
   Circle * rollContour = new Circle("Contour");

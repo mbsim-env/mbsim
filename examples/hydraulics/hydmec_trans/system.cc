@@ -14,6 +14,7 @@
 
 #include "openmbvcppinterface/frustum.h"
 #include "openmbvcppinterface/coilspring.h"
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace fmatvec;
@@ -77,7 +78,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
   traeger->setTranslation(new TranslationAlongAxesXYZ<VecV>);
   traeger->setRotation(new RotationAboutAxesXYZ<VecV>);
   traeger->setGeneralizedVelocityOfRotation(RigidBody::coordinatesOfAngularVelocityWrtFrameOfReference);
-  traeger->setGeneralizedInitialVelocity(Vec("[0.; -0.; 0.; -30; 30; 30]"));
+  traeger->setGeneralizedInitialVelocity(Vec("[0.; -0.; 0.; -30; 30; 30]"sv));
   std::shared_ptr<OpenMBV::Frustum> traegerVisu = OpenMBV::ObjectFactory::create<OpenMBV::Frustum>();
   traegerVisu->setBaseRadius(dI/2.);
   traegerVisu->setTopRadius(dI/2.);
@@ -133,7 +134,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
   zeta->setZeta(14);
   l04->setLinePressureLoss(zeta);
   l04->setFrameOfReference(getFrame("I"));
-  l04->setDirection("[0;0;0]");
+  l04->setDirection("[0;0;0]"sv);
 
   double area=M_PI*(dA*dA-dI*dI)/4.;
   double pressure=.75*unloadedLength*stiffness/area;
@@ -146,41 +147,41 @@ System::System(const string &name, bool unilateral) : Group(name) {
 
   EnvironmentNodeMec * n1Inf = new EnvironmentNodeMec("n1Inf");
   addLink(n1Inf);
-  n1Inf->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(0)))->getFrame("L"), Vec("[1; 0; 0]"), area);
+  n1Inf->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(0)))->getFrame("L"), Vec("[1; 0; 0]"sv), area);
   
   ConstrainedNodeMec * n1 = new ConstrainedNodeMec("n_"+getBodyName(0)+"_"+getBodyName(1));
   addLink(n1);
   n1->setInitialVolume(V0);
   n1->setpFunction(new ConstantFunction<double(double)>(pressure));
-  n1->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(0)))->getFrame("R"), Vec("[-1; 0; 0]"), area);
-  n1->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(1)))->getFrame("L"), Vec("[1; 0; 0]"), area);
+  n1->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(0)))->getFrame("R"), Vec("[-1; 0; 0]"sv), area);
+  n1->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(1)))->getFrame("L"), Vec("[1; 0; 0]"sv), area);
 
   ElasticNodeMec * n2 = new ElasticNodeMec("n_"+getBodyName(1)+"_"+getBodyName(2));
   n2->setFracAir(0.08);
   n2->setp0(10e5);
   addLink(n2);
   n2->setInitialVolume(V0);
-  n2->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(1)))->getFrame("R"), Vec("[-1; 0; 0]"), area); 
-  n2->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(2)))->getFrame("L"), Vec("[1; 0; 0]"), area);
+  n2->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(1)))->getFrame("R"), Vec("[-1; 0; 0]"sv), area); 
+  n2->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(2)))->getFrame("L"), Vec("[1; 0; 0]"sv), area);
 
   ElasticNodeMec * n3 = new ElasticNodeMec("n_"+getBodyName(2)+"_"+getBodyName(3));
   n3->setFracAir(0.08);
   n3->setp0(1e5);
   addLink(n3);
   n3->setInitialVolume(V0);
-  n3->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(2)))->getFrame("R"), Vec("[-1; 0; 0]"), area);
-  n3->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(3)))->getFrame("L"), Vec("[1; 0; 0]"), area);
+  n3->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(2)))->getFrame("R"), Vec("[-1; 0; 0]"sv), area);
+  n3->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(3)))->getFrame("L"), Vec("[1; 0; 0]"sv), area);
   
   RigidNodeMec * n4 = new RigidNodeMec("n_"+getBodyName(3)+"_"+getBodyName(4));
   addLink(n4);
   n4->setInitialVolume(V0);
-  n4->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(3)))->getFrame("R"), Vec("[-1; 0; 0]"), area); 
-  n4->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(4)))->getFrame("L"), Vec("[1; 0; 0]"), area);
+  n4->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(3)))->getFrame("R"), Vec("[-1; 0; 0]"sv), area); 
+  n4->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(4)))->getFrame("L"), Vec("[1; 0; 0]"sv), area);
   n4->addInFlow(l04);
 
   EnvironmentNodeMec * n4Inf = new EnvironmentNodeMec("n4Inf");
   addLink(n4Inf);
-  n4Inf->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(4)))->getFrame("R"), Vec("[-1; 0; 0]"), area);
+  n4Inf->addTransMecArea(dynamic_cast<RigidBody*>(getObject("Scheibe_"+getBodyName(4)))->getFrame("R"), Vec("[-1; 0; 0]"sv), area);
 
   setPlotFeatureRecursive(generalizedPosition, true);
   setPlotFeatureRecursive(generalizedVelocity, true);

@@ -5,6 +5,7 @@
 #include "mbsimHydraulics/pressure_loss.h"
 #include "mbsim/functions/kinematics/kinematics.h"
 #include "mbsim/functions/constant_function.h"
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace MBSim;
@@ -21,7 +22,7 @@ System::System(const string &name, bool setvalued) : Group(name) {
   pl12->setZeta(3);
   l12->setLinePressureLoss(pl12);
   l12->setFrameOfReference(getFrame("I"));
-  l12->setDirection("[0;0;0]");
+  l12->setDirection("[0;0;0]"sv);
 
   RigidLine * l23 = new RigidLine("l23");
   addObject(l23);
@@ -31,7 +32,7 @@ System::System(const string &name, bool setvalued) : Group(name) {
   pl23->setZeta(1.5);
   l23->setLinePressureLoss(pl23);
   l23->setFrameOfReference(getFrame("I"));
-  l23->setDirection("[0;0;0]");
+  l23->setDirection("[0;0;0]"sv);
 
   ConstrainedNode * n1 = new ConstrainedNode("n1");
   n1->setpFunction(new ConstantFunction<double(double)>(5e5));

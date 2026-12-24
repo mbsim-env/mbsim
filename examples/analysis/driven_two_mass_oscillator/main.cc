@@ -1,6 +1,7 @@
 #include "system.h"
 #include "mbsim/functions/constant_function.h"
 #include "mbsimControl/linear_system_analyzer.h"
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace MBSim;
@@ -23,7 +24,7 @@ int main (int argc, char* argv[]) {
     freq(i) = 0.1 + i*0.1;
   analyzer.setExcitationFrequencies(freq);
   analyzer.setExcitationAmplitudeFunction(new ConstantFunction<VecV(double)>(10));
-  analyzer.visualizeFrequencyResponse(_frequencyRange="[1.5;2]");
+  analyzer.visualizeFrequencyResponse(_frequencyRange="[1.5;2]"sv);
   analyzer.setSystem(sys);
   analyzer.execute();
 

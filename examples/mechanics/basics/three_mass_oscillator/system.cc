@@ -15,6 +15,7 @@
 #include "openmbvcppinterface/coilspring.h"
 
 #include <iostream>
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace MBSim;
@@ -35,38 +36,38 @@ System::System(unsigned int type, double dDisk) : Group("System"+toString(int(ty
   cout << "mDisk = " << mDisk << endl;
 
   // single bodies and frames for connection
-  addFrame(new FixedRelativeFrame("fK1", 1.*h0Cylinder*Vec("[0;1;0]"), SqrMat(3,EYE)));
-  addFrame(new FixedRelativeFrame("fK2", 2.*h0Cylinder*Vec("[0;1;0]"), SqrMat(3,EYE)));
-  addFrame(new FixedRelativeFrame("fK3", 3.*h0Cylinder*Vec("[0;1;0]"), SqrMat(3,EYE)));
+  addFrame(new FixedRelativeFrame("fK1", 1.*h0Cylinder*Vec("[0;1;0]"sv), SqrMat(3,EYE)));
+  addFrame(new FixedRelativeFrame("fK2", 2.*h0Cylinder*Vec("[0;1;0]"sv), SqrMat(3,EYE)));
+  addFrame(new FixedRelativeFrame("fK3", 3.*h0Cylinder*Vec("[0;1;0]"sv), SqrMat(3,EYE)));
 
   RigidBody *k1 = new RigidBody("K1");
   k1->setFrameForKinematics(k1->getFrame("C"));
   k1->setMass(3.*mDisk);
   k1->setInertiaTensor(0.001*SymMat(3,EYE));
   k1->setTranslation(new TranslationAlongAxesXYZ<VecV>);
-  k1->addFrame(new FixedRelativeFrame("fK2", 1.*h0Cylinder*Vec("[0;1;0]"), SqrMat(3,EYE)));
-  k1->addFrame(new FixedRelativeFrame("fK3", 2.*h0Cylinder*Vec("[0;1;0]"), SqrMat(3,EYE)));
-  k1->addFrame(new FixedRelativeFrame("fTop", .5*hDisk*Vec("[0;1;0]"), SqrMat(3,EYE)));
-  k1->addFrame(new FixedRelativeFrame("fBottom", -.5*hDisk*Vec("[0;1;0]"), SqrMat(3,EYE)));
+  k1->addFrame(new FixedRelativeFrame("fK2", 1.*h0Cylinder*Vec("[0;1;0]"sv), SqrMat(3,EYE)));
+  k1->addFrame(new FixedRelativeFrame("fK3", 2.*h0Cylinder*Vec("[0;1;0]"sv), SqrMat(3,EYE)));
+  k1->addFrame(new FixedRelativeFrame("fTop", .5*hDisk*Vec("[0;1;0]"sv), SqrMat(3,EYE)));
+  k1->addFrame(new FixedRelativeFrame("fBottom", -.5*hDisk*Vec("[0;1;0]"sv), SqrMat(3,EYE)));
 
   RigidBody *k2 = new RigidBody("K2");
   k2->setFrameForKinematics(k2->getFrame("C"));
   k2->setMass(5.*mDisk);
   k2->setInertiaTensor(0.001*SymMat(3,EYE));
   k2->setTranslation(new TranslationAlongAxesXYZ<VecV>);
-  k2->addFrame(new FixedRelativeFrame("fK3", 1.*h0Cylinder*Vec("[0;1;0]"), SqrMat(3,EYE)));
-  k2->addFrame(new FixedRelativeFrame("fTop", .5*hDisk*Vec("[0;1;0]"), SqrMat(3,EYE)));
-  k2->addFrame(new FixedRelativeFrame("fBottom", -.5*hDisk*Vec("[0;1;0]"), SqrMat(3,EYE)));
-  k2->addFrame(new FixedRelativeFrame("fJoint", .5*h0Cylinder*Vec("[0;1;0]"), SqrMat(3,EYE)));
+  k2->addFrame(new FixedRelativeFrame("fK3", 1.*h0Cylinder*Vec("[0;1;0]"sv), SqrMat(3,EYE)));
+  k2->addFrame(new FixedRelativeFrame("fTop", .5*hDisk*Vec("[0;1;0]"sv), SqrMat(3,EYE)));
+  k2->addFrame(new FixedRelativeFrame("fBottom", -.5*hDisk*Vec("[0;1;0]"sv), SqrMat(3,EYE)));
+  k2->addFrame(new FixedRelativeFrame("fJoint", .5*h0Cylinder*Vec("[0;1;0]"sv), SqrMat(3,EYE)));
 
   RigidBody *k3 = new RigidBody("K3");
   k3->setFrameForKinematics(k3->getFrame("C"));
   k3->setMass(7.*mDisk);
   k3->setInertiaTensor(0.001*SymMat(3,EYE));
   k3->setTranslation(new TranslationAlongAxesXYZ<VecV>);
-  k3->addFrame(new FixedRelativeFrame("fTop", .5*hDisk*Vec("[0;1;0]"), SqrMat(3,EYE)));
-  k3->addFrame(new FixedRelativeFrame("fBottom", -.5*hDisk*Vec("[0;1;0]"), SqrMat(3,EYE)));
-  k3->addFrame(new FixedRelativeFrame("fJoint", -.5*h0Cylinder*Vec("[0;1;0]"), SqrMat(3,EYE)));
+  k3->addFrame(new FixedRelativeFrame("fTop", .5*hDisk*Vec("[0;1;0]"sv), SqrMat(3,EYE)));
+  k3->addFrame(new FixedRelativeFrame("fBottom", -.5*hDisk*Vec("[0;1;0]"sv), SqrMat(3,EYE)));
+  k3->addFrame(new FixedRelativeFrame("fJoint", -.5*h0Cylinder*Vec("[0;1;0]"sv), SqrMat(3,EYE)));
 
   // parametrisation of relative kinematics
   if(type==1) { // K2 child of K1, K3 child of K2
@@ -116,14 +117,14 @@ System::System(unsigned int type, double dDisk) : Group("System"+toString(int(ty
   // joint between the upper two bodies
   Joint *j23;
   j23 = new Joint("xxxJ23");
-  j23->setForceDirection(Mat("[0;1;0]"));
+  j23->setForceDirection(Mat("[0;1;0]"sv));
   j23->setForceLaw(new BilateralConstraint());
   j23->connect(k2->getFrame("fJoint"), k3->getFrame("fJoint"));
   addLink(j23);
 
   KineticExcitation *a = new KineticExcitation("Anregung");
   addLink(a);
-  a->setForceDirection(Vec("[0;1;0]"));
+  a->setForceDirection(Vec("[0;1;0]"sv));
   a->setForceFunction(new ConstantFunction<VecV(double)>(-10));
   a->connect(k3->getFrame("fTop"));
 

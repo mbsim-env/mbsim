@@ -16,6 +16,7 @@
 #include "openmbvcppinterface/cube.h"
 
 #include <sstream>
+using std::literals::operator""sv;
 
 using namespace fmatvec;
 
@@ -71,7 +72,7 @@ System::System(const string &name) : DynamicSystemSolver(name) {
   rB(2) = 0.6;
 
   RigidBody* cup = new RigidBody("Cup");
-  cup->setRotation(new CompositeFunction<RotMat3(double(double))>(new RotationAboutFixedAxis<double>("[0;1;0]"), new Angle));
+  cup->setRotation(new CompositeFunction<RotMat3(double(double))>(new RotationAboutFixedAxis<double>("[0;1;0]"sv), new Angle));
   SymMat Theta(3);
   Theta(1,1) = 0.5*0.1*0.2*0.2;
   addFrame(new FixedRelativeFrame("Is",rB,SqrMat(3,EYE)));
@@ -88,11 +89,11 @@ System::System(const string &name) : DynamicSystemSolver(name) {
   frustum->setHeight(0.4);
   Vec radii(2,INIT,0.16);
   frustum->setRadii(radii);
-  cup->addFrame(new FixedRelativeFrame("P","[0;0;-0.2]",BasicRotAIKx(M_PI/2)));
+  cup->addFrame(new FixedRelativeFrame("P","[0;0;-0.2]"sv,BasicRotAIKx(M_PI/2)));
   frustum->setFrameOfReference(cup->getFrame("P"));
   cup->addContour(frustum);
   Plane *wall = new Plane("CupGround");
-  cup->addFrame(new FixedRelativeFrame("Q","[0;0;-0.2]",BasicRotAIKy(-M_PI/2)));
+  cup->addFrame(new FixedRelativeFrame("Q","[0;0;-0.2]"sv,BasicRotAIKy(-M_PI/2)));
   wall->setFrameOfReference(cup->getFrame("Q"));
   cup->addContour(wall);
 

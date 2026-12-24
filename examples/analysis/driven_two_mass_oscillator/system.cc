@@ -11,6 +11,7 @@
 
 #include "openmbvcppinterface/cube.h"
 #include "openmbvcppinterface/coilspring.h"
+using std::literals::operator""sv;
 
 using namespace MBSimControl;
 using namespace MBSim;
@@ -160,7 +161,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   KineticExcitation *ke = new KineticExcitation("Anregung");
   addLink(ke);
   ke->connect(box2->getFrameC());
-  ke->setForceDirection("[0;1;0]");
+  ke->setForceDirection("[0;1;0]"sv);
   ke->setForceFunction(new SignalFunction<VecV(double)>(source));
   ke->enableOpenMBV(_colorRepresentation=OpenMBVArrow::absoluteValue);
 

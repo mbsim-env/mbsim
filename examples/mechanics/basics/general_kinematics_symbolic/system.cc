@@ -6,6 +6,7 @@
 
 #include "openmbvcppinterface/arrow.h"
 #include "openmbvcppinterface/cube.h"
+using std::literals::operator""sv;
 
 using namespace MBSim;
 using namespace fmatvec;
@@ -50,7 +51,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   position->setDependentFunction(pos);
   body1->setTranslation(position);
   
-  body1->setGeneralizedInitialVelocity("[0;1]");
+  body1->setGeneralizedInitialVelocity("[0;1]"sv);
 
   body1->getFrame("C")->setPlotFeature(MBSim::position, true);
   body1->getFrame("C")->setPlotFeature(angle, true);

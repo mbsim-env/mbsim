@@ -9,6 +9,7 @@
 #include "mbsim/constitutive_laws/constitutive_laws.h"
 #include "mbsim/functions/kinematics/kinematics.h"
 #include "mbsim/observers/contact_observer.h"
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace MBSim;
@@ -47,7 +48,7 @@ System::System(const string &projectName)  : DynamicSystemSolver(projectName) {
   u0(0) = 5.0;
   u0(3) = 20.0;
   ball->setGeneralizedInitialVelocity(u0);
-  this->addFrame(new FixedRelativeFrame("R",Vec("[0;0.15;0]"),SqrMat(3,EYE)));
+  this->addFrame(new FixedRelativeFrame("R",Vec("[0;0.15;0]"sv),SqrMat(3,EYE)));
   ball->setFrameOfReference(this->getFrame("R"));
 
   // contour
@@ -58,7 +59,7 @@ System::System(const string &projectName)  : DynamicSystemSolver(projectName) {
 
   // obstacles
   Plane* pl = new Plane("Table");
-  addFrame(new FixedRelativeFrame("P",Vec(3,INIT,0.),SqrMat("[0,-1,0;1,0,0;0,0,1]")));
+  addFrame(new FixedRelativeFrame("P",Vec(3,INIT,0.),SqrMat("[0,-1,0;1,0,0;0,0,1]"sv)));
   pl->setFrameOfReference(getFrame("P"));
   this->addContour(pl);
 

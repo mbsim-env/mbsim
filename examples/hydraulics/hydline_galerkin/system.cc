@@ -7,6 +7,7 @@
 #include "mbsim/functions/kinematics/kinematics.h"
 #include "mbsim/functions/tabular_function.h"
 #include "mbsim/functions/constant_function.h"
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace fmatvec;
@@ -24,9 +25,9 @@ System::System(const string &name, bool setvalued) : Group(name) {
   l12->setdh(0);
   l12->setDLehr(0.02);
   l12->setAnsatzFunction(ElasticLineGalerkin::BSplineOrd3, 4);
-  l12->setRelativePlotPoints(Vec("[0; .25; .5; .75; 1]"));
+  l12->setRelativePlotPoints(Vec("[0; .25; .5; .75; 1]"sv));
   l12->setFrameOfReference(getFrame("I"));
-  l12->setDirection("[0;0;0]");
+  l12->setDirection("[0;0;0]"sv);
 
   RigidLine * l23 = new RigidLine("l23");
   addObject(l23);
@@ -36,7 +37,7 @@ System::System(const string &name, bool setvalued) : Group(name) {
   zeta->setZeta(1.5);
   l23->setLinePressureLoss(zeta);
   l23->setFrameOfReference(getFrame("I"));
-  l23->setDirection("[0;0;0]");
+  l23->setDirection("[0;0;0]"sv);
 
   ConstrainedNode * n1 = new ConstrainedNode("n1");
   n1->setpFunction(new ConstantFunction<double(double)>(3e5));

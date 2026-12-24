@@ -9,6 +9,7 @@
 #include "mbsim/observers/mechanical_link_observer.h"
 
 #include <openmbvcppinterface/frustum.h>
+using std::literals::operator""sv;
 
 using namespace MBSim;
 using namespace fmatvec;
@@ -84,18 +85,18 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   q0(2) = -phi2;
   body2->setGeneralizedInitialPosition(q0);
 
-  addFrame(new FixedRelativeFrame("Os","[0;0;0.04]",E));
+  addFrame(new FixedRelativeFrame("Os","[0;0;0.04]"sv,E));
   body2->setFrameOfReference(getFrame("Os"));
   body2->setFrameForKinematics(body2->getFrame("C"));
 
   Joint *joint1 = new Joint("Gelenk1");
   addLink(joint1);
-  joint1->setForceDirection(Mat("[1,0; 0,1; 0,0]"));
+  joint1->setForceDirection(Mat("[1,0; 0,1; 0,0]"sv));
   joint1->connect(getFrame("I"),body1->getFrame("PunktO"));
 
   Joint *joint2 = new Joint("Gelenk2");
   addLink(joint2);
-  joint2->setForceDirection(Mat("[1,0; 0,1; 0,0]"));
+  joint2->setForceDirection(Mat("[1,0; 0,1; 0,0]"sv));
   joint2->connect(body1->getFrame("PunktU"),body2->getFrame("Punkt"));
 
   joint1->setForceLaw(new BilateralConstraint);

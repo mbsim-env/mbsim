@@ -10,6 +10,7 @@
 
 #include "openmbvcppinterface/cuboid.h"
 #include "openmbvcppinterface/frustum.h"
+using std::literals::operator""sv;
 
 using namespace MBSim;
 using namespace fmatvec;
@@ -67,7 +68,7 @@ CrankMechanism::CrankMechanism(const string &projectName) : DynamicSystemSolver(
   body1->setMass(m1);
   Theta(2,2)=J1;
   body1->setInertiaTensor(Theta);
-  body1->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]")));
+  body1->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]"sv)));
   body1->setGeneralizedInitialPosition(Vec(1,INIT,phi1));
 
   Kr(0) = d;
@@ -86,7 +87,7 @@ CrankMechanism::CrankMechanism(const string &projectName) : DynamicSystemSolver(
   body2->setMass(m2);
   Theta(2,2)=J2;
   body2->setInertiaTensor(Theta);
-  body2->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]")));
+  body2->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]"sv)));
 
   RigidBody* body3 = new RigidBody("body3");
   addObject(body3);
@@ -104,11 +105,11 @@ CrankMechanism::CrankMechanism(const string &projectName) : DynamicSystemSolver(
   constraint->setIndependentRigidBody(body1);
   constraint->connect(body2->getFrame("Q"),body3->getFrame("C"));
   addConstraint(constraint);
-  constraint->setForceDirection("[1,0;0,1;0,0]");
+  constraint->setForceDirection("[1,0;0,1;0,0]"sv);
 
   KineticExcitation *load = new KineticExcitation("Motor");
   addLink(load);
-  load->setMomentDirection("[0;0;1]");
+  load->setMomentDirection("[0;0;1]"sv);
   load->setMomentFunction(new Moment);
   load->connect(body1->getFrame("C"));
 

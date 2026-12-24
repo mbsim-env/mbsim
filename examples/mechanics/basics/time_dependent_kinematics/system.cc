@@ -9,6 +9,7 @@
 #include "openmbvcppinterface/arrow.h"
 #include "openmbvcppinterface/cube.h"
 #include "openmbvcppinterface/coilspring.h"
+using std::literals::operator""sv;
 
 using namespace MBSim;
 using namespace fmatvec;
@@ -54,7 +55,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   MBSim::SymbolicFunction<double(double)> *f2 = new MBSim::SymbolicFunction<double(double)>();
   f2->setIndependentVariable(t);
   f2->setDependentFunction(fexp2);
-  body1->setRotation(new CompositeFunction<RotMat3(double(double))>(new RotationAboutFixedAxis<double>("[0;0;1]"), f2));
+  body1->setRotation(new CompositeFunction<RotMat3(double(double))>(new RotationAboutFixedAxis<double>("[0;0;1]"sv), f2));
   body1->setTranslationDependentRotation(true);
 
   body1->getFrame("C")->setPlotFeature(position, true);
@@ -86,7 +87,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   body2->setFrameForKinematics(body2->getFrame("C"));
   body2->setMass(1);
   body2->setInertiaTensor(SymMat3(EYE));
-  body2->setTranslation(new LinearTranslation<VecV>("[0; 1; 0]"));
+  body2->setTranslation(new LinearTranslation<VecV>("[0; 1; 0]"sv));
 
   setPlotFeatureRecursive(generalizedPosition, true);
   setPlotFeatureRecursive(generalizedVelocity, true);

@@ -18,6 +18,7 @@
 #include "mbsim/utils/rotarymatrices.h"
 
 #include "openmbvcppinterface/ivbody.h"
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace fmatvec;
@@ -69,9 +70,9 @@ Woodpecker::Woodpecker(const string &projectName) : DynamicSystemSolver(projectN
   balken->addFrame(new Frame1s("RJ"));
   Joint *joint = new Joint("Clamping");
   joint->connect(this->getFrame("Q"),balken->getFrame("RJ"));
-  joint->setForceDirection(Mat("[1,0; 0,1; 0,0]"));
+  joint->setForceDirection(Mat("[1,0; 0,1; 0,0]"sv));
   joint->setForceLaw(new BilateralConstraint);
-  joint->setMomentDirection("[0; 0; 1]");
+  joint->setMomentDirection("[0; 0; 1]"sv);
   joint->setMomentLaw(new BilateralConstraint);
   this->addLink(joint);
 
@@ -121,8 +122,8 @@ Woodpecker::Woodpecker(const string &projectName) : DynamicSystemSolver(projectN
   muffe->setRotation(new RotationAboutFixedAxis<VecV>(JR));
 //  muffe->setRotation(new RotationAboutZAxis());
 
-  muffe->setGeneralizedInitialPosition(spiel*Vec("[0.4;0.0;0.0]"));
-  muffe->setGeneralizedInitialVelocity(      Vec("[0.0;0.0;0.0]"));
+  muffe->setGeneralizedInitialPosition(spiel*Vec("[0.4;0.0;0.0]"sv));
+  muffe->setGeneralizedInitialVelocity(      Vec("[0.0;0.0;0.0]"sv));
 
   UnilateralConstraint   *cntForceLaw = new UnilateralConstraint;
   UnilateralNewtonImpact *impForceLaw = new UnilateralNewtonImpact(0.0);

@@ -18,6 +18,7 @@
 
 #include "openmbvcppinterface/sphere.h"
 #include "openmbvcppinterface/cube.h"
+using std::literals::operator""sv;
 
 using namespace MBSimFlexibleBody;
 using namespace MBSim;
@@ -77,7 +78,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
 
   // bearing
   Joint *joint = new Joint("Clamping");
-  joint->setForceDirection("[0;0;1]");
+  joint->setForceDirection("[0;0;1]"sv);
   joint->setForceLaw(new BilateralConstraint());
   joint->connect(this->getFrame("I"),disk->getFrame("COG"));
   this->addLink(joint);

@@ -5,6 +5,7 @@
 #include "mbsim/environment.h"
 #include "mbsim/functions/kinematics/kinematics.h"
 #include "openmbvcppinterface/frustum.h"
+using std::literals::operator""sv;
 
 using namespace fmatvec;
 
@@ -39,7 +40,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   stab1->setMass(mStab);
   Theta(2,2) = JStab;
   stab1->setInertiaTensor(Theta);
-  stab1->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]")));
+  stab1->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]"sv)));
   Vec q0(1);
   q0(0) = -phi1;
   stab1->setGeneralizedInitialPosition(q0);
@@ -64,7 +65,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   stab2->setMass(mStab);
   Theta(2,2) = JStab;
   stab2->setInertiaTensor(Theta);
-  stab2->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]")));
+  stab2->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]"sv)));
   q0(0) = -phi2+phi1;
   stab2->setGeneralizedInitialPosition(q0);
 

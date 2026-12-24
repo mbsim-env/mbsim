@@ -28,6 +28,7 @@
 #include "openmbvcppinterface/coilspring.h"
 #include "openmbvcppinterface/cuboid.h"
 #include "openmbvcppinterface/frustum.h"
+using std::literals::operator""sv;
 
 using namespace MBSim;
 using namespace fmatvec;
@@ -186,7 +187,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
 
   // Anregung
   KineticExcitation *MomentAtCrank = new KineticExcitation("MomentAtCrank");
-  MomentAtCrank->setMomentDirection("[0;0;1]");
+  MomentAtCrank->setMomentDirection("[0;0;1]"sv);
   MomentAtCrank->setMomentFunction(new ConstantFunction<VecV(double)>(109));
   MomentAtCrank->connect(Crank->getFrameForKinematics());
 
@@ -198,7 +199,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
 
   // Joint zwischen Rod und Piston
   Joint *joint_Rod_Piston = new Joint("Joint_Rod_Piston");
-  joint_Rod_Piston->setForceDirection("[1,0;0,1;0,0]");
+  joint_Rod_Piston->setForceDirection("[1,0;0,1;0,0]"sv);
   joint_Rod_Piston->setForceLaw( new BilateralConstraint());
   joint_Rod_Piston->connect( Rod->getFrame("P") , Piston->getFrameForKinematics() );
 
@@ -229,13 +230,13 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   // Ebene der Welt von unten
   SqrMat A(3,INIT,0.);
   A(0,1) = -1; A(1,0) = 1; A(2,2) = 1;
-  addFrame(new FixedRelativeFrame("P1",Vec("[0;0;0]"),A));
+  addFrame(new FixedRelativeFrame("P1",Vec("[0;0;0]"sv),A));
   addContour(new Line("plane1",getFrame("P1")));
 
   // Ebene der Welt von oben
   SqrMat B(3,INIT,0.);
   B(0,1) = 1; B(1,0) = -1; B(2,2) = 1;
-  addFrame(new FixedRelativeFrame("P2",Vec("[0;0;0]"),B));
+  addFrame(new FixedRelativeFrame("P2",Vec("[0;0;0]"sv),B));
   addContour(new Line("plane2",getFrame("P2")));
 
 
@@ -371,7 +372,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   // Aktuator
   KineticExcitation *Antrieb = new KineticExcitation("Antrieb");
   addLink(Antrieb);
-  Antrieb->setMomentDirection("[0;0;1]");
+  Antrieb->setMomentDirection("[0;0;1]"sv);
   Antrieb->setMomentFunction(new SignalFunction<VecV(double)>(Regler));
 
   Antrieb->connect(this->getFrame("I"),Crank->getFrameForKinematics());

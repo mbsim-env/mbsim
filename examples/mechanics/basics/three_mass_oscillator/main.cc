@@ -6,6 +6,7 @@
 #include "mbsim/environment.h"
 
 #include <time.h>
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace MBSim;
@@ -14,9 +15,9 @@ using namespace fmatvec;
 int main(int argc, char *argv[]) {
   DynamicSystemSolver *sys = new DynamicSystemSolver("MBS");
   double dDisk=0.05;
-  sys->addFrame(new FixedRelativeFrame("Q1",1.5*dDisk*Vec("[1;0;0]")+1.5*dDisk*Vec("[0;0;-1]")));
-  sys->addFrame(new FixedRelativeFrame("Q2",3.*dDisk*Vec("[1;0;0]")+1.5*dDisk*Vec("[0;0;-1]")));
-  sys->addFrame(new FixedRelativeFrame("Q0",1.5*dDisk*Vec("[0;0;-1]")));
+  sys->addFrame(new FixedRelativeFrame("Q1",1.5*dDisk*Vec("[1;0;0]"sv)+1.5*dDisk*Vec("[0;0;-1]"sv)));
+  sys->addFrame(new FixedRelativeFrame("Q2",3.*dDisk*Vec("[1;0;0]"sv)+1.5*dDisk*Vec("[0;0;-1]"sv)));
+  sys->addFrame(new FixedRelativeFrame("Q0",1.5*dDisk*Vec("[0;0;-1]"sv)));
   System *group = new System(0,dDisk);
   sys->addGroup(group);
   group->setFrameOfReference(sys->getFrame("Q0"));
@@ -26,7 +27,7 @@ int main(int argc, char *argv[]) {
   group = new System(2,dDisk);
   sys->addGroup(group);
   group->setFrameOfReference(sys->getFrame("Q2"));
-  sys->getMBSimEnvironment()->setAccelerationOfGravity("[0;0;0]");
+  sys->getMBSimEnvironment()->setAccelerationOfGravity("[0;0;0]"sv);
 
   sys->setConstraintSolver(DynamicSystemSolver::direct);
   sys->setImpactSolver(DynamicSystemSolver::direct);

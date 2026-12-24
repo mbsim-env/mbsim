@@ -15,6 +15,7 @@
 
 #include "openmbvcppinterface/coilspring.h"
 #include <openmbvcppinterface/cuboid.h>
+using std::literals::operator""sv;
 
 using namespace MBSim;
 using namespace fmatvec;
@@ -86,7 +87,7 @@ System::System(const string &projectName) :
   MBSim::SymbolicFunction<double(double)> *f2 = new MBSim::SymbolicFunction<double(double)>();
   f2->setIndependentVariable(t);
   f2->setDependentFunction(fexp2);
-  crank->setRotation(new CompositeFunction<RotMat3(double(double))>(new RotationAboutFixedAxis<double>("[0;1;0]"), f2));
+  crank->setRotation(new CompositeFunction<RotMat3(double(double))>(new RotationAboutFixedAxis<double>("[0;1;0]"sv), f2));
   crank->setTranslation(new TranslationAlongAxesXYZ<VecV>());
   Joint * fix = new Joint("Fix");
   fix->connect(getFrameI(), kinematicsFrameCrank);

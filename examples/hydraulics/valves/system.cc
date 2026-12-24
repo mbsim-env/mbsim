@@ -7,6 +7,7 @@
 #include "mbsimControl/function_sensor.h"
 #include "mbsim/functions/tabular_function.h"
 #include "mbsim/functions/constant_function.h"
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace fmatvec;
@@ -32,7 +33,7 @@ System::System(const string &name, bool bilateral, bool unilateral) : Group(name
   l23->setDirection(Vec(3, INIT, 0));
   l23->setDiameter(3e-3);
   l23->setLength(.1);
-  l23->setFunction(new TabularFunction<double(double)>(Vec("[0; .19; .21; .29; .31; .69; .71; .79; .81; 1]"), "[0;   0;   1;   1;   0;  0;    1;   1; 0; 0]"));
+  l23->setFunction(new TabularFunction<double(double)>(Vec("[0; .19; .21; .29; .31; .69; .71; .79; .81; 1]"sv), "[0;   0;   1;   1;   0;  0;    1;   1; 0; 0]"sv));
   l23->setMinimalValue(.01);
   if (unilateral)
     l23->setBilateral();
@@ -56,7 +57,7 @@ System::System(const string &name, bool bilateral, bool unilateral) : Group(name
   l34->setLinePressureLoss(pl34);
 
   ConstrainedNode * n1 = new ConstrainedNode("n1");
-  n1->setpFunction(new TabularFunction<double(double)>(Vec("[0; .35; .65; 1]"), "[5e5; 5e5; 1e5; 1e5]"));
+  n1->setpFunction(new TabularFunction<double(double)>(Vec("[0; .35; .65; 1]"sv), "[5e5; 5e5; 1e5; 1e5]"sv));
   addLink(n1);
   n1->addOutFlow(l12);
 

@@ -7,6 +7,7 @@
 #include "mbsim/functions/tabular_function.h"
 #include "mbsim/functions/constant_function.h"
 #include "mbsimControl/function_sensor.h"
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace fmatvec;
@@ -19,28 +20,28 @@ System::System(const string &name, bool bilateral, bool unilateral) : Group(name
   RigidLine * lp = new RigidLine("lP");
   addObject(lp);
   lp->setFrameOfReference(getFrame("I"));
-  lp->setDirection("[0; 0; 0]");
+  lp->setDirection("[0; 0; 0]"sv);
   lp->setDiameter(5e-3);
   lp->setLength(.1);
 
   RigidLine * la = new RigidLine("lA");
   addObject(la);
   la->setFrameOfReference(getFrame("I"));
-  la->setDirection("[0; 0; 0]");
+  la->setDirection("[0; 0; 0]"sv);
   la->setDiameter(5e-3);
   la->setLength(.1);
 
   RigidLine * lb = new RigidLine("lB");
   addObject(lb);
   lb->setFrameOfReference(getFrame("I"));
-  lb->setDirection("[0; 0; 0]");
+  lb->setDirection("[0; 0; 0]"sv);
   lb->setDiameter(5e-3);
   lb->setLength(.1);
 
   RigidLine * lt = new RigidLine("lT");
   addObject(lt);
   lt->setFrameOfReference(getFrame("I"));
-  lt->setDirection("[0; 0; 0]");
+  lt->setDirection("[0; 0; 0]"sv);
   lt->setDiameter(5e-3);
   lt->setLength(.1);
   
@@ -57,8 +58,8 @@ System::System(const string &name, bool bilateral, bool unilateral) : Group(name
   cv->setAlpha(.9);
   cv->setMinimalRelativeAlpha(.05);
   cv->setOffset(.05);
-  cv->setPARelativeAlphaFunction(new TabularFunction<double(double)>(Vec("[0; .2; .45; 1]"), "[1; 1; 0; 0]"));
-  cv->setRelativePositionFunction(new TabularFunction<double(double)>(Vec("[0; .3; .7; 1]"), "[0; 0; 1; 1]"));
+  cv->setPARelativeAlphaFunction(new TabularFunction<double(double)>(Vec("[0; .2; .45; 1]"sv), "[1; 1; 0; 0]"sv));
+  cv->setRelativePositionFunction(new TabularFunction<double(double)>(Vec("[0; .3; .7; 1]"sv), "[0; 0; 1; 1]"sv));
 
   ConstrainedNode * nP = new ConstrainedNode("n_source_P");
   nP->setpFunction(new ConstantFunction<double(double)>(5e5));

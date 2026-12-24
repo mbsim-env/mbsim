@@ -4,6 +4,7 @@
 #include "mbsim/objects/rigid_body.h"
 #include "mbsim/functions/kinematics/kinematics.h"
 #include <openmbvcppinterface/cuboid.h>
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace fmatvec;
@@ -28,10 +29,10 @@ Group2::Group2(const string &name) : Group(name) {
 
   // Kinematik: Bewegung des Schwerpunktes (Center of Gravity C) 
   // entlang der y-Richtung ausgehend vom I-System (Ursprung O)
-  box1->setTranslation(new LinearTranslation<VecV>("[0; 1; 0]"));
+  box1->setTranslation(new LinearTranslation<VecV>("[0; 1; 0]"sv));
   box1->setFrameOfReference(getFrame("I"));
   box1->setFrameForKinematics(box1->getFrame("C"));
-  box1->setGeneralizedInitialVelocity("[0.1]");
+  box1->setGeneralizedInitialVelocity("[0.1]"sv);
 
   Group1 *group = new Group1("Untergruppe");
   Vec r(3);

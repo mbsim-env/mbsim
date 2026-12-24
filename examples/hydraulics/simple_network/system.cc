@@ -5,6 +5,7 @@
 #include "mbsimHydraulics/pressure_loss.h"
 #include "mbsim/functions/kinematics/kinematics.h"
 #include "mbsim/functions/constant_function.h"
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace fmatvec;
@@ -16,7 +17,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
   RigidLine * l12a = new RigidLine("l12a");
   addObject(l12a);
   l12a->setFrameOfReference(getFrame("I"));
-  l12a->setDirection("[1; 0; 0]");
+  l12a->setDirection("[1; 0; 0]"sv);
   l12a->setDiameter(5e-3);
   l12a->setLength(.7);
   ZetaLinePressureLoss * pl_l12a = new ZetaLinePressureLoss();
@@ -26,7 +27,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
   RigidLine * l12b = new RigidLine("l12b");
   addObject(l12b);
   l12b->setFrameOfReference(getFrame("I"));
-  l12b->setDirection("[1; 0; 0]");
+  l12b->setDirection("[1; 0; 0]"sv);
   l12b->setDiameter(3e-3);
   l12b->setLength(.7);
   ZetaLinePressureLoss * pl_l12b = new ZetaLinePressureLoss();
@@ -36,7 +37,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
   RigidLine * l15 = new RigidLine("l15");
   addObject(l15);
   l15->setFrameOfReference(getFrame("I"));
-  l15->setDirection("[1; 0; 0]");
+  l15->setDirection("[1; 0; 0]"sv);
   l15->setDiameter(4e-3);
   l15->setLength(.2);
   ZetaLinePressureLoss * pl_l15 = new ZetaLinePressureLoss();
@@ -46,7 +47,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
   RigidLine * l16 = new RigidLine("l16");
   addObject(l16);
   l16->setFrameOfReference(getFrame("I"));
-  l16->setDirection("[1; 0; 0]");
+  l16->setDirection("[1; 0; 0]"sv);
   l16->setDiameter(4e-3);
   l16->setLength(.2);
   ZetaLinePressureLoss * pl_l16 = new ZetaLinePressureLoss();
@@ -56,7 +57,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
   RigidLine * l23 = new RigidLine("l23");
   addObject(l23);
   l23->setFrameOfReference(getFrame("I"));
-  l23->setDirection("[1; 0; 0]");
+  l23->setDirection("[1; 0; 0]"sv);
   l23->setDiameter(7e-3);
   l23->setLength(.7);
   ZetaLinePressureLoss * pl_l23 = new ZetaLinePressureLoss();
@@ -66,7 +67,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
   RigidLine * l34 = new RigidLine("l34");
   addObject(l34);
   l34->setFrameOfReference(getFrame("I"));
-  l34->setDirection("[1; 0; 0]");
+  l34->setDirection("[1; 0; 0]"sv);
   l34->setDiameter(4e-3);
   l34->setLength(.5);
   ZetaLinePressureLoss * pl_l34 = new ZetaLinePressureLoss();
@@ -76,7 +77,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
   RigidLine * l35 = new RigidLine("l35");
   addObject(l35);
   l35->setFrameOfReference(getFrame("I"));
-  l35->setDirection("[1; 0; 0]");
+  l35->setDirection("[1; 0; 0]"sv);
   l35->setDiameter(3e-3);
   l35->setLength(.25);
   ZetaLinePressureLoss * pl_l35 = new ZetaLinePressureLoss();
@@ -86,7 +87,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
   RigidLine * l45 = new RigidLine("l45");
   addObject(l45);
   l45->setFrameOfReference(getFrame("I"));
-  l45->setDirection("[1; 0; 0]");
+  l45->setDirection("[1; 0; 0]"sv);
   l45->setDiameter(7e-3);
   l45->setLength(.7);
   ZetaLinePressureLoss * pl_l45 = new ZetaLinePressureLoss();
@@ -96,7 +97,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
   RigidLine * l56 = new RigidLine("l56");
   addObject(l56);
   l56->setFrameOfReference(getFrame("I"));
-  l56->setDirection("[1; 0; 0]");
+  l56->setDirection("[1; 0; 0]"sv);
   l56->setDiameter(2e-3);
   l56->setLength(1.7);
   ZetaLinePressureLoss * pl_l56 = new ZetaLinePressureLoss();
@@ -105,7 +106,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
 
   EnvironmentNode * n1 = new EnvironmentNode("n1");
   addLink(n1);
-  n1->enableOpenMBV(.025, 0, 10e5, "[-.1; 0; 0]");
+  n1->enableOpenMBV(.025, 0, 10e5, "[-.1; 0; 0]"sv);
   n1->addOutFlow(l12a);
   n1->addOutFlow(l12b);
   n1->addOutFlow(l15);
@@ -113,7 +114,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
 
   ConstrainedNode * n2 = new ConstrainedNode("n2");
   addLink(n2);
-  n2->enableOpenMBV(.025, 0, 10e5, "[-.05; .1; 0]");
+  n2->enableOpenMBV(.025, 0, 10e5, "[-.05; .1; 0]"sv);
   n2->setpFunction(new ConstantFunction<double(double)>(5e5));
   n2->addInFlow(l12a);
   n2->addInFlow(l12b);
@@ -130,7 +131,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
     n3 = nTmp;
   }
   addLink(n3);
-  n3->enableOpenMBV(.025, 0, 10e5, "[.05; .1; 0]");
+  n3->enableOpenMBV(.025, 0, 10e5, "[.05; .1; 0]"sv);
   n3->addInFlow(l23);
   n3->addOutFlow(l34);
   n3->addOutFlow(l35);
@@ -146,7 +147,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
     n4 = nTmp;
   }
   addLink(n4);
-  n4->enableOpenMBV(.025, 0, 10e5, "[.1; 0; 0]");
+  n4->enableOpenMBV(.025, 0, 10e5, "[.1; 0; 0]"sv);
   n4->addInFlow(l34);
   n4->addOutFlow(l45);
 
@@ -161,7 +162,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
     n5 = nTmp;
   }
   addLink(n5);
-  n5->enableOpenMBV(.025, 0, 10e5, "[.05; -.1; 0]");
+  n5->enableOpenMBV(.025, 0, 10e5, "[.05; -.1; 0]"sv);
   n5->addInFlow(l15);
   n5->addInFlow(l35);
   n5->addInFlow(l45);
@@ -178,7 +179,7 @@ System::System(const string &name, bool unilateral) : Group(name) {
     n6 = nTmp;
   }
   addLink(n6);
-  n6->enableOpenMBV(.025, 0, 10e5, "[-.05; -.1; 0]");
+  n6->enableOpenMBV(.025, 0, 10e5, "[-.05; -.1; 0]"sv);
   n6->addInFlow(l16);
   n6->addInFlow(l56);
 

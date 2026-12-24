@@ -9,6 +9,7 @@
 #include "mbsim/functions/kinematics/kinematics.h"
 
 #include "openmbvcppinterface/cuboid.h"
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace MBSim;
@@ -16,7 +17,7 @@ using namespace fmatvec;
 
 System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   // Gravitation
-  getMBSimEnvironment()->setAccelerationOfGravity(Vec("[0;-10;0]"));
+  getMBSimEnvironment()->setAccelerationOfGravity(Vec("[0;-10;0]"sv));
 
   // Koerper
   double alpha0 =  M_PI/2.0*0.6;
@@ -79,7 +80,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   stab->addFrame(new FixedRelativeFrame("POR",rSP,SqrMat(3,EYE)));
   stab->addContour(new Point("PunktObenRechts",stab->getFrame("POR")));
 
-  addFrame(new FixedRelativeFrame("P",Vec(3,INIT,0),SqrMat("[0,1,0;1,0,0;0,0,1]")));
+  addFrame(new FixedRelativeFrame("P",Vec(3,INIT,0),SqrMat("[0,1,0;1,0,0;0,0,1]"sv)));
   addContour(new Plane("Grund",getFrame("P")));
 
   // Contacts

@@ -4,6 +4,7 @@
 #include "system.h"
 
 #include <time.h>
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace MBSim;
@@ -14,7 +15,7 @@ int main (int argc, char* argv[]) {
   clock_t start, end;
 
   DynamicSystemSolver * sys = new System("MBS");
-  sys->getMBSimEnvironment()->setAccelerationOfGravity("[0;-9.81;0]");
+  sys->getMBSimEnvironment()->setAccelerationOfGravity("[0;-9.81;0]"sv);
   sys->initialize();
   sys->setStopIfNoConvergence(true,true);
 

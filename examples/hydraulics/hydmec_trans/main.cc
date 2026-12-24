@@ -5,6 +5,7 @@
 #include "system.h"
 
 #include <time.h>
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace fmatvec;
@@ -29,7 +30,7 @@ int main (int argc, char* argv[]) {
     dss->getEnvironment<HydraulicEnvironment>()->setKappa(1.3);
     dss->getEnvironment<HydraulicEnvironment>()->setTemperature(50+273.16);
     dss->getEnvironment<HydraulicEnvironment>()->initializeFluidData();
-    dss->getMBSimEnvironment()->setAccelerationOfGravity("[0;0;0]");
+    dss->getMBSimEnvironment()->setAccelerationOfGravity("[0;0;0]"sv);
 
 
 

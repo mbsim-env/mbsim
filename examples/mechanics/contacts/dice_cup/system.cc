@@ -11,6 +11,7 @@
 
 #include <openmbvcppinterface/ivbody.h>
 #include "openmbvcppinterface/cube.h"
+using std::literals::operator""sv;
 
 using namespace MBSim;
 using namespace fmatvec;
@@ -237,7 +238,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
     observer->enableOpenMBVContactPoints(0.05);
   } 	
 
-  getMBSimEnvironment()->setAccelerationOfGravity(Vec("[0;-10;0]"));
+  getMBSimEnvironment()->setAccelerationOfGravity(Vec("[0;-10;0]"sv));
 
   setPlotFeatureRecursive(generalizedPosition, true);
   setPlotFeatureRecursive(generalizedVelocity, true);

@@ -15,6 +15,7 @@
 #include <openmbvcppinterface/spineextrusion.h>
 #include "openmbvcppinterface/sphere.h"
 #include <openmbvcppinterface/polygonpoint.h>
+using std::literals::operator""sv;
 
 using namespace MBSimFlexibleBody;
 using namespace MBSim;
@@ -134,9 +135,9 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   rod->addFrame(new Frame1s("RJ"));
   Joint *joint = new Joint("Clamping");
   joint->connect(this->getFrame("I"),rod->getFrame("RJ")); 
-  joint->setForceDirection(Mat("[1,0,0;0,1,0;0,0,1]"));
+  joint->setForceDirection(Mat("[1,0,0;0,1,0;0,0,1]"sv));
   joint->setForceLaw(new BilateralConstraint);
-  joint->setMomentDirection("[0,0; 1,0; 0,1]");
+  joint->setMomentDirection("[0,0; 1,0; 0,1]"sv);
   joint->setMomentLaw(new BilateralConstraint);
   this->addLink(joint);
 

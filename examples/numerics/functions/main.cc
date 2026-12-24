@@ -43,13 +43,13 @@ TwoDimensionalTabularFunction<double(double,double)> read2DTabFun(string filenam
   string line;
 
   getline(ifs, line);
-  Vec x(line.c_str());
+  Vec x(line);
   func.setx(x);
   getline(ifs, line);
-  Vec y(line.c_str());
+  Vec y(line);
   func.sety(y);
   getline(ifs, line);
-  Mat Z(line.c_str());
+  Mat Z(line);
   func.setz(Z);
 
   return func;

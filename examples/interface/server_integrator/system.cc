@@ -7,6 +7,7 @@
 #include "mbsim/constitutive_laws/constitutive_laws.h"
 
 #include "openmbvcppinterface/coilspring.h"
+using std::literals::operator""sv;
 
 using namespace MBSim;
 using namespace fmatvec;
@@ -28,14 +29,14 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   // attributes
   mass1->setMass(1.);
   mass1->setInertiaTensor(SymMat(3,EYE));
-  mass1->setTranslation(new LinearTranslation("[0.58; 0.58; 0.58]"));
+  mass1->setTranslation(new LinearTranslation("[0.58; 0.58; 0.58]"sv));
   mass1->setFrameOfReference(getFrame("L")); 
   mass1->setFrameForKinematics(mass1->getFrame("C"));
   mass1->setInitialGeneralizedPosition(1.23e-4);
   mass1->setInitialGeneralizedVelocity(4.56e-5);
   mass2->setMass(2.);
   mass2->setInertiaTensor(SymMat(3,EYE));
-  mass2->setTranslation(new LinearTranslation("[0.58; 0.58; 0.58]"));
+  mass2->setTranslation(new LinearTranslation("[0.58; 0.58; 0.58]"sv));
   mass2->setFrameOfReference(mass1->getFrame("C")); 
   mass2->setFrameForKinematics(mass2->getFrame("C"));
   mass2->setInitialGeneralizedPosition(-nrm2(Vec(3,INIT,1)));
@@ -96,7 +97,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   // attributes
   m[i]->setMass(1.);
   m[i]->setInertiaTensor(SymMat(3,EYE));
-  m[i]->setTranslation(new LinearTranslation("[0.58, 1, 2; 0.58, 3, -1; 0.58, 4, 3]"));
+  m[i]->setTranslation(new LinearTranslation("[0.58, 1, 2; 0.58, 3, -1; 0.58, 4, 3]"sv));
   m[i]->setFrameOfReference(getFrame("L")); 
   m[i]->setFrameForKinematics(m[i]->getFrame("C"));
   Vec pos(3, INIT, 0);

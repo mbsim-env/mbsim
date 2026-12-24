@@ -12,6 +12,7 @@
 
 #include "openmbvcppinterface/cuboid.h"
 #include "openmbvcppinterface/frustum.h"
+using std::literals::operator""sv;
 
 using namespace MBSimFlexibleBody;
 using namespace MBSim;
@@ -69,7 +70,7 @@ CrankMechanism::CrankMechanism(const string &projectName) : DynamicSystemSolver(
   Theta(2,2)=J1;
   body1->setInertiaTensor(Theta);
   body1->setFrameForInertiaTensor(body1->getFrame("K"));
-  body1->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]")));
+  body1->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]"sv)));
 
   FlexibleFfrBody* body2 = new FlexibleFfrBody("body2");
   addObject(body2);
@@ -90,7 +91,7 @@ CrankMechanism::CrankMechanism(const string &projectName) : DynamicSystemSolver(
   PNod[0] <<= P;
 
   vector<Matrix<General, Fixed<6>, Var, double> > sigmahel(1);
-  sigmahel[0] <<= Matrix<General, Fixed<6>, Var, double>("[0, 0, -2.9304e+12, 2.1978e+12; 0, 0, -8.79121e+11, 6.59341e+11; 0, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0]");
+  sigmahel[0] <<= Matrix<General, Fixed<6>, Var, double>("[0, 0, -2.9304e+12, 2.1978e+12; 0, 0, -8.79121e+11, 6.59341e+11; 0, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0]"sv);
 
   body2->setNodalRelativePositionArray(rNod);
   body2->setNodalShapeMatrixOfTranslationArray(TNod);
@@ -153,7 +154,7 @@ CrankMechanism::CrankMechanism(const string &projectName) : DynamicSystemSolver(
   body2->setPositionShapeFunctionIntegralArray(rPdm);
   body2->setStiffnessMatrix(Ke);
 
-  body2->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]")));
+  body2->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]"sv)));
   body2->getFrame("Q")->setPlotFeature(position, true);
   body2->getFrame("Q")->setPlotFeature(angle, true);
   
@@ -176,7 +177,7 @@ CrankMechanism::CrankMechanism(const string &projectName) : DynamicSystemSolver(
   Joint* constraint = new Joint("C");
   constraint->connect(body3->getFrame("C"),body2->getFrame("Q"));
   addLink(constraint);
-  constraint->setForceDirection("[1,0;0,1;0,0]");
+  constraint->setForceDirection("[1,0;0,1;0,0]"sv);
   constraint->setForceLaw(new BilateralConstraint);
 
   //  KineticExcitation *load = new KineticExcitation("Motor");

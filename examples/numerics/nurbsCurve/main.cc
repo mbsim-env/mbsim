@@ -7,6 +7,7 @@
 using namespace PLib;
 
 #include <iostream>
+using std::literals::operator""sv;
 
 using namespace fmatvec;
 using namespace std;
@@ -33,8 +34,8 @@ int main(int argc, char* argv[]) {
   std::vector<double> uvecClosed;
 
   GeneralMatrix<Vec3> GM(3,4);
-  GM(0,0) = Vec3("[1; 2; 3]");
-  GM(2,2) = Vec3("[3; 3; 3]");
+  GM(0,0) = Vec3("[1; 2; 3]"sv);
+  GM(2,2) = Vec3("[3; 3; 3]"sv);
   cout << GM(2,2);
 
   for (int i = 0; i < Elements; i++) {
@@ -231,9 +232,9 @@ int main(int argc, char* argv[]) {
   cout << "Normals-Error: " << endl;
 
   for (double u = uvec[0]; u < uvec[uvec.size() - 1]; u += 1e-2) {
-    cout << fabs(mbsimcurve.normal(u, Vec3("[0;0;1]"))(0) - plcurve.normal(u,Point3Dd(0,0,1)).x()) << " "
-    << fabs(mbsimcurve.normal(u, Vec3("[0;0;1]"))(1) - plcurve.normal(u,Point3Dd(0,0,1)).y()) << " "
-    << fabs(mbsimcurve.normal(u, Vec3("[0;0;1]"))(2) - plcurve.normal(u,Point3Dd(0,0,1)).z()) << endl;
+    cout << fabs(mbsimcurve.normal(u, Vec3("[0;0;1]"sv))(0) - plcurve.normal(u,Point3Dd(0,0,1)).x()) << " "
+    << fabs(mbsimcurve.normal(u, Vec3("[0;0;1]"sv))(1) - plcurve.normal(u,Point3Dd(0,0,1)).y()) << " "
+    << fabs(mbsimcurve.normal(u, Vec3("[0;0;1]"sv))(2) - plcurve.normal(u,Point3Dd(0,0,1)).z()) << endl;
   }
   }
 

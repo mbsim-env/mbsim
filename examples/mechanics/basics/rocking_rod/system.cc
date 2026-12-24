@@ -11,6 +11,7 @@
 
 //#include "openmbvcppinterface/ivbody.h"
 #include "openmbvcppinterface/cuboid.h"
+using std::literals::operator""sv;
 
 using namespace MBSim;
 using namespace fmatvec;
@@ -41,8 +42,8 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   body->setFrameForKinematics(body->getFrame("C"));
   body->setMass(m);
   body->setInertiaTensor(Theta);
-  body->setTranslation(new LinearTranslation<VecV>("[1, 0; 0, 1; 0, 0]"));
-  body->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]")));
+  body->setTranslation(new LinearTranslation<VecV>("[1, 0; 0, 1; 0, 0]"sv));
+  body->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]"sv)));
 
   // Initial translation and rotation
   Vec q0(3);

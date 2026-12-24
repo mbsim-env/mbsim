@@ -9,6 +9,7 @@
 #include "mbsim/functions/kinematics/kinematics.h"
 
 #include "openmbvcppinterface/cuboid.h"
+using std::literals::operator""sv;
 
 using namespace MBSim;
 using namespace fmatvec;
@@ -81,7 +82,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   crank_KrCP1(0) = -0.5*length_crank;
   crank->addFrame(new FixedRelativeFrame("P1",crank_KrCP1,SqrMat(3,EYE)));
   crank->setFrameForKinematics(crank->getFrame("P1"));
-  crank->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]")));
+  crank->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]"sv)));
   Vec crank_KrCP2(3,INIT,0.);
   crank_KrCP2(0) = 0.5*length_crank;
   crank->addFrame(new FixedRelativeFrame("P2",crank_KrCP2,SqrMat(3,EYE)));
@@ -97,7 +98,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   rod_KrCP1(0) = -0.5*length_rod;
   rod->addFrame(new FixedRelativeFrame("P1",rod_KrCP1,SqrMat(3,EYE)));
   rod->setFrameForKinematics(rod->getFrame("P1"));
-  rod->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]")));
+  rod->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]"sv)));
   Vec rod_KrCP2(3,INIT,0.);
   rod_KrCP2(0) = 0.5*length_rod;
   rod->addFrame(new FixedRelativeFrame("P2",rod_KrCP2,SqrMat(3,EYE)));
@@ -110,7 +111,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   RigidBody *piston = new RigidBody("Piston");
   piston->setFrameOfReference(rod->getFrame("P2"));
   piston->setFrameForKinematics(piston->getFrame("C"));
-  piston->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]")));
+  piston->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]"sv)));
   piston->setMass(mass_piston);
   piston->setInertiaTensor(inertia_piston);
   piston->setGeneralizedInitialPosition(q_piston-q_rod);

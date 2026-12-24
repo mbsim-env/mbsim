@@ -29,6 +29,7 @@ using namespace H5;
 #include <hdf5serie/vectorserie.h>
 #include <fmatvec/fmatvec.h>
 #include <iostream>
+using std::literals::operator""sv;
 
 System::System(const string &projectName) : DynamicSystemSolver(projectName) {
 //---------------------------------------------------------------------------------------------------------------------------------------//
@@ -136,14 +137,14 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
 
 		balls[i]->addContour(new MBSim::Point("COG"));
 
-		balls[i]->addFrame(new FixedRelativeFrame("T",d*Vec("[0.5;0;0]") + b*Vec("[0;0.5;0]"),SqrMat(3,EYE),balls[i]->getFrame("C")));
+		balls[i]->addFrame(new FixedRelativeFrame("T",d*Vec("[0.5;0;0]"sv) + b*Vec("[0;0.5;0]"sv),SqrMat(3,EYE),balls[i]->getFrame("C")));
 		balls[i]->addContour(new MBSim::Point("topPoint",balls[i]->getFrame("T")));
 
-		balls[i]->addFrame(new FixedRelativeFrame("B",d*Vec("[0.5;0;0]") - b*Vec("[0;0.5;0]"),SqrMat(3,EYE),balls[i]->getFrame("C")));
+		balls[i]->addFrame(new FixedRelativeFrame("B",d*Vec("[0.5;0;0]"sv) - b*Vec("[0;0.5;0]"sv),SqrMat(3,EYE),balls[i]->getFrame("C")));
 		balls[i]->addContour(new MBSim::Point("bottomPoint",balls[i]->getFrame("B")));
 
 		SqrMat trafoPlane(3,INIT,0.); trafoPlane(0,0) = -1.; trafoPlane(1,1) = 1.; trafoPlane(2,2) = -1.;
-		balls[i]->addFrame(new FixedRelativeFrame("P",-d*Vec("[0.5;0;0]"),trafoPlane,balls[i]->getFrame("C")));
+		balls[i]->addFrame(new FixedRelativeFrame("P",-d*Vec("[0.5;0;0]"sv),trafoPlane,balls[i]->getFrame("C")));
 		balls[i]->addContour(new Plane("Plane",balls[i]->getFrame("P")));
 
 		std::shared_ptr<OpenMBV::Cuboid> cube=OpenMBV::ObjectFactory::create<OpenMBV::Cuboid>();
@@ -187,7 +188,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
 	// inertial ball constraint
 	this->addFrame(new FixedRelativeFrame("BearingFrame",r0,SqrMat(3,EYE),this->getFrame("I")));
 	Joint *joint = new Joint("BearingJoint");
-	joint->setForceDirection(Mat("[1,0;0,1;0,0]"));
+	joint->setForceDirection(Mat("[1,0;0,1;0,0]"sv));
 	joint->setForceLaw(new BilateralConstraint);
 	joint->connect(this->getFrame("BearingFrame"),balls[0]->getFrame("C")); // topmost ball is suspended to hold rod
 	this->addLink(joint);

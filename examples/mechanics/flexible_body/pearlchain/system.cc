@@ -18,6 +18,7 @@
 
 #include <mbsim/utils/eps.h>
 #include <mbsim/utils/stopwatch.h>
+using std::literals::operator""sv;
 
 using namespace MBSimFlexibleBody;
 using namespace MBSim;
@@ -691,12 +692,12 @@ Perlchain::Perlchain(const string &projectName) :
     balls[i]->addContour(pt);
 
     Point *tP = new Point("topPoint");
-    balls[i]->addFrame(new FixedRelativeFrame("T", d * Vec("[0.5;0;0]") + b * Vec("[0;0.5;0]"), SqrMat(3, EYE), balls[i]->getFrame("C")));
+    balls[i]->addFrame(new FixedRelativeFrame("T", d * Vec("[0.5;0;0]"sv) + b * Vec("[0;0.5;0]"sv), SqrMat(3, EYE), balls[i]->getFrame("C")));
     tP->setFrameOfReference(balls[i]->getFrame("T"));
     balls[i]->addContour(tP);
 
     Point *bP = new Point("bottomPoint");
-    balls[i]->addFrame(new FixedRelativeFrame("B", d * Vec("[0.5;0;0]") - b * Vec("[0;0.5;0]"), SqrMat(3, EYE), balls[i]->getFrame("C")));
+    balls[i]->addFrame(new FixedRelativeFrame("B", d * Vec("[0.5;0;0]"sv) - b * Vec("[0;0.5;0]"sv), SqrMat(3, EYE), balls[i]->getFrame("C")));
     bP->setFrameOfReference(balls[i]->getFrame("B"));
     balls[i]->addContour(bP);
 
@@ -705,7 +706,7 @@ Perlchain::Perlchain(const string &projectName) :
     trafoPlane(0, 0) = -1.;
     trafoPlane(1, 1) = 1.;
     trafoPlane(2, 2) = -1.;
-    balls[i]->addFrame(new FixedRelativeFrame("P", -d * Vec("[0.5;0;0]"), trafoPlane, balls[i]->getFrame("C")));
+    balls[i]->addFrame(new FixedRelativeFrame("P", -d * Vec("[0.5;0;0]"sv), trafoPlane, balls[i]->getFrame("C")));
     plane->setFrameOfReference(balls[i]->getFrame("P"));
     balls[i]->addContour(plane);
 
@@ -743,9 +744,9 @@ Perlchain::Perlchain(const string &projectName) :
   delete rodInfo;
 
 // inertial ball constraint
-  this->addFrame(new FixedRelativeFrame("BearingFrame", l0 / (2 * M_PI) * Vec("[0;1;0]"), SqrMat(3, EYE), this->getFrame("I")));
+  this->addFrame(new FixedRelativeFrame("BearingFrame", l0 / (2 * M_PI) * Vec("[0;1;0]"sv), SqrMat(3, EYE), this->getFrame("I")));
   Joint *joint = new Joint("BearingJoint");
-  joint->setForceDirection(Mat("[1,0;0,1;0,0]"));
+  joint->setForceDirection(Mat("[1,0;0,1;0,0]"sv));
   joint->setForceLaw(new BilateralConstraint);
   joint->connect(this->getFrame("BearingFrame"), balls[0]->getFrame("C"));
   this->addLink(joint);

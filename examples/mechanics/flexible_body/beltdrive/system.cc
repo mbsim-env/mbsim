@@ -26,6 +26,7 @@
 #include <openmbvcppinterface/polygonpoint.h>
 #include <openmbvcppinterface/arrow.h>
 #include "openmbvcppinterface/coilspring.h"
+using std::literals::operator""sv;
 
 using namespace MBSimFlexibleBody;
 using namespace MBSim;
@@ -140,21 +141,21 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   const double  dSpring = 0.5 * 1e+3; // stiffness of tensioner spring
   const double l0Spring =  65 * 1e-3; // stiffness of tensioner spring
 //  const double F0Spring = 80        ; // stiffness of tensioner spring
-  const Vec  JtransSpring("[0;1;0]");
+  const Vec  JtransSpring("[0;1;0]"sv);
   const int      nWindings = 10;
 
 // disk globals
-  const Vec        massDisks = 1.0e-3*Vec("[300;1000;125]"); // masses of disks
-  const Vec     inertiaDisks = 1.0e-3*Vec("[100;   5;0.5]"); // masses of disks
-  const Vec       radiiDisks = 0.5e-3*Vec("[150;  50; 50]"); // radius of disks
+  const Vec        massDisks = 1.0e-3*Vec("[300;1000;125]"sv); // masses of disks
+  const Vec     inertiaDisks = 1.0e-3*Vec("[100;   5;0.5]"sv); // masses of disks
+  const Vec       radiiDisks = 0.5e-3*Vec("[150;  50; 50]"sv); // radius of disks
   const int           nDisks = massDisks.size();
         VecInt sideInOut(nDisks);
         Mat    positionDisks = Mat(3,nDisks);    // radius of ball
   assert(nDisks == radiiDisks.size() && nDisks == inertiaDisks.size());
 
-  positionDisks.set(0, 1.0e-3*Vec("[  0;  0;  0]")); sideInOut(0) = -1; // 1: inside; -1:outside
-  positionDisks.set(1, 1.0e-3*Vec("[200;  0;  0]")); sideInOut(1) = -1; // 1: inside; -1:outside
-  positionDisks.set(2, 1.0e-3*Vec("[120; 50;  0]")); sideInOut(2) = +1; // 1: inside; -1:outside
+  positionDisks.set(0, 1.0e-3*Vec("[  0;  0;  0]"sv)); sideInOut(0) = -1; // 1: inside; -1:outside
+  positionDisks.set(1, 1.0e-3*Vec("[200;  0;  0]"sv)); sideInOut(1) = -1; // 1: inside; -1:outside
+  positionDisks.set(2, 1.0e-3*Vec("[120; 50;  0]"sv)); sideInOut(2) = +1; // 1: inside; -1:outside
 
         double     v0 = omega0 * radiiDisks(0);
 
@@ -312,7 +313,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
 //  belt->initRelaxed(0.0);
   belt->setq0(q0);
   belt->setu0(u0);
-  VecInt elementPlotList("[0;5;10]");
+  VecInt elementPlotList("[0;5;10]"sv);
   belt->setElementPlotList(elementPlotList);
   this->addObject(belt);
 
@@ -382,7 +383,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
     disk->setPlotFeatureRecursive(velocity, true);
     disk->setPlotFeatureRecursive(angularVelocity, true);
 
-    Vec JR("[0;0;1.0]");
+    Vec JR("[0;0;1.0]"sv);
     if(i==0)
     {
       SinusExcitedOnConstVelocity *excitation = new SinusExcitedOnConstVelocity(JR, 0.0        , omega0, 0.0*omega0,3*omega0);

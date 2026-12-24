@@ -28,6 +28,7 @@
 #include <openmbvcppinterface/frustum.h>
 #include <openmbvcppinterface/polygonpoint.h>
 #include <openmbvcppinterface/arrow.h> // Contact
+using std::literals::operator""sv;
 
 using namespace MBSimFlexibleBody;
 using namespace MBSim;
@@ -203,7 +204,7 @@ FlexibleSliderCrankSystem::FlexibleSliderCrankSystem(const string &projectName) 
   KineticExcitation *load = new KineticExcitation("Motor");
   addLink(load);
   load->setMomentFunction(new Moment);
-  load->setMomentDirection(Mat("[0;0;1]"));
+  load->setMomentDirection(Mat("[0;0;1]"sv));
   load->connect(kinematicsFrameCrank);
 
   //Add contact to crank
@@ -236,7 +237,7 @@ FlexibleSliderCrankSystem::FlexibleSliderCrankSystem(const string &projectName) 
     FixedRelativeFrame * pointRef = new FixedRelativeFrame(pointName + "Ref", pointRelPos, SqrMat3(EYE), cylinderRef);
     crank->addFrame(pointRef);
     MBSim::Point * pnt = new MBSim::Point("CrankCylinder" + pointName);
-    pnt->enableOpenMBV(_pointSize=4,_diffuseColor=Vec3("[1;0;0]"));
+    pnt->enableOpenMBV(_pointSize=4,_diffuseColor=Vec3("[1;0;0]"sv));
     pnt->setFrameOfReference(pointRef);
     crank->addContour(pnt);
     Contact * contactCrankRod = new Contact("CrankRodContact_"+to_string(i));
@@ -261,9 +262,9 @@ FlexibleSliderCrankSystem::FlexibleSliderCrankSystem(const string &projectName) 
 
   Joint *joint_rod_piston = new Joint("Joint_Rod_Piston");
   addLink(joint_rod_piston);
-  joint_rod_piston->setForceDirection("[1,0,0;0,1,0;0,0,1]");
+  joint_rod_piston->setForceDirection("[1,0,0;0,1,0;0,0,1]"sv);
   joint_rod_piston->setForceLaw(new BilateralConstraint());
-  joint_rod_piston->setMomentDirection("[1,0;0,1;0,0]");
+  joint_rod_piston->setMomentDirection("[1,0;0,1;0,0]"sv);
   joint_rod_piston->setMomentLaw(new BilateralConstraint());
   joint_rod_piston->connect(piston->getFrameC(), rodRefSmallEnd);
 
@@ -271,9 +272,9 @@ FlexibleSliderCrankSystem::FlexibleSliderCrankSystem(const string &projectName) 
   if (0) {
     Joint *joint_crank_rod = new Joint("Joint_Crank_Rod");
     addLink(joint_crank_rod);
-    joint_crank_rod->setForceDirection("[1,0,0;0,1,0;0,0,1]");
+    joint_crank_rod->setForceDirection("[1,0,0;0,1,0;0,0,1]"sv);
     joint_crank_rod->setForceLaw(new BilateralConstraint());
-    joint_crank_rod->setMomentDirection("[0,0;1,0;0,1]");
+    joint_crank_rod->setMomentDirection("[0,0;1,0;0,1]"sv);
     joint_crank_rod->setMomentLaw(new BilateralConstraint());
     joint_crank_rod->connect(rod->getFloatingFrameOfReference(), cylinderRef);
   }

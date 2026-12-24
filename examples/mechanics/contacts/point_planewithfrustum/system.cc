@@ -15,6 +15,7 @@
 #include "openmbvcppinterface/frustum.h"
 
 #include <iostream>
+using std::literals::operator""sv;
 
 using namespace MBSim;
 using namespace fmatvec;
@@ -22,7 +23,7 @@ using namespace std;
 
 System::System(const string &projectName, bool setValued) : DynamicSystemSolver(projectName) {
 
-  getMBSimEnvironment()->setAccelerationOfGravity("[0; -9.81; 0]");
+  getMBSimEnvironment()->setAccelerationOfGravity("[0; -9.81; 0]"sv);
 
   bool considerRotation=true;
 
@@ -44,8 +45,8 @@ System::System(const string &projectName, bool setValued) : DynamicSystemSolver(
   inertiaBar(2,2)=1./4.*mBar*rBar*rBar+1./12.*mBar*lBar*lBar;
   cout << "inertiaBar=" << inertiaBar*1e3*1e6 << " [g*mm^2]." << endl;
 
-  addFrame(new FixedRelativeFrame("I2", Vec("[-.2; -.25; .1]"), BasicRotAIKx(.3)*BasicRotAIKy(.7)*BasicRotAIKz(-0.7)));
-  addFrame(new FixedRelativeFrame("I3", "[0; 0; 0]", BasicRotAIKz(M_PI/2.), getFrame("I2")));
+  addFrame(new FixedRelativeFrame("I2", Vec("[-.2; -.25; .1]"sv), BasicRotAIKx(.3)*BasicRotAIKy(.7)*BasicRotAIKz(-0.7)));
+  addFrame(new FixedRelativeFrame("I3", "[0; 0; 0]"sv, BasicRotAIKz(M_PI/2.), getFrame("I2")));
   addContour(new PlaneWithFrustum("Plane", R, r, h, rho, getFrame("I3")));
 
   // nur fuer Visualisierung
@@ -81,10 +82,10 @@ System::System(const string &projectName, bool setValued) : DynamicSystemSolver(
   SysBar_r_cog_Top(1)=lBar/2.;
   cout << "SysBar_r_cog_Top=" << SysBar_r_cog_Top << endl;
   b->addFrame(new FixedRelativeFrame("Top0", SysBar_r_cog_Top, SqrMat(3, EYE)));
-  b->addFrame(new FixedRelativeFrame("Top1", SysBar_r_cog_Top+rBar*(+1.)*Vec("[1;0;0]"), SqrMat(3, EYE)));
-  b->addFrame(new FixedRelativeFrame("Top2", SysBar_r_cog_Top+rBar*(-1.)*Vec("[1;0;0]"), SqrMat(3, EYE)));
-  b->addFrame(new FixedRelativeFrame("Top3", SysBar_r_cog_Top+rBar*(+1.)*Vec("[0;0;1]"), SqrMat(3, EYE)));
-  b->addFrame(new FixedRelativeFrame("Top4", SysBar_r_cog_Top+rBar*(-1.)*Vec("[0;0;1]"), SqrMat(3, EYE)));
+  b->addFrame(new FixedRelativeFrame("Top1", SysBar_r_cog_Top+rBar*(+1.)*Vec("[1;0;0]"sv), SqrMat(3, EYE)));
+  b->addFrame(new FixedRelativeFrame("Top2", SysBar_r_cog_Top+rBar*(-1.)*Vec("[1;0;0]"sv), SqrMat(3, EYE)));
+  b->addFrame(new FixedRelativeFrame("Top3", SysBar_r_cog_Top+rBar*(+1.)*Vec("[0;0;1]"sv), SqrMat(3, EYE)));
+  b->addFrame(new FixedRelativeFrame("Top4", SysBar_r_cog_Top+rBar*(-1.)*Vec("[0;0;1]"sv), SqrMat(3, EYE)));
   b->setMass(mBar);
   b->setInertiaTensor(inertiaBar);
   b->setTranslation(new TranslationAlongAxesXYZ<VecV>);
@@ -95,12 +96,12 @@ System::System(const string &projectName, bool setValued) : DynamicSystemSolver(
   for (int i=0; i<5; i++)
     b->addContour(new Point("Point"+toString(i), b->getFrame("Top"+toString(i))));
   if (considerRotation) {
-    b->setGeneralizedInitialPosition("[.01; -.14; -.02; 0; 0; 0]");
-    b->setGeneralizedInitialVelocity("[-1; 0; .5; 0; 2; 1]");
+    b->setGeneralizedInitialPosition("[.01; -.14; -.02; 0; 0; 0]"sv);
+    b->setGeneralizedInitialVelocity("[-1; 0; .5; 0; 2; 1]"sv);
   }
   else {
-    b->setGeneralizedInitialPosition("[[.01; -.14; -.02]");
-    b->setGeneralizedInitialVelocity("[-1; 0; .5]");
+    b->setGeneralizedInitialPosition("[[.01; -.14; -.02]"sv);
+    b->setGeneralizedInitialVelocity("[-1; 0; .5]"sv);
   }
   std::shared_ptr<OpenMBV::Frustum> bVisu = OpenMBV::ObjectFactory::create<OpenMBV::Frustum>();
   b->setOpenMBVRigidBody(bVisu);

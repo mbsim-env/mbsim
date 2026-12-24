@@ -10,6 +10,7 @@
 
 #include "openmbvcppinterface/frustum.h"
 #include "openmbvcppinterface/compoundrigidbody.h"
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace fmatvec;
@@ -86,13 +87,13 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   ke = new KineticExcitation("MAn");
   addLink(ke);
   ke->connect(shaft1->getFrame("C"));
-  ke->setMomentDirection("[0;0;1]");
+  ke->setMomentDirection("[0;0;1]"sv);
   ke->setMomentFunction(new ConstantFunction<VecV(double)>(1.1/100.));
 
   ke = new KineticExcitation("MAbL");
   addLink(ke);
   ke->connect(shaft3->getFrame("C"));
-  ke->setMomentDirection("[0;0;1]");
+  ke->setMomentDirection("[0;0;1]"sv);
   ke->setMomentFunction(new ConstantFunction<VecV(double)>(-4.0/100.));
 
   std::shared_ptr<OpenMBV::Frustum> c1=OpenMBV::ObjectFactory::create<OpenMBV::Frustum>();

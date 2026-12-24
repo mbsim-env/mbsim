@@ -4,6 +4,7 @@
 #include "system.h"
 
 #include "mbsim/utils/stopwatch.h"
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace MBSim;
@@ -12,7 +13,7 @@ using namespace fmatvec;
 int main (int argc, char* argv[]) {
 
   DynamicSystemSolver * sys = new System("MBS");
-  sys->getMBSimEnvironment()->setAccelerationOfGravity("[0;-9.81;0]");
+  sys->getMBSimEnvironment()->setAccelerationOfGravity("[0;-9.81;0]"sv);
   sys->initialize();
 
   StopWatch Watch;

@@ -10,6 +10,7 @@
 #include "mbsim/functions/kinematics/kinematics.h"
 
 #include <openmbvcppinterface/invisiblebody.h>
+using std::literals::operator""sv;
 
 using namespace MBSim;
 using namespace fmatvec;
@@ -50,7 +51,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   q0(2) = 0;
   body->setGeneralizedInitialPosition(q0);
   //body->setu0("[0;0;0;0;0;-30]");
-  body->setGeneralizedInitialVelocity("[3;0;1;0;0;0]");
+  body->setGeneralizedInitialVelocity("[3;0;1;0;0;0]"sv);
   //body->setu0("[0;0;0;20;0;-30]");
   //body->setu0("[0;0;0;20;10;-30]");
   //body->setu0("[3;0;0;4;-3;2]");

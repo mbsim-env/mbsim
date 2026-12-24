@@ -24,6 +24,7 @@
 #include "mbsim/functions/kinematics/kinematics.h"
 #include "mbsim/observers/contact_observer.h"
 #include "mbsim/observers/maxwell_contact_observer.h"
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace MBSim;
@@ -145,7 +146,7 @@ System::System(const string &projectName, int contactType, int firstBall, int la
     balls[ballIter]->setMass(1.);
     balls[ballIter]->setInertiaTensor(SymMat(3,EYE));
     balls[ballIter]->setTranslation(new TranslationAlongAxesXYZ<VecV>);
-    balls[ballIter]->setGeneralizedInitialVelocity(Vec("[0;-1;0]"));
+    balls[ballIter]->setGeneralizedInitialVelocity(Vec("[0;-1;0]"sv));
 
     this->addObject(balls[ballIter]);
 

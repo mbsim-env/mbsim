@@ -21,6 +21,7 @@
 #include <mbsimFlexibleBody/frames/frame_1s.h>
 #include "mbsimFlexibleBody/contours/contour1s_flexible.h"
 #include <mbsimFlexibleBody/contours/flexible_band.h>
+using std::literals::operator""sv;
 
 using namespace MBSimFlexibleBody;
 using namespace MBSim;
@@ -342,7 +343,7 @@ void BlockCompression::clampRod() {
 
 //start point is fixed to first element
   Joint* clampingRingStart = new Joint("Clamping Ring Start");
-  clampingRingStart->setForceDirection(Mat("[1,0;0,1;0,0]"));
+  clampingRingStart->setForceDirection(Mat("[1,0;0,1;0,0]"sv));
   clampingRingStart->setForceLaw(new BilateralConstraint());
 
   clampingRingStart->connect(leftJointBody->getFrame("clampingRingStartFrame"), ringStartFrame);
@@ -351,7 +352,7 @@ void BlockCompression::clampRod() {
 
 //start point is fixed to first element
   Joint* clampingRingEnd = new Joint("Clamping Ring End");
-  clampingRingEnd->setForceDirection(Mat("[1,0;0,1;0,0]"));
+  clampingRingEnd->setForceDirection(Mat("[1,0;0,1;0,0]"sv));
   clampingRingEnd->setForceLaw(new BilateralConstraint());
 
   clampingRingEnd->connect(rightJointBody->getFrame("clampingRingEndFrame"), ringEndFrame);

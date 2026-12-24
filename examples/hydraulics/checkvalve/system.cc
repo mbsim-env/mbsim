@@ -19,6 +19,7 @@
 #include "mbsim/utils/rotarymatrices.h"
 
 #include <openmbvcppinterface/arrow.h>
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace fmatvec;
@@ -27,14 +28,14 @@ using namespace MBSimHydraulics;
 
 System::System(const string &name, bool bilateral, bool unilateral) : Group(name) {
 
-  addFrame(new FixedRelativeFrame("ref", Vec("[.01; .02; .00]"), BasicRotAIKy(1)*BasicRotAIKz(-1.)));
+  addFrame(new FixedRelativeFrame("ref", Vec("[.01; .02; .00]"sv), BasicRotAIKy(1)*BasicRotAIKz(-1.)));
 
   RigidBody * b = new RigidBody("Body");
   addObject(b);
   b->setMass(1);
   b->setInertiaTensor(SymMat(3, EYE));
   b->setFrameOfReference(getFrame("ref"));
-  b->addFrame(new FixedRelativeFrame("ref", Vec("[.01; .02; .00]"), BasicRotAIKy(-2.)*BasicRotAIKz(-1.)));
+  b->addFrame(new FixedRelativeFrame("ref", Vec("[.01; .02; .00]"sv), BasicRotAIKy(-2.)*BasicRotAIKz(-1.)));
   b->setFrameForKinematics(b->getFrame("C"));
   b->setTranslation(new TranslationAlongXAxis<VecV>);
   b->setGeneralizedInitialVelocity(.1);
@@ -72,7 +73,7 @@ System::System(const string &name, bool bilateral, bool unilateral) : Group(name
     lCV->setMaximalContactForceLaw(new RegularizedUnilateralConstraint(new LinearRegularizedUnilateralConstraint(c, d)));
 
   ConstrainedNodeMec * n1 = new ConstrainedNodeMec("n1");
-  n1->setpFunction(new TabularFunction<double(double)>(Vec("[0; .9; 1.1; 2.9; 3.1; 5]")*.1, "[4e5; 4e5; 2e5; 2e5; 4e5; 4e5]"));
+  n1->setpFunction(new TabularFunction<double(double)>(Vec("[0; .9; 1.1; 2.9; 3.1; 5]"sv)*.1, "[4e5; 4e5; 2e5; 2e5; 4e5; 4e5]"sv));
   addLink(n1);
   n1->addOutFlow(lCV->getLine());
 

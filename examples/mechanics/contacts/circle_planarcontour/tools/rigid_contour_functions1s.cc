@@ -23,6 +23,7 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+using std::literals::operator""sv;
 
 using namespace std;
 using namespace fmatvec;
@@ -128,7 +129,7 @@ Mat ContourXY2angleXY(const Mat &ContourMat_u, double scale, const Vec &rCOG_u ,
   return erg;
 }
 
-FuncCrPC_PlanePolar::FuncCrPC_PlanePolar() : Cb(Vec("[1; 0; 0]")), pp_r(0),
+FuncCrPC_PlanePolar::FuncCrPC_PlanePolar() : Cb(Vec("[1; 0; 0]"sv)), pp_r(0),
 #ifndef NDEBUG
   pp_r_vec(0),
 #endif

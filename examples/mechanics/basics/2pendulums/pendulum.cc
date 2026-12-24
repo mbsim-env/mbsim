@@ -2,6 +2,7 @@
 #include "mbsim/frames/fixed_relative_frame.h"
 #include "mbsim/functions/kinematics/kinematics.h"
 #include "openmbvcppinterface/ivbody.h"
+using std::literals::operator""sv;
 
 using namespace MBSim;
 using namespace fmatvec;
@@ -33,7 +34,7 @@ Pendulum::Pendulum(const string &projectName) : Group(projectName) {
   stab1->setMass(mStab);
   Theta(2,2) = JStab;
   stab1->setInertiaTensor(Theta);
-  stab1->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]")));
+  stab1->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]"sv)));
 
   std::shared_ptr<OpenMBV::IvBody> obj1=OpenMBV::ObjectFactory::create<OpenMBV::IvBody>();
   obj1->setIvFileName("wrl/pendel1.wrl");
@@ -56,8 +57,8 @@ Pendulum::Pendulum(const string &projectName) : Group(projectName) {
   stab2->setMass(mStab);
   Theta(2,2) = JStab;
   stab2->setInertiaTensor(Theta);
-  stab2->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]")));
-  stab2->setGeneralizedInitialPosition(Vec("[-1.6]"));
+  stab2->setRotation(new RotationAboutFixedAxis<VecV>(Vec("[0;0;1]"sv)));
+  stab2->setGeneralizedInitialPosition(Vec("[-1.6]"sv));
 
   std::shared_ptr<OpenMBV::IvBody> obj2=OpenMBV::ObjectFactory::create<OpenMBV::IvBody>();
   obj2->setIvFileName("wrl/pendel2.wrl");

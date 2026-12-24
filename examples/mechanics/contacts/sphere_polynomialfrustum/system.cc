@@ -15,6 +15,7 @@
 #include <openmbvcppinterface/ivbody.h>
 #include "openmbvcppinterface/cube.h"
 #include <openmbvcppinterface/arrow.h>
+using std::literals::operator""sv;
 
 using namespace MBSim;
 using namespace fmatvec;
@@ -41,13 +42,13 @@ System::System(const string &projectName) :
   polyfrustum->setFrameOfReference(rotPoly);
 
   //Give degrees of freedom
-  polyfrustum->setGeneralizedInitialPosition(Vec("[0]"));  //set position of the frustum,1 degree of freedom
-  polyfrustum->setGeneralizedInitialVelocity(Vec("[10]"));  //change from(0,0,0,0,0,0), now we have rotating velocity,1 degree of freedom
+  polyfrustum->setGeneralizedInitialPosition(Vec("[0]"sv));  //set position of the frustum,1 degree of freedom
+  polyfrustum->setGeneralizedInitialVelocity(Vec("[10]"sv));  //change from(0,0,0,0,0,0), now we have rotating velocity,1 degree of freedom
 
   this->addObject(polyfrustum);
 
   //CONTOUR
-  Vec polynomialparameters("[1;2;-1]");  //polynomial y=-x^2+2x+1
+  Vec polynomialparameters("[1;2;-1]"sv);  //polynomial y=-x^2+2x+1
   PolynomialFrustum* polyfrustumcontour = new PolynomialFrustum("PolyFrustumContour", polynomialparameters);
   polyfrustumcontour->setHeight(1);
 
@@ -83,7 +84,7 @@ System::System(const string &projectName) :
     q0(0) = -1.5 * cos(phi);
     q0(2) = -1.5 * sin(phi);
     sphereBody->setGeneralizedInitialPosition(q0);
-    sphereBody->setGeneralizedInitialVelocity(Vec("[0;0;0;0;0;0]"));
+    sphereBody->setGeneralizedInitialVelocity(Vec("[0;0;0;0;0;0]"sv));
 
     this->addObject(sphereBody);
 

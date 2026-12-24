@@ -8,6 +8,7 @@
 using namespace MBSim;
 using namespace fmatvec;
 using namespace std;
+using std::literals::operator""sv;
 
 class MyPos : public MBSim::Function<Vec3(double)> {
   public:
@@ -70,7 +71,7 @@ System::System(const string &projectName) : DynamicSystemSolver(projectName) {
   body->setFrameForKinematics(body->getFrame("C"));
   body->setMass(m);
   body->setInertiaTensor(Theta);
-  body->setTranslation(new LinearTranslation<VecV>("[0; 1; 0]"));
+  body->setTranslation(new LinearTranslation<VecV>("[0; 1; 0]"sv));
 
   setPlotFeatureRecursive(generalizedPosition, true);
   setPlotFeatureRecursive(generalizedVelocity, true);
