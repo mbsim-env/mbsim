@@ -34,13 +34,15 @@ namespace MBSim {
 
 namespace MBSimControl {
 
+  using std::literals::operator""sv;
+
   /*!
    * \brief Linear system analyzer
    * \author Martin Foerg
    */
   class LinearSystemAnalyzer : public MBSim::Solver {
     public:
-      LinearSystemAnalyzer() : fRange("[0;1e4]") { }
+      LinearSystemAnalyzer() : fRange("[0;1e4]"sv) { }
       ~LinearSystemAnalyzer() override;
       void execute() override;
       void setInitialTime(double t0_) { t0 = t0_; }
@@ -61,7 +63,7 @@ namespace MBSimControl {
 	modes = modeNumbers;
       }
 
-      BOOST_PARAMETER_MEMBER_FUNCTION( (void), visualizeFrequencyResponse, MBSim::tag, (optional (frequencyRange,(fmatvec::Vec2),"[0;1e4]"))) {
+      BOOST_PARAMETER_MEMBER_FUNCTION( (void), visualizeFrequencyResponse, MBSim::tag, (optional (frequencyRange,(fmatvec::Vec2),"[0;1e4]"sv))) {
 	frv = true;
 	fRange = frequencyRange;
       }

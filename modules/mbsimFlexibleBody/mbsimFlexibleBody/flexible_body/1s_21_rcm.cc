@@ -345,7 +345,7 @@ namespace MBSimFlexibleBody {
   void FlexibleBody1s21RCM::initInfo() {
     FlexibleBody1s::init(unknownStage, InitConfigSet());
     l0 = L / Elements;
-    Vec g = Vec("[0.;0.;0.]");
+    Vec g = Vec{0.,0.,0.};
     for (int i = 0; i < Elements; i++) {
       discretization.push_back(new FiniteElement1s21RCM(l0, A * rho, E * A, E * I, g));
       qElement.emplace_back(discretization[0]->getqSize(), INIT, 0.);

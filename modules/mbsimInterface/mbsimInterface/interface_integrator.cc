@@ -283,7 +283,7 @@ namespace MBSimInterface {
         // setTime
       case _SI_setTime_asciiString_SI_:
         {
-          const Vec t=Vec(interface2mbsim);
+          const Vec t=Vec{std::string_view(interface2mbsim)};
           if (t.size()!=1)
             throwError("wrong size of given double t!");
           setTime(t(0));
@@ -325,7 +325,7 @@ namespace MBSimInterface {
         // setStateVector
       case _SI_setStateVector_asciiString_SI_:
         {
-          const Vec z_(interface2mbsim);
+          const Vec z_{std::string_view(interface2mbsim)};
           if (z_.size()!=zSize)
           {
             msg(Info) << "==== wrong size of given vector z! ===" << endl;
@@ -430,7 +430,7 @@ namespace MBSimInterface {
         break;
       case _SI_setInputSignals_asciiString_SI_:
         {
-          const Vec z_(interface2mbsim);
+          const Vec z_{std::string_view(interface2mbsim)};
           if (z_.size()!=inputVector.size())
           {
             msg(Info) << "==== wrong size of given vector z! ===" << endl;
@@ -463,7 +463,7 @@ namespace MBSimInterface {
         break;
       case _SI_setAsciiPrecision_asciiString_SI_:
         {
-          const Vec p=Vec(interface2mbsim);
+          const Vec p=Vec{std::string_view(interface2mbsim)};
           if (p.size()!=1)
             throwError("wrong size of given value!");
           int i=round(p(0));

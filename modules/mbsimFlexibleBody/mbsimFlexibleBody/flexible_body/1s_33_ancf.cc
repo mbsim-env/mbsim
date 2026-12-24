@@ -264,7 +264,7 @@ namespace MBSimFlexibleBody {
   void FlexibleBody1s33ANCF::initInfo() {
     FlexibleBody1s::init(unknownStage, InitConfigSet());
     l0 = L/Elements;
-    Vec g = Vec("[0.;0.;0.]");
+    Vec g = Vec{0.,0.,0.};
     for(int i=0;i<Elements;i++) {
       discretization.push_back(new FiniteElement1s33ANCF(l0, rho, E, G, A, I0, I1, I2, g));
       qElement.emplace_back(discretization[0]->getqSize(),INIT,0.);

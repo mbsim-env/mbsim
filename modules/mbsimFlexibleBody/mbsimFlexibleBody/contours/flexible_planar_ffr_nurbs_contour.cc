@@ -97,7 +97,7 @@ namespace MBSimFlexibleBody {
   }
 
   Vec3 FlexiblePlanarFfrNurbsContour::evalKt(const Vec2 &zeta) {
-    static Vec3 Kt("[0;0;1]");
+    static Vec3 Kt{0,0,1};
     return Kt;
   }
 

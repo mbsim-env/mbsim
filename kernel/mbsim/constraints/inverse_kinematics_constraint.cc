@@ -83,10 +83,10 @@ namespace MBSim {
           bd.resize(3);
       }
       else {
-        forceDir <<= Mat3xV("[1,0;0,1;0,0]");
+        forceDir <<= Mat3xV("[1,0;0,1;0,0]"sv);
         if(fA) {
           bd.resize(3);
-          momentDir <<= Mat3xV("[0;0;1]");
+          momentDir <<= Mat3xV("[0;0;1]"sv);
         }
         else
           bd.resize(2);

@@ -31,7 +31,7 @@ namespace MBSim {
 
   Vec3 Rack::evalKrPS(const Vec2 &zeta) {
     static Vec3 KrPS(NONINIT);
-    static Vec3 d("[1;0;0]");
+    static Vec3 d{1,0,0};
     double eta = zeta(0);
     double xi = zeta(1);
     KrPS(0) = -eta*sin(al)*cos(be)+xi*sin(be);

@@ -230,7 +230,7 @@ namespace MBSimFlexibleBody {
          * \brief constructor
          * \param name of flexible body
          */
-        FlexibleBodyContinuum<AT>(const std::string &name) : FlexibleBody(name) {}
+        FlexibleBodyContinuum(const std::string &name) : FlexibleBody(name) {}
 
         /* INHERITED INTERFACE OF ELEMENT */
 

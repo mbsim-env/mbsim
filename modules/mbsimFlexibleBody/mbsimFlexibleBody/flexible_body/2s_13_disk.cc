@@ -75,7 +75,7 @@ namespace MBSimFlexibleBody {
   Vec3 FlexibleBody2s13Disk::evalPosition() {
     switch(RefDofs) {
       case 2:
-        return R->evalPosition() + R->evalOrientation() * Vec3("[0;0;1]") * getq()(0);
+        return R->evalPosition() + R->evalOrientation() * Vec3{0,0,1} * getq()(0);
       case 6:
         return R->evalPosition() + R->evalOrientation() * getq()(RangeV(0,2));
       default:
@@ -100,8 +100,8 @@ namespace MBSimFlexibleBody {
     if(nrm2(frame->getParameters()) < epsroot) { // center of gravity
       switch(RefDofs) {
         case 2:
-        frame->setVelocity(R->evalOrientation() * Vec3("[0;0;1]") * getu()(0));
-        frame->setAngularVelocity(R->getOrientation() * Vec3("[0;0;1]") * getu()(1));
+        frame->setVelocity(R->evalOrientation() * Vec3{0,0,1} * getu()(0));
+        frame->setAngularVelocity(R->getOrientation() * Vec3{0,0,1} * getu()(1));
         break;
         case 6:
         frame->setPosition(R->evalOrientation() * getq()(RangeV(0,2)));

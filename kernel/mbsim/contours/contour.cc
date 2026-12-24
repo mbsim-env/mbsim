@@ -28,10 +28,10 @@ using namespace xercesc;
 
 namespace MBSim {
 
-  Vec3 Contour::zero3;
-  Vec3 Contour::ex("[1;0;0]");
-  Vec3 Contour::ey("[0;1;0]");
-  Vec3 Contour::ez("[0;0;1]");
+  const Vec3 Contour::zero3;
+  const Vec3 Contour::ex("[1;0;0]"sv);
+  const Vec3 Contour::ey("[0;1;0]"sv);
+  const Vec3 Contour::ez("[0;0;1]"sv);
 
   Contour::Contour(const string &name) : Element(name), thickness(0.01) {
     hSize[0] = 0;

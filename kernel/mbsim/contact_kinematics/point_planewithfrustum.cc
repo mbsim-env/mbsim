@@ -74,7 +74,7 @@ namespace MBSim {
     nFrustum(1)=1;
     nFrustum/=nrm2(nFrustum)*sign(h);
 
-    tFrustum=crossProduct(nFrustum, Vec3("[0; 0; 1]"));
+    tFrustum=crossProduct(nFrustum, Vec3{0, 0, 1});
     tFrustum/=nrm2(tFrustum);
 
     msg(Debug) << "ET=" << trans(ET) << endl;
@@ -130,12 +130,12 @@ namespace MBSim {
     double g;
     Vec3 Kn;
     Vec3 Kt;
-    Vec3 Kb("[0; 0; 1]");
+    Vec3 Kb{0, 0, 1};
     Vec3 KrCP;
     if (d<rTop) { // Contact with small plane
       msg(Debug) << "Fall 1" << endl;
-      Kn=Vec3("[1; 0; 0]");
-      Kt=Vec3("[0; -1; 0]");
+      Kn=Vec3{1, 0, 0};
+      Kt=Vec3{0, -1, 0};
       g=KrOPoint(0)-h;
       KrCP(0)=h;
       KrCP(1)=KrOPoint(1);
@@ -150,7 +150,7 @@ namespace MBSim {
       Kt(1)=-cos_alpha;
       KrCP=MT+sign(h)*rho*Kn;
       Vec3 KrPointCP=-KrOPoint+KrCP;
-      g=-sign(KrPointCP.T()*Vec3("[1; 0; 0]"))*nrm2(KrPointCP);
+      g=-sign(KrPointCP.T()*Vec3{1, 0, 0})*nrm2(KrPointCP);
     }
     else if (d<rFrustumPlane) { // contact with frustum
       msg(Debug) << "Fall 3" << endl;
@@ -177,12 +177,12 @@ namespace MBSim {
       Kt(1)=-cos_alpha;
       KrCP=MP-sign(h)*rho*Kn;
       Vec3 KrPointCP=-KrOPoint+KrCP;
-      g=-sign(KrPointCP.T()*Vec3("[1; 0; 0]"))*nrm2(KrPointCP);
+      g=-sign(KrPointCP.T()*Vec3{1, 0, 0})*nrm2(KrPointCP);
     }
     else { // contact with infinite plane
       msg(Debug) << "Fall 5" << endl;
-      Kn=Vec3("[1; 0; 0]");
-      Kt=Vec3("[0; -1; 0]");
+      Kn=Vec3{1, 0, 0};
+      Kt=Vec3{0, -1, 0};
       g=KrOPoint(0);
       KrCP(0)=0.;
       KrCP(1)=KrOPoint(1);

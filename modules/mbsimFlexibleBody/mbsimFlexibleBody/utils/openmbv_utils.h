@@ -29,6 +29,8 @@
 
 namespace MBSimFlexibleBody {
 
+  using std::literals::operator""sv;
+
   class OpenMBVFlexibleBody : public MBSim::OpenMBVDynamicColoredBody {
     public:
       enum ColorRepresentation {
@@ -46,7 +48,7 @@ namespace MBSimFlexibleBody {
         equivalentStress
       };
     public:
-      OpenMBVFlexibleBody(unsigned int cR=0, double minCol=0, double maxCol=1, const fmatvec::Vec3 &dc="[-1;1;1]", double tp=0, double ps=0, double lw=0);
+      OpenMBVFlexibleBody(unsigned int cR=0, double minCol=0, double maxCol=1, const fmatvec::Vec3 &dc="[-1;1;1]"sv, double tp=0, double ps=0, double lw=0);
   };
 
   class OpenMBVExternalFlexibleFfrBody : public OpenMBVFlexibleBody {
@@ -56,7 +58,7 @@ namespace MBSimFlexibleBody {
         lines,
         faces
       };
-      OpenMBVExternalFlexibleFfrBody(Visualization visu_=points, unsigned int cR=0, double minCol=0, double maxCol=1, const fmatvec::Vec3 &dc="[-1;1;1]", double tp=0, double ps=0, double lw=0) : OpenMBVFlexibleBody(cR,minCol,maxCol,dc,tp,ps,lw), visu(visu_) { }
+      OpenMBVExternalFlexibleFfrBody(Visualization visu_=points, unsigned int cR=0, double minCol=0, double maxCol=1, const fmatvec::Vec3 &dc="[-1;1;1]"sv, double tp=0, double ps=0, double lw=0) : OpenMBVFlexibleBody(cR,minCol,maxCol,dc,tp,ps,lw), visu(visu_) { }
       void initializeUsingXML(xercesc::DOMElement *element);
       std::shared_ptr<OpenMBV::FlexibleBody> createOpenMBV();
       Visualization getVisualization() const { return visu; }
@@ -66,13 +68,13 @@ namespace MBSimFlexibleBody {
 
   class OpenMBVDynamicNurbsCurve : public MBSim::OpenMBVColoredBody {
     public:
-      OpenMBVDynamicNurbsCurve(const fmatvec::Vec3 &dc="[-1;1;1]", double tp=0, double ps=0, double lw=0) : MBSim::OpenMBVColoredBody(dc,tp,ps,lw) { }
+      OpenMBVDynamicNurbsCurve(const fmatvec::Vec3 &dc="[-1;1;1]"sv, double tp=0, double ps=0, double lw=0) : MBSim::OpenMBVColoredBody(dc,tp,ps,lw) { }
       std::shared_ptr<OpenMBV::DynamicNurbsCurve> createOpenMBV();
   };
 
   class OpenMBVDynamicNurbsSurface : public MBSim::OpenMBVColoredBody {
     public:
-      OpenMBVDynamicNurbsSurface(const fmatvec::Vec3 &dc="[-1;1;1]", double tp=0, double ps=0, double lw=0) : MBSim::OpenMBVColoredBody(dc,tp,ps,lw) { }
+      OpenMBVDynamicNurbsSurface(const fmatvec::Vec3 &dc="[-1;1;1]"sv, double tp=0, double ps=0, double lw=0) : MBSim::OpenMBVColoredBody(dc,tp,ps,lw) { }
       std::shared_ptr<OpenMBV::DynamicNurbsSurface> createOpenMBV();
   };
 

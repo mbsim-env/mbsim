@@ -193,7 +193,7 @@ namespace MBSimFlexibleBody {
     string s;
     getline(contourfile, s);
 
-    setTransNodes(MatVI(s.c_str()));
+    setTransNodes(MatVI(s));
   }
 
   NeutralNurbsVelocity2s* Contour2sNeutralLinearExternalFFR::createNeutralVelocity() {

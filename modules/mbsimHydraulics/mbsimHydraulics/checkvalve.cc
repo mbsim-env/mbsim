@@ -126,33 +126,33 @@ namespace MBSimHydraulics {
       double h0=rBall*cos(gamma);
 
       line->setFrameOfReference(ballSeat->getFrame("C"));
-      line->setDirection("[1; 0; 0]");
+      line->setDirection("[1; 0; 0]"sv);
 
       ballSeat->setMass(0);
       ballSeat->setInertiaTensor(SymMat(3, INIT, 0));
       ballSeat->setFrameForKinematics(ballSeat->getFrame("C"));
-      ballSeat->addFrame(new FixedRelativeFrame("BallMount", h0*Vec("[1; 0; 0]"), SqrMat(3, EYE)));
-      ballSeat->addFrame(new FixedRelativeFrame("SpringMount", (rBall+h0+hMax)*Vec("[1;0;0]"), SqrMat(3, EYE)));
-      ballSeat->addFrame(new FixedRelativeFrame("ContourSeatFrame", (-rBall+h0)*Vec("[1;0;0]"), BasicRotAIKy(0)));
+      ballSeat->addFrame(new FixedRelativeFrame("BallMount", h0*Vec("[1; 0; 0]"sv), SqrMat(3, EYE)));
+      ballSeat->addFrame(new FixedRelativeFrame("SpringMount", (rBall+h0+hMax)*Vec("[1;0;0]"sv), SqrMat(3, EYE)));
+      ballSeat->addFrame(new FixedRelativeFrame("ContourSeatFrame", (-rBall+h0)*Vec("[1;0;0]"sv), BasicRotAIKy(0)));
       ballSeat->addContour(new Line("ContourSeat", ballSeat->getFrame("ContourSeatFrame")));
-      ballSeat->addFrame(new FixedRelativeFrame("ContourMaxOpeningFrame", (rBall+h0+hMax)*Vec("[1;0;0]"), BasicRotAIKz(-M_PI)));
+      ballSeat->addFrame(new FixedRelativeFrame("ContourMaxOpeningFrame", (rBall+h0+hMax)*Vec("[1;0;0]"sv), BasicRotAIKz(-M_PI)));
       ballSeat->addContour(new Line("ContourMaxOpening", ballSeat->getFrame("ContourMaxOpeningFrame")));
 
       ball->setInertiaTensor(SymMat(3, EYE) * 2./5. * mBall * rBall * rBall);
       ball->setFrameOfReference(ballSeat->getFrame("BallMount"));
       ball->setFrameForKinematics(ball->getFrame("C"));
-      ball->setTranslation(new LinearTranslation<VecV>("[1;0;0]"));
+      ball->setTranslation(new LinearTranslation<VecV>("[1;0;0]"sv));
 
       ball->addContour(new Circle("ContourBall", rBall));
-      ball->addFrame(new FixedRelativeFrame("LowPressureSide", rBall*Vec("[-1; 0; 0]"), SqrMat(3, EYE)));
-      ball->addFrame(new FixedRelativeFrame("HighPressureSide", rBall*Vec("[1; 0; 0]"), SqrMat(3, EYE)));
+      ball->addFrame(new FixedRelativeFrame("LowPressureSide", rBall*Vec("[-1; 0; 0]"sv), SqrMat(3, EYE)));
+      ball->addFrame(new FixedRelativeFrame("HighPressureSide", rBall*Vec("[1; 0; 0]"sv), SqrMat(3, EYE)));
 
       seatContact->connect(ballSeat->getContour("ContourSeat"), ball->getContour("ContourBall"));
 
       maxContact->connect(ballSeat->getContour("ContourMaxOpening"), ball->getContour("ContourBall"));
 
       spring->connect(ball->getFrame("HighPressureSide"), ballSeat->getFrame("SpringMount"));
-      spring->setForceDirection("[1; 0; 0]");
+      spring->setForceDirection("[1; 0; 0]"sv);
 
       xOpen->setObject(ball);
 
@@ -216,12 +216,12 @@ namespace MBSimHydraulics {
 
       fromNodeAreaIndex = ((HNodeMec*)line->getFromNode())->addTransMecArea(
           ball->getFrame("LowPressureSide"),
-          "[1; 0; 0]",
+          "[1; 0; 0]"sv,
           ballForceArea,
           false);
       toNodeAreaIndex = ((HNodeMec*)line->getToNode())->addTransMecArea(
           ball->getFrame("HighPressureSide"),
-          "[-1; 0; 0]",
+          "[-1; 0; 0]"sv,
           ballForceArea,
           false);
     }

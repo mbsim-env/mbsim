@@ -434,7 +434,7 @@ namespace MBSimFlexibleBody {
     init(preInit, InitConfigSet());
 //    init(resize);
     l0 = L / Elements;
-    Vec g = Vec("[0.;0.;0.]");
+    Vec g = Vec{0.,0.,0.};
 
     /* translational elements */
     for (int i = 0; i < Elements; i++) {

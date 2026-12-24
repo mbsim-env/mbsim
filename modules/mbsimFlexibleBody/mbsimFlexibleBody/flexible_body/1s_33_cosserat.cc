@@ -392,7 +392,7 @@ namespace MBSimFlexibleBody {
     FlexibleBody1sCosserat::init(preInit, InitConfigSet());
     FlexibleBody1sCosserat::init(unknownStage, InitConfigSet());
     l0 = L / Elements;
-    Vec g = Vec("[0.;0.;0.]");
+    Vec g = Vec{0.,0.,0.};
 
     /* translational elements */
     for (int i = 0; i < Elements; i++) {

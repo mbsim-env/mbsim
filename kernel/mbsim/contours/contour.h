@@ -201,10 +201,10 @@ namespace MBSim {
        */
       double thickness;
 
-      static fmatvec::Vec3 zero3;
-      static fmatvec::Vec3 ex;
-      static fmatvec::Vec3 ey;
-      static fmatvec::Vec3 ez;
+      static const fmatvec::Vec3 zero3;
+      static const fmatvec::Vec3 ex;
+      static const fmatvec::Vec3 ey;
+      static const fmatvec::Vec3 ez;
   };
 
 }

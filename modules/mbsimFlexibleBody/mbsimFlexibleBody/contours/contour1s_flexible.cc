@@ -42,7 +42,7 @@ namespace MBSimFlexibleBody {
   }
 
   void Contour1sFlexible::updatePositions(double s) {
-    static Vec3 Kt("[0;0;1]");
+    static Vec3 Kt{0,0,1};
     Frame1s P("P",s);
     P.setParent(parent);
     Ws = P.evalOrientation().col(0);

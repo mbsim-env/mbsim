@@ -50,7 +50,7 @@ namespace MBSim {
   }
 
   Vec3 PlanarNurbsContour::evalKn(const Vec2 &zeta) {
-    static Vec3 Ke("[0;0;1]");
+    static Vec3 Ke{0,0,1};
     return crossProduct(evalKu(zeta),Ke);
   }
 

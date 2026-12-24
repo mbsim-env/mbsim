@@ -159,7 +159,7 @@ namespace MBSimFlexibleBody {
   }
 
   Vec3 FlexiblePlanarNurbsContour::evalWt(const Vec2 &zeta) {
-    static Vec3 Wt("[0;0;1]");
+    static Vec3 Wt{0,0,1};
     return Wt;
   }
 
